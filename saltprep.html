@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preparing salts</title>
+<meta name="claude:search" content="3D school chemistry lab simulation of preparing lead(II) iodide by precipitation. Students play or scrub through mixing, filtering, washing and drying, plus the excess method for copper(II) sulfate crystals, with 3D glassware.">
+<style>
+:root{--bg:#eef1f3;--ink:#17232b;--card:#fff;--acc:#155e9c;--line:#c9d2d8;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12181d;--ink:#e8eef2;--card:#1d262d;--acc:#7cc0f5;--line:#38454e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12181d;--ink:#e8eef2;--card:#1d262d;--acc:#7cc0f5;--line:#38454e}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:12px}
+h1{font-size:1.25rem;margin:0 0 8px}
+canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:6px}
+nav,.ctl{display:flex;gap:6px;margin:8px 0;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px;cursor:pointer}
+nav{flex-wrap:wrap}#m button{flex:1}nav button{flex:1 1 28%;font-size:.85rem}
+button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:700;box-shadow:inset 0 -3px var(--acc)}
+input{flex:1;min-width:0}
+p{margin:6px 0}#eq{color:var(--acc);font-weight:600}
+#w{position:relative}#rec{position:absolute;right:2%;top:3%;width:41%;background:#fff;color:#111;border-radius:6px;padding:2%;font-size:clamp(10px,2vw,15px);line-height:1.35}#rec svg{width:100%;max-height:90px;display:block}#rec td{padding:0 4px 0 0}
+</style></head><body><main>
+<h1></h1><div class="ctl" id="m"><button>Precipitation (insoluble salt)</button><button>Excess (soluble salt)</button><button>Titration (soluble salt)</button></div>
+<div id="w"><canvas id="c" aria-label="3D laboratory demonstration"></canvas><div id="rec" hidden></div></div>
+<div class="ctl"><button id="play">Pause</button><input id="s" type="range" min="0" max="1000" value="0" aria-label="Timeline"><select id="sp" aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<nav id="n"></nav>
+<p id="cap" aria-live="polite"></p><p id="eq">Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// hex colours are screen colours: convert them so yellow, blue and orange stay true
+const hex0=THREE.Color.prototype.setHex;THREE.Color.prototype.setHex=function(h){return hex0.call(this,h).convertSRGBToLinear()};
+const T=THREE,V=(x,y,z=0)=>new T.Vector3(x,y,z),cl=v=>Math.max(0,Math.min(1,v)),ease=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+const R=new T.WebGLRenderer({canvas:c,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.localClippingEnabled=true;R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const S=new T.Scene();S.background=new T.Color(0x596066);
+const cam=new T.PerspectiveCamera(28,4/3,.1,100);cam.position.set(0,6.6,13);cam.lookAt(0,1.7,0);
+const std=(color,o={})=>new T.MeshStandardMaterial(Object.assign({color,roughness:.6},o));
+function add(geo,mat,p=S,x=0,y=0,z=0){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=!mat.transparent;m.receiveShadow=true;p.add(m);return m}
+const box=(w,h,d,col,x,y,z,p)=>add(new T.BoxGeometry(w,h,d),std(col),p,x,y,z);
+const cyl=(a,b,h,mat,p,x,y,z)=>add(new T.CylinderGeometry(a,b,h,32),mat,p,x,y,z);
+// reflections from a simple softbox room
+const E=new T.Scene();E.background=new T.Color(0x55585a);
+[[-8,6,4],[8,5,2],[0,10,0],[-3,3,9]].forEach(q=>add(new T.BoxGeometry(3,5,3),new T.MeshBasicMaterial({color:0xffffff}),E,...q));
+[[-6,3,6],[7,3,3]].forEach(q=>add(new T.BoxGeometry(.7,10,.7),new T.MeshBasicMaterial({color:0xffffff}),E,...q));
+S.environment=new T.PMREMGenerator(R).fromScene(E,.04).texture;
+S.add(new T.HemisphereLight(0xf4f6f8,0x8a8078,.45));
+const L=new T.DirectionalLight(0xfff3e4,1.05);L.position.set(-5,8,5);L.shadow.bias=-.0005;L.shadow.normalBias=.025;L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.radius=4;Object.assign(L.shadow.camera,{left:-8,right:8,top:8,bottom:-8});S.add(L);
+const rimL=new T.DirectionalLight(0xe6efff,.35);rimL.position.set(6,4,-3);S.add(rimL);
+const fill=new T.DirectionalLight(0xeef2f6,.18);fill.position.set(3,3,9);S.add(fill);
+// room
+function tex(n,draw){const k=document.createElement('canvas');k.width=k.height=n;draw(k.getContext('2d'),n);const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
+const speck=(base,dots,count)=>tex(256,(x,n)=>{x.fillStyle=base;x.fillRect(0,0,n,n);for(let i=0;i<count;i++){x.fillStyle=dots[i%dots.length];x.fillRect(Math.random()*n,Math.random()*n,1.4,1.4)}});
+const top0=speck('#2b2e30',['#45494b','#1c1e1f','#55595a'],2600);top0.wrapS=top0.wrapT=T.RepeatWrapping;top0.repeat.set(6,2);
+add(new T.BoxGeometry(24,.4,8),std(0xffffff,{map:top0,roughness:.34,metalness:.05,envMapIntensity:.6}),S,0,-.2,0);
+add(new T.PlaneGeometry(24,8),new T.MeshBasicMaterial({map:tex(256,(x,n)=>{const g=x.createRadialGradient(n*.45,n/2,n*.08,n/2,n/2,n*.55);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,n,n)}),transparent:true,depthWrite:false}),S,0,.003,0).rotation.x=-Math.PI/2;
+add(new T.PlaneGeometry(30,16),new T.MeshBasicMaterial({map:tex(256,(x,n)=>{const g=x.createRadialGradient(n*.4,n*.55,10,n/2,n*.6,n*.7);g.addColorStop(0,'#8b9296');g.addColorStop(1,'#454b50');x.fillStyle=g;x.fillRect(0,0,n,n)}),toneMapped:false}),S,0,4,-4.6);
+// close-up keyframes: [seconds, target x, target y, camera distance]
+const shots0=[[0,.3,1.6,9],[3,.2,2,8],[11,.2,2,8],[13.5,-.5,1.2,5.8],[17,-.5,1.2,5.8],[20,-1.2,2.4,8.5],[34,-1.2,2.4,8.5],[37,-1.9,2,6],[40,-1.9,2,6],[43,-1,2.9,7.5],[54,-1,2.9,7.5],[56,-1.8,2.2,6],[59,-1.1,3.6,6.5],[62.5,-.9,2.5,7],[65,-.6,.6,6.5],[72,-.6,.5,6.5],[76,-.6,.2,4.8]];
+function frame(t){const shots=[shots0,shots2,shots3][mode];let i=0;while(i<shots.length-2&&t>shots[i+1][0])i++;const a=shots[i],b=shots[i+1],k=ease(t,a[0],b[0]),x=mix(a[1],b[1],k),y=mix(a[2],b[2],k),f=mix(a[3],b[3],k)/13.9;cam.position.set(x+1.8*f,y+5.9*f,16.2*f);cam.lookAt(x,y-.25,0)}
+const glass=new T.MeshPhysicalMaterial({color:0x30383a,transparent:true,roughness:.02,metalness:.15,clearcoat:.3,envMapIntensity:.9,side:T.DoubleSide,depthWrite:false});
+// refraction: the glass samples a picture of what is behind it, bent along the curve of the surface
+const bgRT=new T.WebGLRenderTarget(4,4);bgRT.texture.encoding=T.sRGBEncoding;const uBg={value:bgRT.texture},uRes={value:new T.Vector2(1,1)};
+glass.onBeforeCompile=sh=>{sh.uniforms.tBg=uBg;sh.uniforms.res=uRes;sh.fragmentShader='uniform sampler2D tBg;uniform vec2 res;\n'+sh.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+float edge=pow(1.0-abs(dot(normal,normalize(vViewPosition))),1.6);
+edge*=1.0-smoothstep(0.8,0.98,abs((normal*mat3(viewMatrix)).y));
+vec3 bg=texture2D(tBg,gl_FragCoord.xy/res-normal.xy*(0.012+0.035*edge)).rgb;
+float hi=max(0.0,dot(gl_FragColor.rgb,vec3(0.333))-0.72);
+vec3 tint=mix(vec3(1.0),vec3(0.86,0.95,0.92),edge)*(1.0-0.22*smoothstep(0.6,1.0,edge));
+gl_FragColor=vec4(bg*tint+gl_FragColor.rgb*(0.04+0.22*edge)+hi*0.7,clamp(0.08+0.66*edge+hi*1.2,0.0,0.9));`)};
+const lathe=(pts,p,mat=glass)=>add(new T.LatheGeometry(pts.map(q=>new T.Vector2(...q)),64),mat,p);
+const rim=(r,y,p)=>{add(new T.TorusGeometry(r,.028,10,64),glass,p,0,y).rotation.x=Math.PI/2};
+const LIQ=[];
+function surf(){const g=new T.RingGeometry(.0001,1,64,8),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.035*Math.pow(Math.hypot(p.getX(i),p.getY(i)),10));g.userData.base=Float32Array.from(p.array);g.computeVertexNormals();return g}
+// deeper and longer light paths look richer; thin edges stay clear
+function shadeLiquid(mat,depth){const u={value:9};mat.onBeforeCompile=sh=>{sh.uniforms.uLevel=u;sh.fragmentShader='uniform float uLevel;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>',`float ndv=abs(dot(normal,normalize(vViewPosition)));
+${depth?`float wy=cameraPosition.y+(-vViewPosition*mat3(viewMatrix)).y;
+float dp=clamp((uLevel-wy)/1.2,0.0,1.0);
+gl_FragColor.rgb*=mix(1.08,0.78,dp);
+gl_FragColor.a*=0.62+0.45*ndv+0.35*dp;`:`gl_FragColor.a+=0.4*pow(1.0-ndv,3.0);`}
+gl_FragColor.a=clamp(gl_FragColor.a,0.0,0.88);
+#include <tonemapping_fragment>`)};mat.customProgramCacheKey=()=>'liq'+depth;return u}
+function liquid(p,pts,color){const plane=new T.Plane(V(0,-1),0),mat=std(color,{transparent:true,opacity:.35,roughness:.1,side:T.DoubleSide,depthWrite:false,clippingPlanes:[plane]});lathe(pts,p,mat).renderOrder=1;const top=add(surf(),mat.clone(),S),u=shadeLiquid(mat,true);shadeLiquid(top.material,false);top.material.clippingPlanes=null;top.rotation.x=-Math.PI/2;top.material.roughness=.04;top.material.envMapIntensity=1.6;
+const men=add(new T.TorusGeometry(.985,.011,8,64),top.material.clone(),S);men.rotation.x=-Math.PI/2;const l={plane,mat,top,men,u,flat:false};LIQ.push(l);return l}
+function level(l,y,x,z,r,sx=1){l.plane.constant=y;l.top.position.set(x,y,z);l.top.scale.set(r*sx,r,1);l.top.material.color.copy(l.mat.color);l.top.material.opacity=l.mat.opacity;l.top.visible=r>.02;l.men.position.set(x,y+.034,z);l.men.scale.set(r*sx,r,1);l.flat=true}
+function beaker(col){const g=new T.Group();S.add(g);lathe([[0,0],[.8,0],[.86,.06],[.86,1.8],[.94,1.88],[.89,1.89],[.81,1.8],[.81,.1],[0,.1]],g);rim(.91,1.88,g);rim(.83,.035,g);for(let i=1;i<6;i++){const a=(i%2?.18:.3)/.868;add(new T.TorusGeometry(.868,.007,6,20,a).rotateZ(Math.PI/2-a/2).rotateX(Math.PI/2),std(0xf4f6f6,{roughness:.6}),g,0,.25*i+.1,0)}g.l=liquid(g,[[0,.11],[.8,.11],[.8,1.8]],col);return g}
+function label(text,p,y,z){const k=document.createElement('canvas');k.width=256;k.height=64;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,64);x.fillStyle='#111';x.font='600 30px sans-serif';x.textAlign='center';x.fillText(text,128,43);const r=z-.018;return add(new T.CylinderGeometry(r,r,.25,32,1,true,-.5/r,1/r),std(0xffffff,{map:new T.CanvasTexture(k),roughness:.75,envMapIntensity:.45}),p,0,y,0)}
+const A=beaker(0xdcefff),B=beaker(0xdcefff);const la=label('Pb(NO₃)₂(aq)',A,.65,.89),la2=label('Dilute H₂SO₄',A,.65,.89);label('KI(aq)',B,.65,.89);
+// pose a beaker by the position of its pouring lip (left side)
+function pose(g,bx,bz,lx,ly,k,a,h){const ang=a*k,c0=Math.cos(ang),s=Math.sin(ang),lipx=mix(bx-.9,lx,k),lipy=mix(1.88,ly,k)+Math.sin(k*Math.PI)*.8;g.rotation.z=ang;g.position.set(lipx+.9*c0+1.88*s,lipy+.9*s-1.88*c0,bz);const y=Math.min(g.position.y+h*c0,lipy),d=Math.max(0,(y-g.position.y)/c0);level(g.l,h>.12?y:-9,g.position.x-d*s,bz,h>.12?.79:0,1);trim(g,y,bz,c0,Math.sin(ang));return V(lipx,lipy,bz)}
+// liquid surface in a beaker: the true cut through its cylinder, so it never spills past the glass
+function trim(g,y,bz,c0,n0){g.l.flat=Math.abs(n0)<.02;g.l.men.position.set(g.position.x,y+.034,bz);g.l.men.scale.set(.8,.8,1);const o=g.l.top,q=o.geometry.attributes.position;o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);
+const bs=o.geometry.userData.base;for(let i=0;i<q.count;i++){const x=.8*bs[i*3],h=Math.max(.11,Math.min(1.8,(y-g.position.y-x*n0)/c0));q.setXYZ(i,g.position.x+x*c0-h*n0,g.position.y+x*n0+h*c0+(g.l.flat?bs[i*3+2]:0),bz+.8*bs[i*3+1])}q.needsUpdate=true;o.geometry.computeVertexNormals();o.frustumCulled=false}
+// copper(II) sulfate crystals: slanted, flat-faced blocks
+const crys=new T.BoxGeometry(.15,.08,.1);crys.applyMatrix4(new T.Matrix4().set(1,.6,0,0, 0,1,0,0, 0,.35,1,0, 0,0,0,1));crys.computeVertexNormals();
+// grains
+const yellow=0xf2c500,grain=new T.IcosahedronGeometry(.045,0),D=new T.Object3D(),rnd=n=>Array.from({length:n},()=>[Math.random(),Math.random(),Math.random()]);
+const ppt=new T.InstancedMesh(grain,std(yellow,{clippingPlanes:[A.l.plane]}),900),P=rnd(900);A.add(ppt);ppt.frustumCulled=false;
+// stirring rod
+const glassRod=std(0xcfe6ef,{transparent:true,opacity:.6,roughness:.05}),rod=new T.Group();S.add(rod);cyl(.045,.045,3,glassRod,rod,0,1.5);
+function place(o,x,y,z,k,dir){o.position.set(x+(1-k)*9*dir,y,z);o.visible=k>0}
+// flask, funnel, filter paper
+const F=new T.Group(),FN=new T.Group();S.add(F);F.add(FN);lathe([[0,0],[.95,0],[1,.1],[.34,1.55],[.34,2.1],[.4,2.14],[.36,2.16],[.31,2.11],[.31,1.55],[.955,.11],[.92,.05],[0,.05]],F);rim(.4,2.14,F);rim(.96,.04,F);const FL=liquid(F,[[0,.055],[.915,.055],[.945,.12],[.305,1.55]],0xe4f0e8);
+lathe([[.07,1.1],[.1,2.05],[.95,3.1],[.99,3.12],[.96,3.15],[.92,3.1],[.072,2.05],[.045,1.1]],FN);rim(.99,3.12,FN);
+const paper=()=>std(0xe6e3da,{roughness:.95,side:T.DoubleSide,transparent:true,opacity:.93});
+const cone=add(new T.RingGeometry(.001,1.15,48,8),paper()),base=Float32Array.from(cone.geometry.attributes.position.array),G=new T.InstancedMesh(grain,std(yellow),700),Q=rnd(700);S.add(G);G.frustumCulled=false;
+const under=add(new T.CircleGeometry(1.45,48),paper()),over=add(new T.CircleGeometry(1.45,48),paper());under.rotation.x=over.rotation.x=-Math.PI/2;
+const damp=add(new T.CircleGeometry(.85,32),std(0x8c8a70,{transparent:true,opacity:0,depthWrite:false}));damp.rotation.x=-Math.PI/2;
+// wash bottle
+const W=new T.Group();S.add(W);const plastic=std(0xf4f7f8,{transparent:true,opacity:.75,roughness:.3});cyl(.55,.55,1.5,plastic,W,0,.75);cyl(.22,.55,.35,plastic,W,0,1.67);cyl(.24,.24,.22,std(0xc62f2f),W,0,1.93);
+add(new T.TubeGeometry(new T.CatmullRomCurve3([V(0,2),V(-.1,2.55),V(-.55,2.7),V(-1.2,2.35)]),32,.05,8),plastic,W);label('Distilled water',W,.8,.57);
+W.traverse(o=>o.castShadow=false);
+// streams and drops
+const water=std(0xbfe2f5,{transparent:true,opacity:.7,roughness:.05});
+const stream=()=>add(new T.BufferGeometry(),water.clone()),s1=stream(),s2=stream();
+function flow(m,a,b,on,r,col){m.visible=on;if(!on)return;m.geometry.dispose();m.geometry=new T.TubeGeometry(new T.QuadraticBezierCurve3(a,V(mix(a.x,b.x,.7),a.y+.05,a.z),b),20,r*(1+.15*Math.sin(now*23)),8);m.material.color.set(col)}
+const drops=Array.from({length:16},()=>add(new T.SphereGeometry(.035,8,6),water));
+let dur=[18,22,16,20],tot=76;const dur1=dur,names=['1. Mix','2. Filter','3. Wash','4. Dry'];
+const caps=[['Two colourless soluble salt solutions.','Pour potassium iodide into lead(II) nitrate. A yellow precipitate forms at once.','Stir with a glass rod so the reaction is complete.'],['Set up filter paper in a funnel over a conical flask.','Pour the mixture in. The solid stays on the paper as the residue.','The filtrate, containing potassium nitrate, drips through.'],['Wash the residue with a little cold distilled water.','This removes soluble impurities. Cold water dissolves very little lead(II) iodide.','Let the washings drain through.'],['Lift out the filter paper and open it flat.','Press gently between two pieces of dry filter paper.','The result is a dry sample of pure lead(II) iodide.']];
+let mode=0,time=0,now=0,playing=true,last=0;
+// excess method apparatus
+const blue=0x1e86d6,X=new T.Group(),sp2=new T.Group(),heat=new T.Group(),dish=new T.Group();S.add(X);X.add(sp2,heat,dish);
+const metal=std(0x9aa4aa,{metalness:.8,roughness:.3}),black=std(0x171717,{roughness:.9});
+cyl(.04,.04,1.8,metal,sp2,.95,0).rotation.z=1.5708;box(.4,.05,.25,0x9aa4aa,0,0,0,sp2);add(new T.SphereGeometry(.16,12,8),black,sp2,0,.06).scale.y=.6;
+// Bunsen burner: weighted base, air-hole collar, long barrel
+lathe([[0,0],[.52,0],[.54,.04],[.52,.09],[.34,.14],[.19,.19],[.16,.26],[0,.26]],heat,metal);
+cyl(.075,.075,1.3,metal,heat,0,.9);
+cyl(.105,.105,.34,metal,heat,0,.43);[.265,.595].forEach(y=>add(new T.TorusGeometry(.105,.014,8,40),metal,heat,0,y).rotation.x=Math.PI/2);
+// round air hole facing the viewer, wrapped on to the collar
+const onCollar=(geo,r,y,mat)=>{const q=geo.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),a=x/r+.1;q.setXYZ(i,r*Math.sin(a),y+q.getY(i),r*Math.cos(a))}geo.computeVertexNormals();return add(geo,mat,heat)};
+onCollar(new T.RingGeometry(.001,.042,32,4),.108,.43,new T.MeshBasicMaterial({color:0x050505}));
+onCollar(new T.RingGeometry(.042,.055,32),.109,.43,std(0x5d666c,{metalness:.7,roughness:.4}));
+add(new T.TorusGeometry(.065,.013,8,32),metal,heat,0,1.55).rotation.x=Math.PI/2;
+add(new T.CircleGeometry(.056,32),std(0x111111),heat,0,1.552).rotation.x=-Math.PI/2;// tripod with a triangular top: one leg at the back, two at the front
+const TRI=[30,150,270].map(d=>V(1.05*Math.cos(d*Math.PI/180),2.08,1.05*Math.sin(d*Math.PI/180)));
+TRI.forEach((a,i)=>{const b=TRI[(i+1)%3],bar=cyl(.05,.05,a.distanceTo(b),metal,heat,(a.x+b.x)/2,a.y,(a.z+b.z)/2);bar.quaternion.setFromUnitVectors(V(0,1),b.clone().sub(a).normalize());
+cyl(.045,.045,2.08,metal,heat,a.x,1.04,a.z);add(new T.SphereGeometry(.065,16,12),metal,heat,a.x,a.y,a.z)});
+add(new T.PlaneGeometry(1.9,1.9),std(0xffffff,{map:tex(256,(x,n)=>{x.strokeStyle='#9a9d9f';x.lineWidth=2;for(let i=1;i<n;i+=11){x.beginPath();x.moveTo(i,0);x.lineTo(i,n);x.moveTo(0,i);x.lineTo(n,i);x.stroke()}x.fillStyle='#cfccc4';x.beginPath();x.arc(n/2,n/2,n*.27,0,7);x.fill()}),alphaTest:.4,metalness:.45,roughness:.5,side:T.DoubleSide}),heat,0,2.135,0).rotation.x=-Math.PI/2;
+const flame=add(new T.ConeGeometry(.13,.58,20),new T.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.75}),heat,0,1.85);
+lathe([[0,0],[.5,.04],[.82,.25],[1,.65],[.94,.66],[.76,.3],[.48,.12],[0,.09]],dish,std(0xf5f3ec,{roughness:.2,side:T.DoubleSide}));
+const DL=liquid(dish,[[0,.1],[.48,.13],[.75,.3],[.9,.58]],blue),xt=new T.InstancedMesh(crys,std(0x1565c0,{roughness:.15}),80),XQ=rnd(80);dish.add(xt);xt.frustumCulled=false;
+const names2=['1. Add excess','2. Filter','3. Heat, cool','4. Filter','5. Wash','6. Dry'],dur2=[20,22,26,22,16,20];
+const caps2=[['Add copper(II) oxide, the insoluble solid, to warm dilute sulfuric acid.','Stir. The solid reacts and the solution turns blue.','Black solid remains: it is in excess, so all the acid is used up.'],['Filter to remove the excess solid.','Unreacted copper(II) oxide stays on the paper.','The blue filtrate is copper(II) sulfate solution.'],['Transfer the filtrate to a crucible.','Heat until saturated. Do not heat to dryness.','Leave to cool. Blue crystals form.'],['Filter to obtain the crystals, using fresh filter paper.','The crystals stay on the paper.','The solution drains into the flask.'],['Wash the crystals with a little cold water.','Cold water removes impurities and dissolves few crystals.','Let the washings drain.'],['Lift out the filter paper and open it flat.','Press gently between two pieces of filter paper.','Pure, dry copper(II) sulfate crystals.']];
+const shots2=[[0,.3,1.8,8],[5,-.2,1.8,7],[12,-.6,1.2,5.8],[20,-.6,1.2,5.8],[23,-1.2,2.4,8.5],[38,-1.2,2.4,8.5],[42,0,2,9],[52,0,2,9],[56,1.6,2.1,7],[68,1.6,2.2,6.2],[72,-.3,2.5,9],[86,-1.5,2.2,7.5],[90,-1,2.9,7.5],[106,-.9,2.5,7],[111,-.6,.6,6.5],[118,-.6,.5,6.5],[126,-.6,.2,4.8]];
+function excess(q,st,pf){
+const [e1,e2,e3,e4,e5,e6]=q,tint=new T.Color(0xdcefff).lerp(new T.Color(blue),ease(e1,.27,.8));
+B.visible=false;A.visible=st<2;A.l.top.visible=A.l.top.visible&&st<2;A.l.mat.color.copy(tint);A.l.mat.opacity=mix(.35,.6,e1);A.l.top.material.color.copy(tint);A.l.top.material.opacity=A.l.mat.opacity;
+if(s1.visible)s1.material.color.set(blue);FL.mat.color.set(blue);FL.mat.opacity=.6;FL.top.material.color.set(blue);
+drops.forEach(m=>{if(st<2&&e2===0)m.visible=false});
+ppt.material.color.set(0x171717);
+if(st===0&&mode===1){ppt.count=Math.floor(500*(.5*ease(e1,.252,.33)+.4*ease(e1,.455,.53)+.1*ease(e1,.658,.71)));const stir=ease(e1,.2,.3)*(1-ease(e1,.9,1));
+P.forEach((v,i)=>{const r=Math.sqrt(v[0])*.72,t=v[1]*6.283+ease(e1,.2,.9)*30*(1.2-r);D.position.set(r*Math.cos(t),.14+v[2]*v[2]*(.12+.4*Math.sin(e1*3.14)),r*Math.sin(t));D.scale.setScalar(.8);D.updateMatrix();ppt.setMatrixAt(i,D.matrix)});ppt.instanceMatrix.needsUpdate=true;
+const k=ease(e1,0,.12)*(1-ease(e1,.6,.72)),tip=Math.max(0,Math.sin(e1*31))*k;sp2.position.set(mix(6,-.3,k),2.6,0);sp2.rotation.z=tip*.7;
+// grains leave the spoon one after another, starting when it tips
+drops.forEach((m,i)=>{const u=Math.max(...[.216,.419,.622].map(t0=>{const v=((e1-t0)*dur[0]-i*.12)/.7;return v>0&&v<1?v:0}));m.visible=u>0&&i<8;m.material=black;m.position.set(-.45+(i%3)*.05,mix(2.5,A.l.plane.constant,u*u),0)});
+rod.position.set(-.6+.3*Math.cos(time*5),mix(.06,.35,stir)+Math.sin(stir*3.14),mix(1.8,.3*Math.sin(time*5),stir));rod.position.x=mix(.9,rod.position.x,stir);rod.rotation.z=mix(1.5708,-.22,stir);
+}
+else drops.forEach(m=>m.material=water);
+sp2.visible=st===0&&mode===1;
+const sol=mode===2?0x9fdcf5:blue;dish.children[0].material.color.set(mode===2?0x4d4d4d:0xf5f3ec);FL.mat.color.set(sol);FL.top.material.color.set(sol);DL.mat.color.set(mode===2?0xdddddd:blue);xt.material.color.set(mode===2?0xf4f4f4:0x1565c0);if(mode===2)FL.mat.opacity=.6;
+if(st>=2){const away=ease(e3,0,.12)*(1-ease(e4,0,.14));FN.position.set(-7*away,Math.sin(away*3.14),0);cone.position.copy(FN.position);G.position.copy(FN.position)}
+G.material.color.set(st<3?0x171717:mode===2?0xc4c4c4:0x1976d2).lerp(new T.Color(mode===2?0xffffff:0x55aaf0),st<3?0:ease(e6,.64,.8));
+xt.material.envMapIntensity=G.material.envMapIntensity=mode===2?0:1;if(mode===2)G.material.metalness=0;
+if(st===2){cone.visible=G.visible=e3<.12&&mode===1;FN.visible=mode===1;const k=ease(e3,.12,.24)-ease(e3,.42,.5),pour=ease(e3,.24,.4),ang=-1.6*k,lx=mix(-1.5,1.2,k),ly=mix(2.14,3.6,k),c0=Math.cos(ang),n0=Math.sin(ang);
+F.rotation.z=ang;F.position.set(lx-.4*c0+2.14*n0-ease(e3,.5,.6)*7,ly-.4*n0-2.14*c0,0);F.updateMatrixWorld();
+level(FL,pour<.98?mix(.6,ly-.1,k):-9,F.position.x,0,k<.05&&pour<.98?.7:0);
+flow(s2,V(lx,ly,0),V(1.6,Math.max(DL.plane.constant,2.27),0),pour>.02&&pour<.98&&k>.9,.05,sol);}
+if(st>=3&&e4<.99){F.visible=true}
+const inX=ease(e3,.02,.14),lift=ease(e4,.16,.32)-ease(e4,.82,.9),exit=ease(e4,.9,1);
+heat.visible=st>=2&&e4<1;heat.position.set(mix(8,1.6,inX)+ease(e4,.35,.55)*7,0,0);
+const lit=ease(e3,.5,.54)-ease(e3,.7,.73);flame.visible=lit>0;flame.scale.set(lit,lit*(1+.1*Math.sin(now*19)),lit);
+dish.visible=st>=2&&e4<1;const ang=1.4*ease(e4,.3,.6)*lift,bx=mix(8,1.6,inX),lx=mix(bx-1,-1.2,lift)+exit*8,ly=mix(2.8,3.9,lift),c0=Math.cos(ang),n0=Math.sin(ang);
+dish.rotation.z=ang;dish.position.set(lx+c0+.65*n0,ly+n0-.65*c0,0);
+const fill=ease(e3,.26,.42)*(1-.5*ease(e3,.52,.7))*(1-(st<3?0:pf)),y=dish.position.y+.12+fill*.45;
+if(dish.visible&&fill>.02)level(DL,y,dish.position.x,0,(.45+fill*.4)*(1-lift));else level(DL,-9,0,0,0);
+const grow=ease(e3,.74,.98);xt.count=Math.floor(80*grow*(1-(st<3?0:pf)));XQ.forEach((v,i)=>{const r=Math.sqrt(v[0])*.55,t=v[1]*6.283;D.position.set(r*Math.cos(t),.15+v[2]*.1,r*Math.sin(t));D.scale.setScalar(.3+grow*(.5+v[2]*.7));D.rotation.set(i,i*2,0);D.updateMatrix();xt.setMatrixAt(i,D.matrix)});D.rotation.set(0,0,0);xt.instanceMatrix.needsUpdate=true;
+if(st===3){flow(s1,V(lx,ly,0),V(-1.9,2.75,0),pf>.01&&pf<.99&&lift>.9,.05,sol);sp2.visible=false}
+}
+// titration apparatus
+const shots3=[[0,-1.9,3.2,11],[5,-1.9,2.4,8.5],[15,-1.9,1.8,7],[16,-1.3,2.8,9],[24,-1.3,2.8,9],[28,-1.9,2.6,10],[38,-1.9,2,7.5],[42,-1.3,2.8,9]].concat(shots2.slice(6).map(k=>[k[0]+6,k[1],k[2],k[3]]));
+const BU=new T.Group();S.add(BU);const steel=std(0xaab3b9,{metalness:.8,roughness:.3});
+cyl(.06,.06,6.4,steel,BU,-1.5,3.2,-.5);box(1.4,.12,1,0x555e64,-1.3,.06,-.7,BU);box(1.5,.1,.1,0xaab3b9,-.75,4.6,-.5,BU);box(.12,.12,.24,0xaab3b9,0,4.6,-.36,BU);
+// burette clamp: metal collar with two cork pads
+add(new T.TorusGeometry(.215,.035,8,40),steel,BU,0,4.6).rotation.x=Math.PI/2;
+[-1,1].forEach(k=>cyl(.05,.05,.14,std(0x8a6a45,{roughness:.95}),BU,.175*k,4.6,0));
+// burette glass: clear face-on, bright and dark towards the edges so its outline shows
+const edgeGlass=(a0,a1,col)=>{const m=std(col,{transparent:true,opacity:1,roughness:.06,metalness:.1,envMapIntensity:1.4,depthWrite:false});m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>',`#include <dithering_fragment>
+float rimK=pow(1.0-abs(dot(normal,normalize(vViewPosition))),1.7);
+gl_FragColor.a=clamp(mix(${a0.toFixed(2)},${a1.toFixed(2)},rimK)+max(0.0,gl_FragColor.g-0.75),0.0,0.95);`)};m.customProgramCacheKey=()=>'edge'+a0+a1;return m};
+const tube=edgeGlass(.08,.85,0xd5e6ec),jet=edgeGlass(.28,.95,0xe8f6fb);
+lathe([[.055,3.0],[.06,3.06],[.165,3.2],[.165,6.5],[.2,6.56]],BU,tube).renderOrder=3;
+add(new T.TorusGeometry(.2,.014,8,48),jet,BU,0,6.56).rotation.x=Math.PI/2;
+// graduations: 0 at the top to 50 cm³, on the same scale as the liquid level
+const CM3=1.43/23,ZERO=6.3;
+{const k=document.createElement('canvas');k.width=256;k.height=1536;const x=k.getContext('2d'),H=50*CM3+.12,py=v=>(.06+v*CM3)/H*1536;
+x.fillStyle='rgba(45,58,66,.7)';x.font='400 32px sans-serif';x.textBaseline='middle';
+for(let v=0;v<=50;v++){const five=v%5===0;x.fillRect(five?54:90,py(v)-1,five?88:40,2);if(five)x.fillText(v,152,py(v)+1)}
+const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;t.anisotropy=8;
+add(new T.CylinderGeometry(.168,.168,H,32,1,true,-1.6,3.2),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}),BU,0,ZERO+.06-H/2).renderOrder=4}
+// stopcock: glass sleeve, red key and handle
+const red=std(0xd3161f,{roughness:.32,envMapIntensity:.8});
+cyl(.115,.115,.3,jet,BU,0,2.9).rotation.x=Math.PI/2;
+cyl(.075,.075,.46,red,BU,0,2.9).rotation.x=Math.PI/2;
+cyl(.105,.105,.07,red,BU,0,2.9,-.22).rotation.x=Math.PI/2;
+const tap=new T.Group();BU.add(tap);tap.position.set(0,2.9,.21);
+{const h=new T.Shape(),w=.21,r=.055;h.moveTo(-w+r,-r);h.lineTo(w-r,-r);h.absarc(w-r,0,r,-Math.PI/2,Math.PI/2,false);h.lineTo(-w+r,r);h.absarc(-w+r,0,r,Math.PI/2,Math.PI*1.5,false);
+add(new T.ExtrudeGeometry(h,{depth:.06,bevelEnabled:true,bevelSize:.015,bevelThickness:.015,bevelSegments:2}),red,tap)}
+cyl(.05,.05,.05,red,tap,0,0,.09).rotation.x=Math.PI/2;
+// tapered jet below the tap, filled with acid
+lathe([[.022,2.23],[.034,2.25],[.052,2.5],[.075,2.66],[.075,2.82]],BU,jet).renderOrder=3;
+add(new T.TorusGeometry(.03,.01,8,24),std(0x33525f),BU,0,2.24).rotation.x=Math.PI/2;
+const acidMat=std(0x3fa9e6,{transparent:true,opacity:.6,roughness:.1,depthWrite:false});
+cyl(.04,.017,.57,acidMat,BU,0,2.535);cyl(.04,.04,.24,acidMat,BU,0,3.08);
+const acid=cyl(.135,.135,1,acidMat,BU);
+const meniscus=add(new T.TorusGeometry(.13,.011,8,48),std(0x17628a),BU);meniscus.rotation.x=Math.PI/2;
+function titration(q,st){
+const [t1,t2]=q;A.visible=B.visible=false;sp2.visible=false;heat.visible=dish.visible=false;cone.visible=G.visible=false;FN.visible=false;
+const swap=st?ease(t2,0,.1)-ease(t2,.1,.2):0,fresh=st===1&&t2>.1,u=st?ease(t2,.22,.66):ease(t1,.14,.75),run=st?t2>.22&&t2<.66:t1>.14&&t1<.75;
+const col=new T.Color(st===0||!fresh?0xf2d21b:0x9fdcf5);if(st===0||!fresh)col.lerp(new T.Color(0xf4801f),st?1:ease(t1,.71,.76));
+const sw=run?Math.sin(time*7)*.09:0,fx=-1.9+sw+7*swap;F.visible=true;F.position.set(fx,0,Math.cos(time*7)*(run?.06:0));
+FL.mat.color.copy(col);FL.mat.opacity=fresh?.6:.65;level(FL,.45+.2*u,fx,F.position.z,.69-.09*u);FL.top.material.color.copy(col);
+BU.visible=true;BU.position.set(-1.9-ease(t2,.96,1)*8,0,0);const full=st&&t2<.1?0:u,top=ZERO-23*CM3*full,h=top-3.18;acid.scale.y=h;acid.position.y=3.18+h/2;meniscus.position.set(0,top,0);
+const step=st?t2:t1,from=st?.22:.14,to=st?.66:.75;
+tap.rotation.z=Math.PI/2*(ease(step,from-.04,from-.005)-ease(step,to,to+.03));
+drops.forEach((m,i)=>{const e=(step-from)*dur[st]*1.6-i/3,k=e-Math.floor(e);m.visible=i<3&&e>=0&&Math.floor(e)+i/3<=(to-from)*dur[st]*1.6;m.material=water;m.position.set(-1.9,mix(2.21,.45+.2*u,k*k),0)});
+vol=(23*u).toFixed(1);
+const show=st?t2>.68&&t2<.96:t1>.77;rec.hidden=!show;if(show)record(st)}
+// enlarged meniscus and results table
+function record(st){const lines=Array.from({length:21},(_,i)=>{const y=10+i*4,big=i%10===0;return '<path d="M70 '+y+'h'+(big?30:i%5?12:20)+'" stroke="#222"/>'+(big?'<text x="108" y="'+(y+4)+'" font-size="12">'+(22+i/10)+'</text>':'')}).join('');
+const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td>'+(st?'<td><b>'+b+'</b></td>':'')+'</tr>';
+rec.innerHTML='<b>Burette reading / cm³</b><svg viewBox="0 0 150 100"><path d="M30 46Q65 56 100 46V100H30Z" fill="#9fdcf5"/><path d="M30 46Q65 56 100 46" fill="none" stroke="#17628a" stroke-width="2"/><path d="M30 0V100M100 0V100" stroke="#667"/>'+lines+'</svg><table>'+(st?'<tr><td></td><td>1st</td><td><b>Repeat</b></td></tr>':'')+row('Final','23.00')+row('Initial','0.00')+row('Used','23.00')+'</table>'+(st?'Same final reading: 23.00':'Recorded: 23.00 cm³ of acid')}
+let vol='0.0';
+const names3=['1. Titrate','2. Repeat','3. Heat, cool','4. Filter','5. Wash','6. Dry'],dur3=[24,24,26,22,16,20];
+const caps3=[['25.0 cm³ of potassium hydroxide with methyl orange. Add nitric acid and swirl.','Add acid drop by drop near the end point.','Yellow turns orange: the end point. Note the volume of acid used.'],['Repeat with fresh alkali and no indicator.','Add the same volume of acid, 23.00 cm³.','The solution is now pure potassium nitrate. It is colourless, tinted here so it can be seen.'],['Transfer the mixture to a crucible.','Heat until saturated. Do not heat to dryness.','Leave to cool. White crystals form.'],caps2[3],caps2[4],[caps2[5][0],caps2[5][1],'Pure, dry white potassium nitrate crystals.']];
+flame.material.opacity=.5;flame.material.blending=T.AdditiveBlending;flame.material.depthWrite=false;
+add(new T.ConeGeometry(.085,.36,16),new T.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:.8,depthWrite:false}),flame,0,-.11,0);
+// printed labels and filter paper fibres
+S.traverse(o=>{const m=o.material;if(m&&m.map&&m.map.image.width===256&&m.map.image.height===64){m.map.encoding=T.sRGBEncoding;m.map.anisotropy=4}});
+const fibre=speck('#f7f6f1',['#e6e3da','#ffffff','#dedbd2'],3500);[cone,under,over].forEach(o=>{o.material.map=fibre;o.material.roughness=1;o.material.envMapIntensity=.5});
+const blob=tex(128,(x,n)=>{const g=x.createRadialGradient(n/2,n/2,n*.12,n/2,n/2,n/2);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,n,n)});
+const ring=tex(128,(x,n)=>{const g=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);[[0,0],[.55,0],[.74,.7],[1,0]].forEach(([p,a])=>g.addColorStop(p,'rgba(0,0,0,'+a+')'));x.fillStyle=g;x.fillRect(0,0,n,n)});
+let shade;const wp=V(0,0);
+function behind(){R.getDrawingBufferSize(uRes.value);const w=Math.ceil(uRes.value.x*.6),h=Math.ceil(uRes.value.y*.6);if(bgRT.width!==w||bgRT.height!==h)bgRT.setSize(w,h);
+glass.visible=false;R.setRenderTarget(bgRT);R.render(S,cam);R.setRenderTarget(null);glass.visible=true}
+S.traverse(o=>{const m=o.material;if(!m||!m.isMeshStandardMaterial)return;if(m.metalness>.6)m.envMapIntensity=1.5;if(!m.transparent)o.castShadow=true});
+W.traverse(o=>{if(o.isMesh)o.castShadow=true});cone.castShadow=under.castShadow=over.castShadow=true;
+// surface finish: faint procedural variation so nothing looks perfectly smooth
+const noise=(lo,w,h,rx=1,ry=1)=>{const t=tex(256,(x,n)=>{x.fillStyle='#fff';x.fillRect(0,0,n,n);for(let i=0;i<5000;i++){const v=Math.floor(lo+Math.random()*(255-lo));x.fillStyle='rgb('+v+','+v+','+v+')';x.fillRect(Math.random()*n,Math.random()*n,w,h)}});t.encoding=T.LinearEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);return t};
+const brushed=noise(150,1,28,3,1),grainy=noise(170,2,2,3,3),smudge=noise(120,9,9);
+const finishAs=(m,o)=>{m.setValues(o);m.needsUpdate=true};
+[metal,steel].forEach(m=>finishAs(m,{metalness:.92,roughness:.42,roughnessMap:brushed,envMapIntensity:1.5}));
+const iron=std(0x4b5156,{metalness:.7,roughness:.65,roughnessMap:grainy,bumpMap:grainy,bumpScale:.006});
+BU.children.filter(o=>o.isMesh&&o.geometry.type==='BoxGeometry').forEach((o,i)=>o.material=i?steel:iron);
+finishAs(plastic,{roughness:.62,roughnessMap:grainy,bumpMap:grainy,bumpScale:.003,envMapIntensity:.7});
+finishAs(black,{roughness:.85,bumpMap:grainy,bumpScale:.008});
+finishAs(glass,{roughness:.07,roughnessMap:smudge});
+finishAs(glassRod,{roughness:.08,roughnessMap:smudge});
+[cone,under,over].forEach(o=>finishAs(o.material,{bumpMap:o.material.map,bumpScale:.012,roughness:1}));
+finishAs(dish.children[0].material,{roughness:.22,roughnessMap:smudge,bumpMap:grainy,bumpScale:.002,envMapIntensity:.9});
+// powders are matt and faceted; each grain differs a little in shade
+const tone=new T.Color();[ppt,G,xt].forEach(o=>{for(let i=0;i<o.instanceMatrix.count;i++){const v=.72+Math.random()*.28;o.setColorAt(i,tone.setRGB(v,v,v))}finishAs(o.material,{flatShading:true})});
+ppt.material.roughness=.85;
+function fit(){if(FL.top.visible&&Math.abs(F.rotation.z)<.01){const r=Math.min(.945,.955-(FL.plane.constant-F.position.y-.11)*.448);[FL.top,FL.men].forEach(o=>o.scale.set(r,r,1))}
+if(DL.top.visible&&Math.abs(dish.rotation.z)<.02){const h=DL.plane.constant-dish.position.y,P0=[[.09,0],[.12,.48],[.3,.76],[.66,.94]];let i=0;while(i<2&&h>P0[i+1][0])i++;const [a,b]=[P0[i],P0[i+1]],r=mix(a[1],b[1],cl((h-a[0])/(b[0]-a[0])));[DL.top,DL.men].forEach(o=>o.scale.set(r,r,1))}
+LIQ.forEach(l=>l.u.value=l.plane.constant)}
+function finish(){fit();if(!shade)shade=[[A,2.32,0],[B,2.32,0],[F,2.7,0],[W,1.8,0],[heat,2.1,0],[BU,1.9,-1.3]].map(([o,w,dx])=>{const m=add(new T.PlaneGeometry(w,o===A||o===B||o===F?w:w*.7),new T.MeshBasicMaterial({map:o===A||o===B||o===F?ring:blob,transparent:true,depthWrite:false}),S);m.rotation.x=-Math.PI/2;return{o,m,dx}});
+shade.forEach(({o,m,dx})=>{o.getWorldPosition(wp);let v=true;for(let q=o;q;q=q.parent)v=v&&q.visible;m.visible=v;m.position.set(wp.x+dx,.008,wp.z);m.material.opacity=.4*(1-cl(wp.y/1.1))});
+LIQ.forEach(l=>{l.men.visible=l.top.visible&&l.flat;l.men.material.color.copy(l.top.material.color);l.men.material.opacity=Math.min(.9,l.top.material.opacity+.3)})}
+function draw(){
+// restore precipitation colours, which the excess method changes
+ppt.material.color.set(yellow);FL.mat.color.set(0xe4f0e8);FL.mat.opacity=.35;drops.forEach(o=>o.material=water);
+rec.hidden=true;DL.top.visible=false;F.rotation.z=0;FN.position.set(0,0,0);cone.position.set(0,0,0);G.position.set(0,0,0);X.visible=mode>0;BU.visible=false;FN.visible=cone.visible=true;A.visible=true;la.visible=!mode;la2.visible=!!mode;
+let acc=0;const p=dur.map(d=>{const v=cl((time-acc)/d);acc+=d;return v}),f=p.findIndex(v=>v<1),st=f<0?p.length-1:f;
+const [a,b,w,d]=mode===2?[1,1,p[4],p[5]]:mode?[st?1:0,st>1?1:p[1],p[4],p[5]]:p;
+// stage 1 and 2 beakers
+const bk=ease(a,.08,.3)-ease(a,.62,.74),out=ease(b,0,.14),pB=ease(a,.3,.62),formed=ease(a,.32,.65);
+const ax=mix(-.6,1.9,out),move=ease(b,.14,.3)-ease(b,.76,.9),pf=mode&&st>1?ease(p[3],.3,.82):ease(b,.3,.75),back=ease(b,.9,1),aside=ease(w,0,.15);
+const hA=mode?mix(.8,0,pf):(a<1?mix(.8,1.45,pB):mix(1.45,0,pf));
+const lipA=pose(A,mix(ax,4.2,back),0,-1.25,3.6,move,.85+.55*pf,hA);
+const bx=2+ease(a,.74,.9)*2.4+out*5;const lipB=pose(B,bx,-.1,0,2.7,bk,.85+.5*pB,mix(.85,0,pB));B.visible=out<1;
+A.l.mat.color.set(0xdcefff).lerp(new T.Color(0xf4d34a),formed);A.l.mat.opacity=mix(.35,.55,formed);
+flow(s1,lipB,V(-.5,A.l.plane.constant,0),pB>.01&&pB<.99,.055,0xcfe9ff);
+if(move>.95&&pf>.01&&pf<.99)flow(s1,lipA,V(-1.9,2.75,0),true,.06,0xf0cc33);
+const stir=ease(a,.74,.82)*(1-ease(a,.94,1)),spin=time*5;
+const swirl=formed*3+ease(a,.74,1)*14,settle=ease(b,0,.14)*.45;
+ppt.count=a<.32?0:Math.floor(900*formed*(1-pf));
+P.forEach((q,i)=>{const r=Math.sqrt(q[0])*.76,th=q[1]*6.283+swirl*(1.3-r)+Math.sin(time+i)*.05;D.position.set(r*Math.cos(th),.13+q[2]*hA*(1-settle),r*Math.sin(th));D.scale.setScalar(.55);D.updateMatrix();ppt.setMatrixAt(i,D.matrix)});ppt.instanceMatrix.needsUpdate=true;
+// rod rests on bench, then stirs
+rod.position.set(mix(.9,-.6+.3*Math.cos(spin),stir),mix(.06,.35,stir)+Math.sin(stir*3.14),mix(1.8,.3*Math.sin(spin),stir));rod.rotation.z=mix(1.5708,-.22,stir);
+// funnel assembly
+const fin=ease(b,0,.14),fx=mix(-7,-1.9,fin)-ease(d,.3,.45)*1.5;F.position.set(fx,0,0);F.visible=fin>0;
+const fill=pf*.55+w*.12;level(FL,fill>.01?.05+fill:-9,fx,0,fill>.01?.95-fill*.42:0);
+// filter paper: cone -> lifted -> flat
+const lift=ease(d,.04,.2),open=ease(d,.2,.34),down=ease(d,.34,.45),beta=mix(.69,1.5708,open),px=mix(mix(fx,-1,lift),-.6,down),py=mix(mix(2.0,4,lift),.075,down);
+const at=(r,t,o)=>V(px+r*Math.sin(beta)*Math.cos(t),py+r*Math.cos(beta)+o,r*Math.sin(beta)*Math.sin(t));
+const pos=cone.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=base[i*3],y=base[i*3+1],v=at(Math.hypot(x,y),Math.atan2(y,x),0);pos.setXYZ(i,v.x,v.y,v.z)}pos.needsUpdate=true;cone.geometry.computeVertexNormals();cone.geometry.computeBoundingSphere();cone.visible=fin>0;
+const press=ease(d,.62,.7)-ease(d,.76,.86),dry=ease(d,.64,.8);
+const xl=mode&&st>2;G.geometry=xl?crys:grain;G.count=Math.floor((xl?170:700)*pf);G.visible=fin>0;G.material.color.set(0xd9a900).lerp(new T.Color(0xf8d52a),dry);G.material.roughness=xl?.08:mix(.18,.9,dry);G.material.metalness=xl?.25:0;
+Q.forEach((q,i)=>{const wob=Math.sin(w*3.14)*Math.sin(time*9+i)*.015,v=at(Math.sqrt(q[0])*mix(.6,.75,open),q[1]*6.283,.04+q[2]*.09*(1-press*.7)*(1-dry*.5)+wob);D.position.copy(v);D.scale.setScalar(.7+q[2]*.6);D.rotation.set(0,0,0);if(xl){D.position.y+=.04;D.rotation.set((q[2]-.5)*.9,q[1]*40,(q[0]-.5)*.9)}D.updateMatrix();G.setMatrixAt(i,D.matrix)});G.instanceMatrix.needsUpdate=true;
+const u=ease(d,0,.18);place(under,-.6,.05,0,u,-1);
+const o1=ease(d,.46,.62),o2=ease(d,.84,.96),ox=mix(mix(4.6,-.6,o1),2.3,o2),oy=mix(mix(.08,.19,o1),.09,o2)+Math.sin(o1*3.14)*1.8+Math.sin(o2*3.14)*1.8-press*.04;
+over.position.set(ox,oy,0);over.visible=d>0;over.position.x+=(1-u)*8;damp.position.set(ox,oy+.008,0);damp.material.opacity=.3*ease(d,.64,.76);damp.visible=d>.62;
+// wash bottle
+const wk=ease(w,.05,.3)-ease(w,.82,1),sq=w>.35&&w<.75;W.position.set(mix(6,.1,wk),mix(0,2,wk)+Math.sin(wk*3.14),.1);W.rotation.z=wk*.55;W.visible=true;W.updateMatrixWorld();
+flow(s2,W.localToWorld(V(-1.2,2.35)),V(-1.9+Math.sin(time*2)*.3,2.7,Math.cos(time*2)*.2),sq,.028,0xbfe2f5);
+// drips and splashes
+const drip=(pf>.05&&b<.95)||(w>.4&&w<.92),spl=(pB>.02&&pB<.98);
+drops.forEach((m,i)=>{const k=(time*1.3+i/16)%1;if(i<3&&drip){m.visible=true;m.position.set(fx,mix(1.1,FL.plane.constant,k*k),0)}else if(spl){m.visible=true;const t=i*2.4;m.position.set(-.5+Math.cos(t)*k*.3,A.l.plane.constant+Math.sin(k*3.14)*.22,Math.sin(t)*k*.3)}else m.visible=false});
+cap.textContent=[caps,caps2,caps3][mode][st][Math.min(2,Math.floor(p[st]*3))];
+[...n.children].forEach((x,i)=>x.setAttribute('aria-current',i===st));
+if(mode)excess(p,st,pf);
+if(mode===2&&st<2)titration(p,st);
+[A,B].forEach(g=>g.l.top.visible=g.l.top.visible&&g.visible);
+if(mode===2&&st<2)cap.textContent+=" Acid added: "+vol+" cm³.";
+s.value=time/tot*1000;frame(time);finish();R.shadowMap.needsUpdate=true;behind();R.render(S,cam)}
+function setMode(i){mode=i;time=0;dur=[dur1,dur2,dur3][i];tot=dur.reduce((x,y)=>x+y,0);n.textContent='';
+[names,names2,names3][i].forEach((t,j)=>{const e=document.createElement('button');e.textContent=t;e.onclick=()=>{time=dur.slice(0,j).reduce((x,y)=>x+y,0)+.01;set(true)};n.append(e)});
+[...m.children].forEach((x,j)=>x.setAttribute('aria-current',i===j));
+document.querySelector('h1').textContent=i===2?'Preparing potassium nitrate by titration':i?'Preparing copper(II) sulfate, a soluble salt':'Preparing lead(II) iodide, an insoluble salt';
+eq.textContent=i===2?'KOH(aq) + HNO₃(aq) → KNO₃(aq) + H₂O(l)':i?'CuO(s) + H₂SO₄(aq) → CuSO₄(aq) + H₂O(l)':'Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)';
+drops.forEach(d=>d.material=water);set(true)}
+function set(v){playing=v;play.textContent=v?'Pause':time>=tot?'Replay':'Play'}
+[...m.children].forEach((x,i)=>x.onclick=()=>setMode(i));
+play.onclick=()=>{if(time>=tot)time=0;set(!playing)};s.oninput=()=>{time=s.value/1000*tot;set(false)};
+setMode(0);
+function size(){R.setSize(c.clientWidth,c.clientWidth*.75,false)}addEventListener('resize',size);size();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)set(false);
+function loop(ms){const dt=Math.min(.05,(ms-last)/1000);last=ms;if(playing){time=Math.min(tot,time+dt*sp.value);if(time>=tot)set(false)}now=ms/1000;draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
