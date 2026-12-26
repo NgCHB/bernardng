@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Virtual Titration – Observing the End Point</title>
+<meta name="claude:search" content="A 3D virtual chemistry lab where students add titrant drop by drop from a burette into a stirred conical flask and watch methyl orange change colour at the end point. Acid-base titration simulator.">
+<style>
+:root{--bg:#dfe8ea;--card:#fff;--ink:#14303a;--line:#b9cbd0;--go:#0f6674;--gt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14252c;--card:#1d333b;--ink:#e6f1f3;--line:#3c5861;--go:#5cc3d1;--gt:#082027}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14252c;--card:#1d333b;--ink:#e6f1f3;--line:#3c5861;--go:#5cc3d1;--gt:#082027}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:12px}h1{font-size:1.25rem;margin:0 0 8px}
+canvas{display:block;width:100%;height:56vh;min-height:340px;border-radius:14px;background:linear-gradient(#cfdde1 68%,#8fa3a9 68%)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}dl div{background:var(--card);padding:6px;border-radius:8px}dt{font-size:.75rem}dd{margin:0;font-weight:700}
+button,select{font:inherit;padding:10px 12px;margin:0 4px 6px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#one{background:var(--go);color:var(--gt);width:100%;font-weight:700;font-size:1.1rem}label{display:block;margin:6px 0}input{vertical-align:middle;accent-color:var(--go)}
+@media(max-width:440px){dl{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<h1>Virtual Titration – Observing the End Point</h1>
+<canvas id="c" aria-label="Burette above a stirred conical flask."></canvas>
+<dl><div hidden><dt>Drops</dt><dd id="n"></dd></div><div><dt>Volume added</dt><dd id="v"></dd></div><div hidden><dt>Estimated pH</dt><dd id="p"></dd></div><div><dt>Indicator colour</dt><dd id="s" aria-live="polite"></dd></div></dl>
+<button id="one">Add 1 Drop</button>
+<button id="five">Add 5 Drops</button><button id="run">Run to 24.00 cm³</button><button id="auto">Start auto titration</button><button id="pause">Pause</button><button id="reset">Reset Experiment</button><button id="undo" disabled>Undo</button>
+<label>Stirring speed <input id="spd" type="range" min="0.2" max="3" step="0.1" value="2"></label>
+<label>Indicator <select id="ind"><option value="mo">Methyl orange</option><option value="th">Thymolphthalein</option></select></label>
+<label>Set-up <select id="mode"><option value="acid">Acid in burette, alkali in flask</option><option value="alk">Alkali in burette, acid in flask</option></select></label>
+<p>Conical flask: 25.0 cm³ at 0.100 mol/dm³<br>Burette: 0.100 mol/dm³<br>1 drop = 0.05 cm³<br>End point = 25.00 cm³</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),T=THREE,cv=$('c');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,100);
+S.add(new T.HemisphereLight(0xffffff,0x667780,.8));const sun=new T.DirectionalLight(0xffffff,.7);sun.position.set(4,9,6);sun.castShadow=true;S.add(sun);
+function mesh(g,m,x=0,y=0,z=0){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!m.transparent;o.receiveShadow=true;S.add(o);return o}
+const std=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.4,metalness:.2},o));
+const glass=new T.MeshPhongMaterial({color:0xdff6ff,transparent:true,opacity:.18,shininess:200,specular:0xffffff,side:T.DoubleSide,depthWrite:false});
+const lathe=(pts,m)=>mesh(new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),48),m);
+const cyl=(a,b,h,m,x,y,z)=>mesh(new T.CylinderGeometry(a,b,h,32),m,x,y,z);
+mesh(new T.BoxGeometry(12,.3,7),std(0xd9dee0),0,-.55,0);
+mesh(new T.BoxGeometry(3,.4,2.6),std(0xf1f3f4),0,-.2,0);cyl(.16,.16,.1,std(0xd32f2f),.9,-.2,1.3).rotation.x=Math.PI/2;
+lathe([[0,.02],[.92,.02],[.976,.12],[.336,1.9],[.32,2.45],[.376,2.52]],glass).renderOrder=3;
+const U={L:{value:.95},T:{value:0},turn:{value:0},base:{value:new T.Color()},hit:{value:9},sp:{value:1},bd:{value:.38},pale:{value:0},
+D:{value:[...Array(8)].map(()=>new T.Vector4(0,1,0,0))},C:{value:[...Array(8)].map(()=>new T.Color())}};
+const liq=new T.Mesh(new T.BoxGeometry(2.4,2,2.4).translate(0,1,0),new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,depthTest:false,side:T.BackSide,
+vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
+fragmentShader:`precision highp float;varying vec3 w;uniform float L,T,turn,hit,sp,bd,pale;uniform vec3 base,C[8];uniform vec4 D[8];
+float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+1.),f.x),f.y),f.z);}
+float wall(float y){return .8*mix(1.15,.42,clamp((y-.12)/1.78,0.,1.));}
+float top(vec2 p){float r=length(p),d=length(p);
+return L-.11*min(sp,2.)*exp(-r*r*9.);}
+void main(){vec3 o=cameraPosition,d=normalize(w-o);
+float a=dot(d.xz,d.xz),b=dot(o.xz,d.xz),q=b*b-a*(dot(o.xz,o.xz)-.86);if(q<0.)discard;
+float t0=(-b-sqrt(q))/a,dt=2.*sqrt(q)/a/56.;vec3 col=vec3(0.);float al=0.;bool in0=false;
+for(int k=0;k<56;k++){vec3 p=o+d*(t0+dt*(float(k)+h(vec3(gl_FragCoord.xy,1.))));float r=length(p.xz);
+if(p.y<.05||p.y>top(p.xz)||r>wall(p.y)){in0=false;continue;}
+vec3 c=base;float den=bd;
+for(int i=0;i<8;i++){vec4 e=D[i];if(e.z<=0.)continue;float f=e.x/e.y;
+float an=e.w*2.6/(.55+1.6*r*r)+(p.y-L)*e.x*1.4;float cs=cos(an),sn=sin(an);
+vec2 x=mat2(cs,sn,-sn,cs)*p.xz;
+vec3 v=vec3(x.x,p.y,x.y)*5.+float(i)*7.;
+vec3 warp=vec3(n(v),n(v+19.),n(v+41.))-.5;
+vec3 g=vec3(x.x,p.y,x.y)+warp*(.08+.45*min(e.x,1.5))-vec3(.26*(1.-exp(-e.x*3.)),L-.08-(L-.35)*(1.-exp(-e.x*1.3)),0.);
+g.y*=.75-.35*min(f,1.);float sg=.09+.3*min(e.x*.6,1.);
+float m=exp(-dot(g,g)/(sg*sg));
+float rib=.25+1.5*pow(1.-abs(2.*n(v*2.2+warp*3.)-1.),4.);
+m=clamp(m*rib*e.z*(1.-smoothstep(.55,1.,f))*(1.6-f),0.,1.);
+c=mix(c,C[i],m);den=mix(den+m*3.5*(1.-pale),.04,m*pale);}
+float s=1.-exp(-den*dt*1.5);
+if(!in0&&p.y>top(p.xz)-dt*1.5){s=max(s,.12);}
+in0=true;col+=(1.-al)*s*c;al+=(1.-al)*s;if(al>.97)break;}
+if(al<.01)discard;gl_FragColor=vec4(col/al,min(al*1.15,.93));}`}));
+liq.renderOrder=1;liq.frustumCulled=false;S.add(liq);
+const drop_=[...Array(14)].map(()=>{const o=mesh(new T.SphereGeometry(.022,8,6),std(0xd6d9da,{transparent:true,opacity:.6,roughness:.05}));o.visible=false;return o});
+function splash(c){drop_.forEach(o=>{const a=Math.random()*6.28,u=.2+Math.random()*.5;o.material.color.copy(c);o.position.set(0,level(),0);o.v=new T.Vector3(Math.cos(a)*u,.6+Math.random()*.9,Math.sin(a)*u);o.visible=true})}
+const bar=new T.Group();S.add(bar);const white=std(0xffffff);
+const rod=new T.Mesh(new T.CylinderGeometry(.09,.09,.8,16),white);rod.rotation.z=Math.PI/2;bar.add(rod);
+for(const x of[-.4,.4]){const e=new T.Mesh(new T.SphereGeometry(.09,16,12),white);e.position.x=x;bar.add(e)}bar.position.y=.13;bar.scale.setScalar(.75);
+cyl(.17,.17,3,glass,0,5,0);const fill=cyl(.14,.14,1,new T.MeshPhongMaterial({color:0xd6d9da,transparent:true,opacity:.4}),0,5,0);
+cyl(.17,.05,.35,glass,0,3.32,0);cyl(.05,.025,.35,glass,0,2.98,0);
+const tap=cyl(.07,.07,.55,std(0xd32f2f),0,3.25,0);tap.rotation.x=Math.PI/2;
+const ink=std(0x14303a);for(let i=0;i<=20;i++)mesh(new T.BoxGeometry(i%5?.08:.16,.012,.01),ink,0,3.6+i*.14,.175);
+const grey=std(0x8a8f94,{metalness:.6,roughness:.45});const steel=std(0x8b969b,{metalness:.8,roughness:.3});cyl(.08,.08,7.2,grey,-1.9,3.2,-.6);mesh(new T.BoxGeometry(1.4,.2,1.8),grey,-1.9,-.3,-.6);
+const arm=mesh(new T.BoxGeometry(2,.12,.12),grey,-.95,5.4,-.3);arm.rotation.y=-.31;mesh(new T.BoxGeometry(.4,.2,.5),grey,0,5.4,-.1);
+S.children.forEach(o=>{if(o.position.y>2||o.position.x<-1)o.castShadow=false});
+const sg=new T.LatheGeometry([[0,-.075],[.042,-.063],[.066,-.03],[.07,0],[.058,.035],[.032,.075],[.014,.11],[0,.135]].map(p=>new T.Vector2(...p)),24);
+const dm=new T.ShaderMaterial({transparent:true,depthWrite:false,
+vertexShader:`varying vec3 n,v;void main(){vec4 m=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=-m.xyz;gl_Position=projectionMatrix*m;}`,
+fragmentShader:`varying vec3 n,v;void main(){vec3 N=normalize(n),V=normalize(v);float e=pow(1.-abs(dot(N,V)),1.6);
+float g=pow(max(dot(N,normalize(vec3(-.5,.6,.65))),0.),60.),b=pow(max(dot(N,normalize(vec3(.3,-.75,.55))),0.),10.);
+vec3 c=mix(vec3(.84,.85,.86),vec3(.24,.26,.28),e);c=mix(c,vec3(1.),clamp(g+b*.6,0.,1.));
+gl_FragColor=vec4(c,clamp(.22+e*.75+g+b*.4,0.,1.));}`});
+const RED=new T.Color('#e0234a'),ORG=new T.Color('#f5821f'),YEL=new T.Color('#f4dc6a');
+function hue(ph){return ph<3.75?RED.clone().lerp(ORG,Math.max(0,(ph-3.1)/.65)):ORG.clone().lerp(YEL,Math.min(1,(ph-3.75)/.65))}
+function pH(n){const acidMode=$('mode').value=='acid',fl=2.5e-3,add=n*5e-6,c=((acidMode?add-fl:fl-add))/((25+n*.05)/1000),h=c>=0?(c+Math.hypot(c,2e-7))/2:1e-14/((-c+Math.hypot(c,2e-7))/2);return-Math.log10(h)}
+let hold=0,bdT=.38,drops=0,queue=0,fall=[],auto=false,paused=false,wait=0,ang=0,yaw=.45;
+const bulk=new T.Color(),target=new T.Color();
+function ui(){const ph=pH(drops);const acid=$('mode').value=='acid',th=$('ind').value=='th',k=Math.sign(drops-500)||(th&&acid?1:0),names=th?['Colourless','Blue','Dark blue']:['Red','Orange','Yellow'],name=names[(th?!acid:acid)?(th?k:-k)+1:(th?-k:k)+1];target.copy({Red:RED,Orange:ORG,Yellow:YEL,Colourless:new T.Color('#e4f1f6'),Blue:new T.Color('#3672d9'),'Dark blue':new T.Color('#2b69dd')}[name]);bdT={Colourless:.04,Blue:.45,'Dark blue':.7}[name]||.38;U.pale.value=th&&acid?1:0;$('n').textContent=drops;$('v').textContent=(drops*.05).toFixed(2)+' cm³';$('p').textContent=ph.toFixed(2);$('s').textContent=name=='Dark blue'?'Blue':name;$('auto').textContent=auto?'Stop auto titration':'Start auto titration'}
+function reset(){hold=0;drops=queue=0;auto=false;fall.forEach(d=>S.remove(d));fall=[];clearDye();ui();bulk.copy(target);U.bd.value=bdT}
+const level=()=>.51+drops*.05/25*.15;
+let slot=0;const clearDye=()=>U.D.value.forEach(v=>v.z=0);
+function land(){const prev=$('s').textContent;drops++;ui();const acid=$('mode').value=='acid',d=500-drops,
+life=d>150?.8:d>20?1.6:d>0?3+2*(1-d/20):3,i=slot++%8,c=new T.Color($('ind').value=='th'?(acid?'#e4f1f6':'#1f4fd6'):(acid?'#e0234a':'#f4dc6a'));
+U.D.value[i].set(0,life,d>150?.75:d>0?.95:1.4,0);U.C.value[i].copy(c);U.hit.value=0;splash(c);
+if(auto&&drops>=500){auto=false;ui()}hold=drops==500?1:0;if(hold)$('s').textContent=prev}
+const past=[];let mode=$('mode').value,ind=$('ind').value;
+const total=()=>drops+queue+fall.length,save=()=>{past.push({n:total(),m:mode,i:ind});$('undo').disabled=false};
+$('undo').onclick=()=>{const q=past.pop();if(!q)return;$('mode').value=mode=q.m;$('ind').value=ind=q.i;reset();drops=q.n;ui();bulk.copy(target);U.bd.value=bdT;$('undo').disabled=!past.length};
+$('one').onclick=()=>{save();queue++};$('five').onclick=()=>{save();queue+=5};
+$('run').onclick=()=>{if(drops<480){save();fall.forEach(d=>S.remove(d));fall=[];drops=480;queue=0;clearDye();ui()}};
+$('auto').onclick=()=>{if(!auto)save();auto=!auto;ui()};$('reset').onclick=()=>{if(total())save();reset()};$('mode').onchange=$('ind').onchange=()=>{save();mode=$('mode').value;ind=$('ind').value;reset()};
+$('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause'};
+let last=0;function frame(ms){requestAnimationFrame(frame);const dt=Math.min(.05,(ms-last)/1000);last=ms;
+const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=Math.floor(w*R.getPixelRatio())||cv.height!=Math.floor(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const d=Math.max(12,9/cam.aspect);cam.position.set(Math.sin(yaw)*d,5.2,Math.cos(yaw)*d);cam.lookAt(0,2.5,0);
+if(!paused){const sp=+$('spd').value,L=level();ang+=dt*sp*9;bar.rotation.y=-ang;
+wait-=dt;if(wait<=0){if(queue>0){queue--;drip();wait=.22}else if(auto){drip();wait=drops<470?.08:drops<495?.35:1.6}}
+for(let i=fall.length-1;i>=0;i--){const o=fall[i];if(o.g<1){o.g=Math.min(1,o.g+dt/.18);o.scale.setScalar(.25+.85*o.g);o.position.y=2.8-.135*o.scale.y;continue}o.v+=9.8*dt;o.position.y-=o.v*dt;const k=Math.min(1,o.v/4);o.scale.set(1.1-.25*k,1.1-.1*k,1.1-.25*k);if(o.position.y<=L){S.remove(o);fall.splice(i,1);land()}}
+if(hold>0){hold-=dt;if(hold<=0)ui()}else{bulk.lerp(target,1-Math.exp(-dt*sp*.8));U.bd.value+=(bdT-U.bd.value)*(1-Math.exp(-dt*sp*.6))}
+U.L.value=L;U.T.value+=dt;U.turn.value+=dt*sp;U.sp.value=sp;U.hit.value+=dt;
+U.D.value.forEach(v=>{if(v.z>0){v.x+=dt;v.w+=dt*sp;if(v.x>v.y)v.z=0}});
+drop_.forEach(o=>{if(o.visible){o.v.y-=7*dt;o.position.addScaledVector(o.v,dt);if(o.position.y<L&&o.v.y<0)o.visible=false}})}
+U.base.value.copy(bulk);const left=Math.max(.05,2.8*(1-drops*.05/50));fill.scale.y=left;fill.position.y=3.5+left/2;
+R.render(S,cam)}
+function drip(){if(drops+fall.length>=1000){auto=false;ui();return}const o=mesh(sg,dm,0,2.78,0);o.castShadow=false;o.renderOrder=4;o.g=0;o.scale.setScalar(.25);o.v=0;fall.push(o)}
+reset();requestAnimationFrame(frame);
+</script></body></html>
