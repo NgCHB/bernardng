@@ -11,7 +11,10 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}dl div{backg
 button,select{font:inherit;padding:10px 12px;margin:0 4px 6px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 #one{background:var(--go);color:var(--gt);width:100%;font-weight:700;font-size:1.1rem}label{display:block;margin:6px 0}input{vertical-align:middle;accent-color:var(--go)}
 @media(max-width:440px){dl{grid-template-columns:1fr 1fr}}
-</style></head><body><main>
+</style></head><body>
+<!-- Back to home (added 2026-12-27) -->
+<a href="https://ngchb.github.io/bernardng/" style="position:fixed;top:12px;left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(15,23,42,.85);color:#ffffff;border:1px solid rgba(255,255,255,.2);border-radius:999px;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(8px)">&#171; Back to home</a>
+<main>
 <h1>Virtual Titration – Observing the End Point</h1>
 <canvas id="c" aria-label="Burette above a stirred conical flask."></canvas>
 <dl><div hidden><dt>Drops</dt><dd id="n"></dd></div><div><dt>Volume added</dt><dd id="v"></dd></div><div hidden><dt>Estimated pH</dt><dd id="p"></dd></div><div><dt>Indicator colour</dt><dd id="s" aria-live="polite"></dd></div></dl>
