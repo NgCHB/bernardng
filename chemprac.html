@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Chemistry O Level Practical Challenge (2026)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#6f747b;color:#111;font:15px/1.45 Arial,Helvetica,sans-serif}
+.page{position:fixed;inset:0;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.sheet{display:flex;max-width:640px;margin:0 auto;background:#fdfcf8;box-shadow:0 6px 18px #0006,3px 3px 0 #e4e2da,6px 6px 0 #cfccc3}
+.body{flex:1;min-width:0;padding:20px 16px 24px}
+.mg{width:22px;flex:none;border-left:1px solid #999;background:#eeede7;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.mg span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;font-weight:700;white-space:nowrap}
+h1{font-size:clamp(20px,5.6vw,28px);line-height:1.2;text-align:center}
+.sub{text-align:center;font-weight:700;margin-top:6px;letter-spacing:.2em}
+hr{border:0;border-top:2px solid #111;margin:16px 0}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:12px}
+input{display:block;width:100%;margin-top:4px;font:600 16px Arial;padding:10px;border:1.5px solid #333;border-radius:4px;background:#fff;color:#111;text-transform:uppercase}
+input:focus-visible,button:focus-visible{outline:3px solid #0b8fb0;outline-offset:2px}
+#err{color:#a12010;font-size:13px;min-height:20px}
+button{display:block;width:100%;font:700 15px Arial;padding:13px;border:2px solid #111;border-radius:6px;background:#111;color:#fff;cursor:pointer;margin-top:8px}
+button.alt{background:transparent;color:#111}
+.k{font-size:11px;font-weight:700;margin:12px 0 3px}
+.box{border:1.5px solid #111;min-height:36px;padding:6px 8px;font:700 17px 'Courier New',monospace;text-transform:uppercase;overflow-wrap:anywhere;background:#fff}
+.two{display:flex;gap:8px 18px;flex-wrap:wrap}
+.cells{display:flex}.cells b{width:30px;height:36px;border:1.5px solid #111;margin-right:-1.5px;background:#fff;font:700 18px/33px 'Courier New',monospace;text-align:center}
+.read{font-size:13.5px}.read p{margin-bottom:8px}
+.small{font-size:11px;color:#555;text-align:center;margin-top:14px}
+button.exp{text-align:left;padding:12px 14px}button.exp small{display:block;font-weight:400;font-size:12.5px;opacity:.85}
+.links{display:flex;gap:8px}.links button{font-size:13px;padding:9px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef4fa}
+body,input,button,.box,.cells b{font-family:Inter,system-ui,-apple-system,Roboto,sans-serif}
+h1{font-weight:400;font-size:clamp(17px,4.8vw,24px);color:#24344a;letter-spacing:-.01em}
+h1 .big{display:block;font-weight:700;font-size:clamp(46px,14vw,72px);line-height:1.05;letter-spacing:-.04em}
+h1 .pill{display:table;margin:12px auto 0;padding:4px 16px;border-radius:99px;background:#e6edf5;color:#34506f;font-size:14px;font-weight:600;letter-spacing:.06em}
+.sheet{border-radius:18px;box-shadow:0 10px 30px #0003}.body{padding:30px 22px}.mg{border-radius:0 18px 18px 0}
+hr{border-top:1px solid #d5dce5;margin:22px 0}label{font-weight:500;color:#34455c}
+input{border:1px solid #c3ccd8;border-radius:10px;font-family:Inter,system-ui,-apple-system,Roboto,sans-serif;font-weight:500}
+button{font-weight:600;border:1px solid #b7c8dc;border-radius:12px;background:#dbe7f3;color:#1d334f}
+button.alt{background:#fff;color:#34506f}
+.sheet{background:#fff;box-shadow:0 10px 30px #0003}
+h1,h1 .big{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700}
+button.exp{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:600}
+button.exp small,.read,.small,.sub{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:400}
+label,.k{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:500;letter-spacing:.04em}
+h1 .big{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;color:#111;line-height:1.3;text-align:center;font-size:20.7px}
+h1 .big{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:.24em!important;text-transform:uppercase;color:#111!important}
+h1 .big{margin-bottom:8px}
+#cover button.exp[data-x="1"]{margin-top:28px}#cover .links{margin-top:28px}#cover .links button{margin-top:0}
+</style></head><body>
+<!-- Home link -->
+<a href="https://ngchb.github.io/bernardng/" style="position:fixed;bottom:12px;right:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(15,23,42,.85);color:#ffffff;border:1px solid rgba(255,255,255,.2);border-radius:999px;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(8px)">&#171; Home</a>
+
+<main class="page" id="entry"><div class="sheet"><div class="body">
+<h1><span class="big">Chemistry</span> O Level Practical Challenge <span class="pill">2026</span></h1><hr>
+<form id="form" novalidate autocomplete="off">
+<label>Name<input id="iName" maxlength="40"></label>
+<label>Centre number<input id="iCentre" maxlength="6"></label>
+<label>Index number<input id="iIndex" maxlength="4" inputmode="numeric"></label>
+<div id="err" role="alert"></div><button type="button" id="next">Next</button><button type="button" class="alt" id="skip" style="width:100%;margin-top:8px">Skip</button></form>
+</div></div></main>
+
+<main class="page" id="cover" hidden><div class="sheet"><div class="body">
+<h1><span class="big">Chemistry</span> O Level Practical Challenge <span class="pill">2026</span></h1><hr>
+<div class="k">CANDIDATE NAME</div><div class="box" id="cName"></div>
+<div class="two"><div><div class="k">CENTRE NUMBER</div><div class="cells" id="cCentre"></div></div><div><div class="k">INDEX NUMBER</div><div class="cells" id="cIndex"></div></div></div>
+<hr><div class="read"><p><b>READ THESE INSTRUCTIONS FIRST</b></p><p>Choose either experiment to start. You may return to this page and attempt the other one.</p><p>Read all the instructions for an experiment carefully before you begin it.</p></div>
+<button class="exp" data-x="1">Experiment 1: Titration<small id="d1">Identify an unknown acid</small></button>
+<button class="exp" data-x="2">Experiment 2: QA<small id="d2">Investigate D, E and F</small></button>
+<div class="links"><button class="alt" id="edit">Edit details</button><button class="alt" id="fresh">New candidate</button></div>
+<p class="small">Practice paper. Not an official examination document.</p>
+</div><div class="mg" aria-hidden="true"><span>DO NOT WRITE IN THIS MARGIN</span><span>DO NOT WRITE IN THIS MARGIN</span></div></div></main>
+<script type="text/plain" id="app1"><!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Chemistry Practical Guru</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#e9eef4;color:#0d2147;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{user-select:none;-webkit-user-select:none}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1100px;margin:0 auto;background:#f6f9fc}
+header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0b1f45;color:#fff}
+header .t{flex:1;min-width:0}header b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prog{height:4px;background:#ffffff26;border-radius:3px;margin-top:4px}#prog i{display:block;height:100%;width:0;background:#35d0e6;border-radius:3px;transition:width .5s}
+#score{font-weight:700;color:#7ee8f7;font-variant-numeric:tabular-nums;font-size:13px}
+.ic{width:32px;height:32px;border-radius:8px;border:0;background:#ffffff1c;color:#fff;font-size:15px;cursor:pointer;flex:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#stageWrap{flex:1;min-height:0;position:relative;overflow:hidden}
+#stage{width:100%;height:100%;display:block;touch-action:none}
+#panel{background:#fff;border-top:1px solid #d5e0ec;padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-height:48%;overflow:auto}
+#task{font-weight:600;font-size:14px}#sub{font-size:12.5px;color:#54678a}
+#ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px}
+button.b{border:0;border-radius:10px;background:linear-gradient(#1a3c78,#0f2a5a);color:#fff;font:600 14px system-ui;padding:11px 14px;cursor:pointer;touch-action:none}
+button.b.alt{background:#e3edf7;color:#0f2a5a}button.b.cy{background:linear-gradient(#19b4d0,#0b8fb0)}
+button.b:active{transform:scale(.97)}
+input[type=range]{width:100%;accent-color:#0b8fb0;height:30px}
+input[type=text],select{font:600 16px system-ui;border:2px solid #b9cbe0;border-radius:8px;padding:6px 8px;width:92px;color:#0d2147;background:#fff;user-select:text;-webkit-user-select:text}
+select{width:auto}
+input.ok{border-color:#1a9c6b;background:#e9f8f1}input.no{border-color:#d9822b;background:#fff4e6}
+@media(min-width:820px) and (orientation:landscape){main{flex-direction:row}#panel{width:340px;max-height:none;border-top:0;border-left:1px solid #d5e0ec;padding:18px}#task{font-size:17px}#sub{font-size:14px}}
+.ov{position:absolute;inset:0;background:#08152ecc;display:flex;align-items:center;justify-content:center;padding:12px;z-index:20;backdrop-filter:blur(3px)}
+.card{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:440px;max-height:100%;overflow:auto;box-shadow:0 20px 60px #0007;animation:pop .28s}
+.card h2{font-size:19px;margin-bottom:6px}.card p{margin:6px 0;font-size:14px}.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.card svg.ill{display:block;margin:4px auto;width:150px;height:110px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b4610e;background:#fff1de;border-radius:6px;padding:2px 8px}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.stars{font-size:44px;text-align:center;letter-spacing:6px}.stars span{display:inline-block;color:#d3dce8;animation:star .5s both}
+.stars span.on{color:#f5b301;text-shadow:0 3px 10px #f5b30166}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.35)}}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff;color:#000;font-family:"Times New Roman",serif}
+td,th{border:1.2px solid #222;padding:3px 4px;text-align:center}th:first-child,td:first-child{text-align:left;min-width:110px}
+td input[type=text]{width:58px;font-size:14px;padding:3px;border-radius:4px}
+.scroll{overflow-x:auto}
+.confetti{position:absolute;width:8px;height:12px;top:-20px;z-index:30;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(90vh) rotate(720deg);opacity:0}}
+/* title screen */
+#home{position:fixed;inset:0;z-index:10;background:#eef4fa;display:flex;flex-direction:column;overflow:auto}
+#home svg{width:100%;flex:1;min-height:220px;display:block}
+#home .m{background:linear-gradient(#0b1f45,#081634);color:#fff;text-align:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+#home h1{font-size:clamp(23px,6.6vw,40px);letter-spacing:.04em;line-height:1.1}
+#home h3{color:#56dcef;font-size:clamp(13px,3.8vw,18px);letter-spacing:.18em;margin-top:4px}
+#home p{opacity:.85;font-size:13px;margin:5px 0}
+#home .row{display:flex;flex-direction:column;gap:7px;max-width:340px;margin:8px auto 0}
+.bubble{animation:bub 3s linear infinite}@keyframes bub{to{transform:translateY(-40px);opacity:0}}
+.float{animation:sh 4s ease-in-out infinite}@keyframes sh{50%{opacity:.25}}
+.glow{animation:gl 1.1s ease-in-out infinite;cursor:pointer}@keyframes gl{50%{filter:drop-shadow(0 0 8px #12c4e6) drop-shadow(0 0 3px #12c4e6)}}
+.drag{cursor:grab}.tap{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.card,.stars span,.confetti{animation:none}}
+.ov.exam{background:#6f747b;padding:0;backdrop-filter:none;z-index:25}
+.card.paper{max-width:760px;height:100%;border-radius:0;box-shadow:none;animation:none;background:transparent;padding:10px 9px calc(16px + env(safe-area-inset-bottom));color:#111;font-family:Arial,Helvetica,sans-serif;text-align:left}
+.paper .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper .sheet{display:flex;background:#fdfcf8;box-shadow:0 6px 18px rgba(0,0,0,.4),3px 3px 0 #e4e2da,6px 6px 0 #cfccc3;margin-right:5px}
+.paper .body{flex:1;min-width:0;padding:10px 10px 14px 14px}
+.paper .pg{text-align:center;font-weight:700;font-size:14px;margin-bottom:14px}
+.paper .sheet p{font-size:14.5px;line-height:1.45;margin:0 0 14px}
+.paper ul{margin:0 0 14px 18px;font-size:14.5px;line-height:1.6}.paper li{padding-left:6px}
+.paper sub,.paper sup{line-height:0;font-size:.7em}
+.paper .st{display:grid;grid-template-columns:45px 1fr;column-gap:3px;font-size:14px;line-height:1.45}
+.paper .st p{font-size:14px}
+.paper .turn{text-align:right;font-weight:700;font-size:13px;margin-top:8px}
+.paper .mg{width:22px;flex:none;border-left:1px solid #999;background:#eeede7;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.paper .mg span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.paper .note{font-size:12.5px;color:#fff;margin:14px 0 4px;text-align:center}
+.paper .row{justify-content:center}.paper .row .b{background:#111;border-radius:6px}
+#home .bk{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:2;background:#fff;color:#0b1f45;border:1px solid #9cc9e8;border-radius:20px;padding:8px 14px;font-size:14px}#home h2{font-size:clamp(18px,5.2vw,26px);line-height:1.25}#home .mr{display:flex;gap:7px}#home .mr .b:first-child{flex:1}#home .mr .q{width:46px;flex:none;border:1px solid #56dcef;border-radius:10px;background:none;color:#fff;font-size:18px}#home .d{font-size:13px;line-height:1.4;text-align:left;padding:0 4px}.paper .row .b{background:#dbe7f3!important;color:#1d334f!important;border:1px solid #b7c8dc!important}</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600&display=swap" rel="stylesheet"><style>#home h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:600}#home .d{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:400}#home .b,#home .bk{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:500;letter-spacing:.03em}</style><style>#home{background:#6f747b;padding:calc(12px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom))}
+#home .hc{flex:none;width:100%;max-width:640px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 10px 30px #0003;padding:16px 22px 26px;color:#24344a;text-align:center}
+#home .chem{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;color:#111;line-height:1.3;text-align:center;font-size:20.7px}
+#home .pill{display:inline-block;margin-top:10px;padding:4px 16px;border-radius:99px;background:#e6edf5;color:#34506f;font:600 14px Inter,system-ui,Roboto,sans-serif;letter-spacing:.06em}
+#home h2{margin-top:8px;color:#24344a;font-size:clamp(19px,5.4vw,26px)}
+#home hr{border:0;border-top:1px solid #d5dce5;margin:16px 0}
+#home svg{flex:none;height:auto;min-height:0;max-height:38vh;border-radius:12px}
+#home .m{background:none;color:#24344a;padding:0}
+#home .row{max-width:none;margin-top:16px}
+#home .b,#home .b.cy,#home .b.alt{background:#fff!important;color:#1d334f!important;border:1px solid #b7c8dc!important;border-radius:12px;box-shadow:none;padding:13px}
+#home .b.cy{background:#dbe7f3!important}
+#home .mr .q{background:#fff;color:#34506f;border:1px solid #b7c8dc;border-radius:12px}
+#home .d{color:#34455c}
+#home .bk{position:static;display:block;margin:0 0 10px -8px;background:#fff;color:#34506f;border:1px solid #b7c8dc;border-radius:12px}
+</style><style>#home .chem{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:.24em!important;text-transform:uppercase;color:#111!important}</style></head><body>
+<div id="app"><header><div class="t"><b id="stageName">Laboratory</b><div id="prog"><i></i></div></div><span id="score">0 pts</span>
+<button class="ic" id="bInfo" aria-label="Experiment information">ⓘ</button><button class="ic" id="bHint" aria-label="Hint">💡</button><button class="ic" id="bMute" aria-label="Mute">🔊</button><button class="ic" id="bPause" aria-label="Pause">⏸</button><button class="ic" id="bRe" aria-label="Restart">↻</button></header>
+<main><div id="stageWrap"><svg id="stage" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet"></svg></div><div id="panel"><div id="task"></div><div id="sub"></div><div id="ctl"></div></div></main></div>
+<script>
+/* ---------- CHEMISTRY ---------- */
+const C_A=0.130, C_B=0.240, V_B=25.0, DROP=0.05;
+const ACIDS={HCl:{name:'Hydrochloric acid',f:'HCl',ratio:1,eq:'HCl + NaOH → NaCl + H₂O'},
+ H2SO4:{name:'Sulfuric acid',f:'H₂SO₄',ratio:2,eq:'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O'},
+ H3PO4:{name:'Phosphoric acid',f:'H₃PO₄',ratio:3,eq:'H₃PO₄ + 3NaOH → Na₃PO₄ + 3H₂O'}};
+/* pH from charge balance. H3PO4 follows the 1:3 full-neutralisation convention */
+function pHof(acid,vA){
+  if(acid==='H2SO4')vA*=23.0722/23.10;              /* end-point set at 23.10 cm³ */
+  const V=(V_B+vA)/1000, na=C_B*V_B/1000/V, ca=C_A*vA/1000/V;
+  let lo=0,hi=14;
+  for(let i=0;i<50;i++){
+    const p=(lo+hi)/2,h=10**-p,oh=1e-14/h; let an;
+    if(acid==='HCl')an=ca;
+    else if(acid==='H2SO4')an=ca*(1+0.012/(0.012+h));
+    else an=ca*3;                          /* tribasic: full neutralisation, 1:3 */
+    if(na+h-oh-an>0)lo=p;else hi=p;          /* electroneutrality */
+  }
+  return (lo+hi)/2;
+}
+function endVol(acid){let lo=0,hi=80;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(pHof(acid,m)>9.4)lo=m;else hi=m;}return lo;}
+
+/* ---------- APPARATUS & HAND ART (SVG strings) ---------- */
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f2=v=>v.toFixed(2);
+const BLUE='#1747d1', CLEAR='#dcebf5';
+const DEFS=`<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#7f9bbb" stop-opacity=".45"/><stop offset=".12" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#cfe3f2" stop-opacity=".12"/><stop offset=".8" stop-color="#cfe3f2" stop-opacity=".1"/><stop offset=".92" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#6f8cae" stop-opacity=".5"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#56616e"/><stop offset=".35" stop-color="#e4eaf0"/><stop offset=".6" stop-color="#98a3af"/><stop offset="1" stop-color="#48525e"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c6a0"/><stop offset=".6" stop-color="#dca57c"/><stop offset="1" stop-color="#bd8058"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9fbfd"/><stop offset="1" stop-color="#e1e9f2"/></linearGradient>
+<linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5ced8"/><stop offset=".08" stop-color="#eef2f6"/><stop offset=".3" stop-color="#d4dce5"/><stop offset="1" stop-color="#a7b3c1"/></linearGradient>
+<linearGradient id="amber" x1="0" x2="1"><stop offset="0" stop-color="#6e3b0c"/><stop offset=".25" stop-color="#c9812f"/><stop offset="1" stop-color="#60320a"/></linearGradient>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>`;
+const txt=(x,y,t,s=11,c='#0d2147',a='middle',w=600)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-weight="${w}" font-family="system-ui" style="pointer-events:none">${t}</text>`;
+const shadow=(x,y,rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.16}" fill="url(#sh)"/>`;
+function lab(benchY=500){
+  return `<rect x="-600" y="-400" width="1600" height="1500" fill="url(#wall)"/><rect x="-600" y="${benchY}" width="1600" height="800" fill="url(#bench)"/><path d="M-600 ${benchY}h1600" stroke="#8c9aab" stroke-width="2"/>`;
+}
+function flaskSvg(liq=0,color=CLEAR,op=.55,swirl=0,plume=0){ /* origin: centre of base */
+  const h=liq?14+liq*.95:0, y=-h, hw=50-h*.56, tilt=swirl*5;
+  let s=shadow(0,2,62);
+  if(h>0){s+=`<path d="M${-hw} ${y+tilt} Q0 ${y+6-tilt} ${hw} ${y-tilt} L49 -9 Q52 -2 43 -2 H-43 Q-52 -2 -49 -9Z" fill="${color}" opacity="${op}"/>
+    <ellipse cx="0" cy="${y+1.5}" rx="${hw}" ry="3.4" fill="#fff" opacity=".35" transform="rotate(${-tilt*.8} 0 ${y})"/>`;
+    if(plume>0.02)s+=`<g opacity="${clamp(plume,0,.95)}" fill="#f2f8ff"><ellipse cx="${swirl*12}" cy="${y+9}" rx="${6+plume*16}" ry="${5+plume*6}"/><path d="M${-4+swirl*10} ${y+4} q${10+swirl*14} 8 ${-2} ${10+plume*14}" stroke="#f2f8ff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;}
+  s+=`<path d="M-15 -118 V-82 L-52 -10 Q-56 0 -44 0 H44 Q56 0 52 -10 L15 -82 V-118" fill="url(#gl)" stroke="#6c89a8" stroke-width="2"/>
+  <ellipse cx="0" cy="-118" rx="17" ry="3.5" fill="none" stroke="#6c89a8" stroke-width="2.5"/><path d="M-10 -78 L-40 -18" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+  [25,45,65].forEach((v,i)=>s+=`<path d="M14 ${-22-i*16}h12" stroke="#fff" opacity=".9"/>`);
+  return s;}
+function beakerSvg(label,sub,color='#cfe6f7',lvl=.7){ /* origin: centre of base */
+  return shadow(0,2,46)+`<rect x="-34" y="${-86*lvl}" width="68" height="${86*lvl-2}" rx="6" fill="${color}" opacity=".6"/><ellipse cx="0" cy="${-86*lvl}" rx="33" ry="3" fill="#fff" opacity=".6"/>
+  <path d="M-38 -96 Q-36 -92 -36 -86 V-8 Q-36 0 -28 0 H28 Q36 0 36 -8 V-96" fill="url(#gl)" stroke="#6c89a8" stroke-width="2"/><rect x="-26" y="-44" width="52" height="28" rx="3" fill="#fff" stroke="#9fb3c9"/>${txt(0,-31,label,12)}${txt(0,-20,sub,8)}`;}
+function bottleSvg(label,sub,col='url(#gl)',cap='#fff'){
+  return shadow(0,2,38)+`<rect x="-28" y="-80" width="56" height="78" rx="9" fill="#d8ebf8" opacity=".75"/><path d="M-12 -100 V-92 Q-28 -86 -30 -74 V-8 Q-30 0 -22 0 H22 Q30 0 30 -8 V-74 Q28 -86 12 -92 V-100Z" fill="${col}" stroke="#6c89a8" stroke-width="1.6"/>
+  ${cap==='none'?'<ellipse cy="-100" rx="12" ry="2.5" fill="none" stroke="#6c89a8" stroke-width="2"/>':`<rect x="-14" y="-112" width="28" height="13" rx="3" fill="${cap}" stroke="#7d8ca1" stroke-width="1.4"/>`}<rect x="-27" y="-62" width="54" height="36" rx="3" fill="#fff" stroke="#9fb3c9"/>${txt(0,-46,label,12)}${txt(0,-33,sub,7.5)}`;}
+/* indicator dropper lid: origin at bottom of the white cap */
+function dropperLid(tube){return (tube?`<path d="M-3 0V46L-1.2 58H1.2L3 46V0" fill="#eef7ff" fill-opacity=".85" stroke="#6c89a8"/>`:'')
+  +`<path d="M-7 -14V-30Q-7 -40 0 -40Q7 -40 7 -30V-14Z" fill="#d32f2f" stroke="#8e1b1b"/><rect x="-14" y="-14" width="28" height="15" rx="3" fill="#fff" stroke="#7d8ca1" stroke-width="1.4"/>`;}
+function indBottle(lid=true){return bottleSvg('','','url(#amber)','none')+txt(0,-41,'indicator',11)+(lid?`<g transform="translate(0 -99)">${dropperLid(false)}</g>`:'');}
+function washSvg(){return shadow(0,2,30)+`<path d="M-20 -62Q-24 -70 -8 -74V-84H8V-74Q24 -70 20 -62V-6Q20 0 14 0H-14Q-20 0 -20 -6Z" fill="#f4f8fc" stroke="#8ea6c0" stroke-width="1.6"/><path d="M0 -84V-96Q0 -102 -8 -102L-30 -88" fill="none" stroke="#7d8ca1" stroke-width="5.5" stroke-linecap="round"/><path d="M0 -84V-96Q0 -102 -8 -102L-30 -88" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>${txt(0,-36,'Distilled',8)}${txt(0,-26,'water',8)}`;}
+function funnelSvg(){return `<path d="M-30 -36H30L6 -6V26L-5 22V-6Z" fill="url(#gl)" stroke="#6c89a8" stroke-width="2"/><ellipse cx="0" cy="-36" rx="30" ry="5" fill="none" stroke="#6c89a8" stroke-width="2"/>`;}
+function standSvg(x,base=500){return shadow(x+30,base,90)+`<rect x="${x-20}" y="${base-14}" width="140" height="14" rx="3" fill="#3b4655"/><rect x="${x-5}" y="-70" width="10" height="${base+56}" fill="url(#steel)"/>`;}
+function clampSvg(x,tx,y){return `<rect x="${x}" y="${y-4}" width="${tx-x-12}" height="8" fill="url(#steel)"/><rect x="${x-10}" y="${y-10}" width="20" height="20" rx="3" fill="#46515f"/><path d="M${tx-20} ${y-9}h8v18h-8zM${tx+12} ${y-9}h7v18h-7z" fill="#46515f"/><rect x="${tx-13}" y="${y-8}" width="26" height="3" fill="#46515f"/>`;}
+/* burette: origin top-centre of tube; 0.00 at y=34, 50.00 at y=334 (6 px per cm³) */
+function buretteSvg(o={}){
+  const {r=50.6,open=0,bubble=false,full=true}=o, y=34+r*6;
+  let s='';
+  if(r<52&&full)s+=`<rect x="-9" y="${y}" width="18" height="${348-y}" fill="#8fc4e8" opacity=".55"/><path d="M-9 ${y-2}Q0 ${y+5} 9 ${y-2}" fill="none" stroke="#1f5f93" stroke-width="1.6"/>`;
+  if(full&&r<52)s+=`<rect x="-4" y="346" width="8" height="24" fill="#8fc4e8" opacity=".6"/><path d="M-3.5 378L-1.500 414H1.500L3.5 378Z" fill="#8fc4e8" opacity=".7"/>`;
+  s+=`<path d="M-11 0V342L-5 352V370M11 0V342L5 352V370" fill="none" stroke="#6c89a8" stroke-width="1.8"/><rect x="-11" y="0" width="22" height="342" fill="url(#gl)"/><ellipse cx="0" cy="0" rx="13" ry="3" fill="none" stroke="#6c89a8" stroke-width="2"/>`;
+  s+=`<g class="grad" transform="scale(${o.turn==null?1:o.turn} 1)">`;
+  for(let v=0;v<=50;v++){const yy=34+v*6;s+=`<path d="M${v%5?3:-2} ${yy}H11" stroke="#13233f" stroke-width="${v%5?.5:1}"/>`;if(v%10==0)s+=txt(-4,yy+2.500,v,6.5,'#13233f');}
+  s+=`</g><path d="M-7 8V336" stroke="#fff" stroke-width="2" opacity=".7"/>
+  <rect x="-7" y="362" width="14" height="14" rx="3" fill="#eef2f6" stroke="#5c6b7e"/><g transform="translate(0 369) rotate(${open})"><rect x="-17" y="-4" width="34" height="8" rx="4" fill="#d32f2f"/><circle r="4" fill="#8e1b1b"/></g>
+  <path d="M-5 376L-2 416M5 376L2 416" stroke="#6c89a8" stroke-width="1.5" fill="none"/>`;
+  if(bubble)s+=`<ellipse cx="0" cy="388" rx="3.6" ry="8.5" fill="#fff"/>`;
+  return s;}
+/* volumetric pipette: origin at tip. mark at y=-205 */
+const PM=-205;
+function pipLevelY(u){ /* u = cm³ relative to empty: 25 = on the mark */
+  if(u<=0)return -4; if(u<1.5)return -4-u/1.5*118; if(u<23.5)return -122-(u-1.5)/22*52; return -174-(u-23.5)/1.5*31; }
+/* three-valve filler (A, S, E). origin: bottom of the S tube. d: bulb deflation 0..1 */
+function fillerSvg(d=0,press='',hit=false){
+  const red='#c73b3b',dk='#7d2020',tube='#a83232',rx=36*(1-.38*d),ry=36*(1-.1*d);
+  const v=(k,x,y)=>`<circle cx="${x}" cy="${y}" r="${press===k?9:7.5}" fill="${press===k?'#ffd84d':'#fff'}" stroke="${dk}" stroke-width="1.5"/>${txt(x,y+3.5,k,10,dk)}`
+    +(hit?`<circle id="v${k}" cx="${x}" cy="${y}" r="15" fill="#fff" opacity="0" style="cursor:pointer"/>`:'');
+  return `<g stroke="${dk}" stroke-width="1.5">
+   <rect x="-9" y="-50" width="18" height="50" fill="${tube}"/><rect x="-12" y="-5" width="24" height="7" rx="3" fill="${red}"/>
+   <rect x="-26" y="-33" width="18" height="14" fill="${tube}"/><circle cx="-35" cy="-26" r="${press==='E'?10:12}" fill="${red}"/><rect x="-50" y="-35" width="5" height="18" rx="2" fill="${red}"/>
+   <rect x="-15" y="-64" width="30" height="16" rx="3" fill="${red}"/>
+   <rect x="-9" y="-160" width="18" height="34" fill="${tube}"/><rect x="-12" y="-163" width="24" height="6" rx="2" fill="${red}"/>
+   <ellipse cx="0" cy="-98" rx="${rx}" ry="${ry}" fill="${red}"/></g>
+   <ellipse cx="0" cy="-98" rx="${rx*.52}" ry="${ry*.52}" fill="none" stroke="${dk}" stroke-width="2.5" opacity=".8"/>
+   <ellipse cx="${-rx*.6}" cy="-112" rx="${rx*.14}" ry="11" fill="#fff" opacity=".3"/>
+   ${d>.5?`<path d="M${-rx+3} -108q9 10 0 20M${rx-3} -108q-9 10 0 20" fill="none" stroke="${dk}" stroke-width="2"/>`:''}
+   ${hit?'<ellipse id="vB" cx="0" cy="-98" rx="36" ry="34" fill="#fff" opacity="0" style="cursor:pointer"/>':''}
+   ${v('A',0,-143)}${v('S',0,-34)}${v('E',-22,-26)}`;}
+function pipetteSvg(u=0,filler=false,d=0,press='',hit=false){
+  const y=pipLevelY(u), shape='M-1.8 0L-3.5 -30V-112Q-15 -124 -15 -138V-158Q-15 -170 -3.5 -182V-262H3.5V-182Q15 -170 15 -158V-138Q15 -124 3.5 -112V-30L1.8 0Z';
+  let s=`<clipPath id="pc"><path d="${shape}"/></clipPath>`;
+  if(u>0){const w=(y<-118&&y>-176)?15:3.5, curve=`M${-w} ${y-3}Q0 ${y+3} ${w} ${y-3}`;
+    s+=`<g clip-path="url(#pc)"><path d="${curve}H18V0H-18V${y-3}Z" fill="#4f9fda" opacity=".8"/><path d="${curve}" fill="none" stroke="#0b3d66" stroke-width=".9"/></g>`;}
+  s+=`<path d="${shape}" fill="url(#gl)" stroke="#6c89a8" stroke-width="1.6"/><path d="M-7 ${PM}H7" stroke="#10213d" stroke-width=".6"/>${txt(0,-150,'25 cm³',7.5)}${txt(0,-140,'20°C',6)}`;
+  if(filler)s+=`<g transform="translate(0 -258)">${fillerSvg(d,press,hit)}</g>`;
+  return s;}
+
+/* ---------- CORE: state, audio, camera, gestures, feedback ---------- */
+const svg=$('#stage');
+const WHO=Object.keys(ACIDS);
+let S, paused=0, tickFn=null, sceneName='', muted=false;
+function newState(mode){return {mode,acid:'H2SO4',burette:{ready:false,r:50.6},flask:{pip:false,ind:false},
+  trials:[],cur:null,scores:{},mist:[],readErr:[],seq:0,stageLost:0,made:{},demo:{}};}
+const prac=()=>S.mode==='practice', chal=()=>S.mode==='challenge';
+
+/* audio */
+let AC,master,hum;
+function audio(){ if(AC){AC.resume();return;} try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.5;master.connect(AC.destination);
+  const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=92;g.gain.value=.012;o.connect(g);g.connect(master);o.start();}catch(e){} }
+function tone(f,d=.12,v=.2,type='sine',f1,at=0){if(!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d);}
+function noise(d,freq,v=.15){if(!AC)return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=v;s.connect(f);f.connect(g);g.connect(master);s.start();}
+let swAt=-1;
+function swoosh(){if(!AC||AC.currentTime-swAt<.38)return;const t=swAt=AC.currentTime,d=.55,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);
+  let last=0;for(let i=0;i<n;i++){last=(last+.12*(Math.random()*2-1))/1.02;a[i]=last*3;}
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.Q.value=1.4;
+  f.frequency.setValueAtTime(280,t);f.frequency.exponentialRampToValueAtTime(1300,t+d*.55);f.frequency.exponentialRampToValueAtTime(380,t+d);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.55,t+d*.4);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);}
+const sfx={fill(){swoosh()},pour(){swoosh()},clink(){tone(1900,.14,.12);tone(2900,.1,.07)},drip(){tone(900,.07,.18,'sine',1700)},tap(){tone(240,.04,.15,'square')},
+  swirl(){noise(.2,420,.08)},good(){tone(660,.12,.18);tone(990,.18,.18,'sine',0,.09)},bad(){tone(220,.25,.15,'triangle',160)},
+  done(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,.17,'triangle',0,i*.1))}};
+
+/* scene & camera */
+let cam=[0,0,400,520],camTw;
+function setCam(x,y,w,h,ms=600){const a=cam.slice(),b=[x,y,w,h],t0=performance.now();cancelAnimationFrame(camTw);
+  const step=t=>{let k=ms?clamp((t-t0)/ms,0,1):1;k=k<.5?2*k*k:1-2*(1-k)**2;cam=a.map((v,i)=>v+(b[i]-v)*k);svg.setAttribute('viewBox',cam.join(' '));if(k<1)camTw=requestAnimationFrame(step);};step(t0);}
+function draw(html){svg.innerHTML=DEFS+html;}
+const el=id=>document.getElementById(id);
+function put(id,html){const e=el(id);if(e&&e._h!==html){e.innerHTML=html;e._h=html;}}
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+/* drag an element positioned with translate(x,y). drop(x,y) returns true to keep it there */
+function drag(id,x,y,drop,move){const g=el(id);if(!g)return;g.classList.add('drag');let s,pos=[x,y];const set=(a,b)=>g.setAttribute('transform',`translate(${a} ${b})`);set(x,y);
+  g.onpointerdown=e=>{if(paused)return;e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);const p=pt(e);s=[p.x-pos[0],p.y-pos[1]];sfx.clink();};
+  g.onpointermove=e=>{if(!s)return;const p=pt(e);pos=[p.x-s[0],p.y-s[1]];set(...pos);move&&move(...pos);};
+  g.onpointerup=g.onpointercancel=()=>{if(!s)return;s=null;if(Math.hypot(pos[0]-x,pos[1]-y)<6){pos=[x,y];set(x,y);hint(true);return;}
+    const r=drop(...pos);if(!r){pos=[x,y];set(x,y);}else if(Array.isArray(r)){pos=r;set(...r);}else{x=pos[0];y=pos[1];}};
+  return {move(a,b){pos=[x,y]=[a,b];set(a,b);},off(){g.onpointerdown=null;g.classList.remove('drag');}};}
+const near=(x,y,tx,ty,r=55)=>Math.hypot(x-tx,y-ty)<r;
+function onTap(id,fn){const g=el(id);if(!g)return;g.classList.add('tap');g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(!paused)fn(e);};}
+function hold(btn,fn,end){let on=false;btn.onpointerdown=e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);if(paused)return;on=true;};
+  const up=()=>{if(on){on=false;end&&end();}};btn.onpointerup=btn.onpointercancel=up;return {get on(){return on&&!paused},stop:up};}
+
+/* practice-mode demonstration: a ghost finger traces the gesture */
+let demoFrom,demoTo,hintText='';
+function demo(a,b,text){demoFrom=a;demoTo=b;hintText=text||hintText;const o=el('demo');o&&o.remove();if(!prac()||!a)return;
+  svg.insertAdjacentHTML('beforeend',`<g id="demo" style="pointer-events:none" opacity=".75"><circle r="14" fill="#19b4d0" opacity=".3"/><circle r="6" fill="#0b8fb0" stroke="#fff" stroke-width="2"/>
+  <animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" values="${a};${b||a};${b||a}" keyTimes="0;0.7;1"/></g>`);}
+function task(t,sub,buttons=''){$('#task').textContent=t;$('#sub').innerHTML=chal()?'':(sub||'');$('#ctl').innerHTML=buttons;hintText=sub||t;const o=el('demo');o&&o.remove();}
+/* burette volumes: the 2nd decimal place can only be 0 or 5 */
+addEventListener('input',e=>{const b=e.target;if(!(b.id==='rd'||/^v\d+$/.test(b.id)))return;
+  const m=b.value.match(/^(\s*\d*[.,]\d)(\d)/);if(m&&m[2]!=='0'&&m[2]!=='5'){b.value=m[1];toast('The second decimal place can only be 0 or 5.',2200);}
+  else if(m&&b.value.length>m[0].length)b.value=m[0];});
+const B=(id,label,cls='')=>`<button class="b ${cls}" id="${id}">${label}</button>`;
+function click(id,fn){const b=el(id);if(b)b.onclick=()=>{audio();sfx.tap();fn(b);};}
+function hint(quiet){if(quiet&&!prac())return;if(!quiet&&chal()){lose(3);}toast(hintText,3200);if(!quiet&&demoFrom){const m=S.mode;S.mode='practice';demo(demoFrom,demoTo);S.mode=m;setTimeout(()=>{const o=el('demo');o&&m!=='practice'&&o.remove()},3600);}}
+let toastT;
+function toast(msg,ms=1900){let t=el('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:absolute;left:8px;right:8px;top:8px;margin:auto;max-width:420px;background:#0b1f45ee;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;text-align:center;z-index:40;pointer-events:none';$('#app').appendChild(t);}
+  t.textContent=msg;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',ms);}
+function good(msg,x,y){sfx.good();msg&&toast(msg);if(x!=null){svg.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#12c4e6" stroke-width="4" style="pointer-events:none"><animate attributeName="r" from="8" to="55" dur=".6s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" dur=".6s" fill="freeze"/></circle>`);}}
+function confetti(){for(let i=0;i<34;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#19b4d0','#1747d1','#f5b301','#7ee8f7'][i%4];c.style.animationDelay=Math.random()*.4+'s';$('#stageWrap').appendChild(c);setTimeout(()=>c.remove(),2300);}}
+
+/* modal */
+function modal(html,buttons){paused++;const o=document.createElement('div');o.className='ov';
+  o.innerHTML=`<div class="card">${html}<div class="row">${buttons.map((b,i)=>`<button class="b ${i?'alt':'cy'}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;
+  $('#app').appendChild(o);o.style.position='fixed';
+  o.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{sfx.tap();o.remove();paused--;const f=buttons[b.dataset.i][1];f&&f(o);});return o;}
+function clearModals(){document.querySelectorAll('.ov').forEach(o=>o.remove());paused=0;}
+
+/* scoring */
+let stageStart=100;
+function lose(n){S.stageLost+=n;showScore();}
+const stageScore=()=>clamp(100-S.stageLost,0,100);
+function showScore(){const v=Object.values(S.scores).reduce((a,b)=>a+b,0);$('#score').textContent=Math.max(0,v+(S.stageKey?stageScore():0))+' pts';}
+function rating(p){return p>=90?[3,'PERFECT!','Textbook technique.']:p>=75?[2,'EXCELLENT!','Very close. Polish the details.']:p>=55?[1,'GOOD JOB!','You are getting there.']:[0,'KEEP PRACTISING!','Every good chemist repeats the experiment.'];}
+const starRow=n=>`<div class="stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}" style="animation-delay:${.2+i*.25}s">★</span>`).join('')}</div>`;
+function beginStage(k){S.stageKey=k;S.stageLost=0;showScore();}
+function endStage(next){const k=S.stageKey,p=Math.round(stageScore()),[n,w,m]=rating(p);S.scores[k]=S.scores[k]==null?p:Math.round((S.scores[k]+p)/2);S.stageKey=null;S.stageLost=0;showScore();
+  tickFn=null;sfx.done();n&&confetti();modal(`${starRow(n)}<h2 style="text-align:center">${w}</h2><p style="text-align:center">${m}<br><b>${p} / 100</b></p>`,[['Continue',next]]);}
+/* mistake: pause, show, explain, then let the student fix it */
+const ILL={
+ spill:`<path d="M60 20h30v60H60z" fill="#8fc4e8" opacity=".6"/><path d="M58 20q-10 30-16 80M92 20q10 30 16 80" stroke="#3d8fc4" stroke-width="5" fill="none"/><ellipse cx="75" cy="100" rx="55" ry="7" fill="#8fc4e8"/>`,
+ leak:`<path d="M75 5v45" stroke="#6c89a8" stroke-width="12"/><path d="M75 62q-8 12 0 16t0-16M75 84q-8 12 0 16t0-16" fill="#3d8fc4"/><ellipse cx="75" cy="106" rx="30" ry="4" fill="#8fc4e8"/>`,
+ bubble:`<path d="M66 5v55l6 45M84 5v55l-6 45" stroke="#6c89a8" stroke-width="3" fill="none"/><ellipse cx="75" cy="55" rx="6" ry="17" fill="#fff" stroke="#1f5f93" stroke-width="2"/>`,
+ eye:`<path d="M30 60Q75 85 120 60" stroke="#1f5f93" stroke-width="4" fill="none"/><path d="M5 20L75 73" stroke="#d9822b" stroke-dasharray="5 4" stroke-width="2"/><path d="M5 73H75" stroke="#1a9c6b" stroke-width="2"/>${txt(112,95,'eye level',11)}`,
+ mix:`<g transform="translate(75 108) scale(.85)">${''}<path d="M-15 -110V-80L-50 -6H50L15 -80V-110" fill="#1747d1" opacity=".5"/><ellipse cy="-55" rx="16" ry="12" fill="#eef7ff"/></g>`,
+ over:`<g transform="translate(75 105)"><path d="M-15 -100V-70L-45 -4H45L15 -70V-100" fill="${CLEAR}" stroke="#6c89a8" stroke-width="3"/></g>`,
+ calc:`<rect x="30" y="20" width="90" height="70" rx="8" fill="#eef4fa" stroke="#6c89a8"/>${txt(75,62,'final − initial',12)}`};
+function mistake(ill,title,what,why,buttons,cost){S.mist.push(title);lose(cost!=null?cost:(chal()?16:prac()?6:10));sfx.bad();tickFn&&(tickFn.released=true);
+  modal(`<span class="tag">Pause — something went wrong</span><h2>${title}</h2><svg class="ill" viewBox="0 0 150 110">${ILL[ill]||ILL.calc}</svg><p>${what}</p><p><b>Why it matters:</b> ${why}</p>`,buttons||[['Correct it']]);}
+let last=performance.now();
+(function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused&&tickFn)tickFn(dt);requestAnimationFrame(loop);})(last);
+
+/* ---------- HUB ---------- */
+function progress(){let p=0;if(S.burette.ready)p+=18;if(S.flask.pip)p+=12;if(S.flask.ind)p+=8;p+=Math.min(3,S.trials.filter(t=>t.fin!=null).length)*12;if(S.avg)p=85;if(S.done)p=100;$('#prog i').style.width=p+'%';}
+function setStage(n){sceneName=n;$('#stageName').textContent=n;progress();}
+const nextStep=()=>!S.burette.ready&&!S.cur?'burette':!S.flask.pip?'pipette':!S.flask.ind?'indicator':!S.burette.ready?'burette':'titrate';
+function hub(){
+  clearModals();tickFn=null;demoFrom=null;svg.onpointerdown=svg.onpointermove=null;S.stageKey=null;S.stageLost=0;showScore();setStage('Laboratory bench');setCam(0,0,400,520,400);unpinch();
+  const n=nextStep(), enough=S.trials.filter(t=>t.fin!=null).length;
+  const g=(id,done,label,x,y,art,lx=0)=>`<g id="${id}" class="${prac()&&n===id?'glow':''}"><g transform="translate(${x} ${y})"><rect x="${lx-41}" y="${id==='burette'?-390:-124}" width="82" height="${id==='burette'?418:152}" fill="#fff" opacity="0"/>${art}<rect x="${lx-41}" y="8" width="82" height="20" rx="10" fill="#0b1f45"/>${txt(lx,22,(done?'✓ ':'')+label,11,'#fff')}</g></g>`;
+  draw(lab(470)
+   
+   +g('burette',S.burette.ready,'Burette',80,470,`<g transform="translate(-40 -470) scale(1)">${standSvg(20,470)}${clampSvg(20,75,120)}</g><g transform="translate(35 -420) scale(.82)">${buretteSvg({r:S.burette.ready?S.burette.r:60})}</g>`,10)
+   +g('titrate',false,'Titrate',190,470,flaskSvg(S.flask.pip?25:0,S.flask.ind?BLUE:CLEAR,S.flask.ind?.85:.5))
+   +g('pipette',S.flask.pip,'Pipette',272,470,`<g transform="translate(-6 -110) scale(.825)">${pipetteSvg(0,false)}</g>`+beakerSvg('B','NaOH 0.240'),6)
+   +g('indicator',S.flask.ind,'Indicator',357,470,indBottle())
+   +g('records',false,'Exam booklet',200,180,`<rect x="-46" y="-76" width="92" height="110" rx="14" fill="#fff" stroke="#c5d3e4"/><rect x="-32" y="-64" width="64" height="70" rx="4" fill="#fff" stroke="#44536b" stroke-width="2"/><path d="M-22 -48h44M-22 -36h44M-22 -24h44M-22 -12h44M0 -56v50" stroke="#8ea6c0"/>`)
+   +g('mystery',false,'Identify',320,180,`<rect x="-46" y="-76" width="92" height="110" rx="14" fill="#fff" stroke="#c5d3e4"/>`+`<g transform="scale(.6)">${bottleSvg('A','?','url(#gl)','none')}</g>`));
+  task(prac()?({burette:'Start with the burette, or tap the pipette first.',pipette:'Now pipette 25.0 cm³ of solution B.',indicator:'Add indicator C to the flask.',titrate:'Everything is ready. Titrate!'})[n]:'Choose your next step.',
+    enough?`${enough} titration(s) recorded. Open the exam booklet to average your results.`:'Tap a piece of apparatus. Burette and flask must both be ready before titrating.');
+  if(canTopUp()){el('ctl').innerHTML=B('top','⤒ Top up burette to 0.00 cm³','cy');click('top',()=>{topUpBurette();hub();});}
+  const wrong=(what,why)=>{S.seq++;mistake('calc','Out of sequence',what,why,[['Back to bench']]);};
+  onTap('burette',()=>{if(S.burette.ready){toast('The burette is already filled.');return;}buretteStage();});
+  onTap('pipette',()=>{if(S.flask.pip){toast('The flask already has 25.0 cm³ of B.');return;}pipetteStage();});
+  onTap('indicator',()=>{if(!S.flask.pip)return wrong('There is no sodium hydroxide in the flask yet.','Indicator shows the pH of a solution, so the alkali goes in first.');if(S.flask.ind){toast('Indicator already added.');return;}indicatorStage();});
+  onTap('titrate',()=>{if(!S.burette.ready||!S.flask.pip||!S.flask.ind){return wrong(`Not ready: ${[!S.burette.ready&&'burette',!S.flask.pip&&'NaOH in flask',!S.flask.ind&&'indicator'].filter(Boolean).join(', ')} missing.`,'Without all three, you cannot measure the volume of acid needed to neutralise the alkali.');}titrationStage();});
+  onTap('records',()=>{if(!enough)return wrong('You have no readings yet.','Results can only come from titrations you have actually carried out.');recordsStage();});
+  onTap('mystery',()=>{if(!S.avg)return wrong('You need an average titre first.','The identity must be worked out from your own concordant results.');mysteryStage();});
+}
+
+const canTopUp=()=>(S.trials.length>0||S.redo)&&S.burette.ready&&S.burette.r>0;
+function topUpBurette(){S.burette={ready:true,r:0,init:null};sfx.pour();toast('Burette topped up to 0.00 cm³ with acid A.',2600);}
+/* ---------- READING THE BURETTE ---------- */
+const is2dp=t=>/^\s*\d{1,2}[.,]\d{2}\s*$/.test(t);
+/* simple calculator for the calculation pop-ups; it never fills answers in */
+let calcText='';
+function addCalc(o){const d=document.createElement('details');d.style.cssText='margin:8px 0;text-align:center';
+  d.innerHTML=`<summary style="cursor:pointer;font-weight:700"><svg viewBox="0 0 20 24" width="20" height="24" style="vertical-align:-6px" aria-hidden="true"><rect x="1" y="1" width="18" height="22" rx="3" fill="#33415c"/><rect x="4" y="4" width="12" height="5" rx="1" fill="#bfe8d4"/><path d="M5 13h2M9 13h2M13 13h2M5 16.5h2M9 16.5h2M13 16.5h2M5 20h2M9 20h2M13 20h2" stroke="#fff" stroke-width="2"/></svg> Calculator</summary><div style="max-width:250px;margin:6px auto"><output style="display:block;background:#0b1f45;color:#fff;border-radius:8px;padding:8px;font-size:20px;text-align:right;min-height:40px;overflow-wrap:anywhere"></output><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px">${['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='].map(k=>`<button type="button" data-k="${k}" style="padding:9px 0;font-size:17px;border:1px solid #b9cbe0;border-radius:8px;background:${k==='='?'#56dcef':'#eef4fa'};color:#111">${k}</button>`).join('')}</div></div>`;
+  const out=d.querySelector('output');out.textContent=calcText;
+  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==='C')calcText='';else if(k==='⌫')calcText=calcText.slice(0,-1);
+    else if(k==='='){const e=calcText.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');try{const v=/^[\d.+\-*\/() ]+$/.test(e)?Function('return ('+e+')')():NaN;calcText=Number.isFinite(v)?String(+v.toPrecision(10)):'';if(!calcText){out.textContent='Error';return;}}catch(x){out.textContent='Error';return;}}
+    else calcText+=k;out.textContent=calcText;});
+  o.querySelector('.card').insertBefore(d,o.querySelector('.card .row'));}
+function readBurette(label,trueR,done){
+  trueR=Math.round(trueR*20)/20;
+  let eye=(Math.random()<.5?-1:1)*(.6+Math.random()*.4); const zoom=1; const off=(Math.random()-.5)*.8;
+  const o=modal(`<h2 style="font-size:16px">${label} burette reading</h2><p id="rh" style="margin:2px 0;font-size:12.5px">${chal()?'Read the burette to 2 d.p.':'1. Bring your eye level with the meniscus. 2. Read the <b>bottom</b> of the curve and give 2 d.p. (ending in 0 or 5).'}</p>
+   <div style="display:flex;gap:6px"><svg id="rv" viewBox="0 0 260 250" style="flex:1;min-width:0;height:min(34vh,260px);background:#f3f8fc;border-radius:10px;touch-action:none"></svg>
+   <label style="display:flex;flex-direction:column;align-items:center;font-size:11px"><svg id="eh" viewBox="-20 -14 40 28" width="40" height="30" role="img" aria-label="Drag to move eye level" style="cursor:grab;touch-action:none"><path d="M-18 0Q0 -17 18 0Q0 17 -18 0Z" fill="#fff" stroke="#0d2147" stroke-width="2"/><circle r="7" fill="#0b8fb0"/><circle r="3"/></svg><input id="eye" type="range" min="-100" max="100" value="${eye*100|0}" style="writing-mode:vertical-lr;width:30px;height:min(30vh,230px)"></label></div>
+   <div style="text-align:center"><input id="rd" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off"> cm³ <button class="b cy" id="rok">Record</button></div>`,[]);
+  const rv=o.querySelector('#rv'), rd=o.querySelector('#rd'); let first=true;
+  function paint(){const k=90*zoom, c=trueR+off/zoom*.6, Y=v=>125+(v-c)*k, app=Y(trueR)+eye*.28*k;
+    let s=`<rect x="70" y="-5" width="120" height="260" fill="#fff"/><path d="M70 ${app-16}Q130 ${app+16} 190 ${app-16}V260H70Z" fill="#9ecdef" opacity=".75"/><path d="M70 ${app-16}Q130 ${app+16} 190 ${app-16}" fill="none" stroke="#0f4673" stroke-width="2.5"/><rect x="70" y="-5" width="120" height="260" fill="url(#gl)"/>`;
+    for(let i=Math.floor((c-2.2)*10);i<=(c+2.2)*10;i++){if(i<0||i>500)continue;const y=Y(i/10),L=i%10==0?64:i%5==0?44:26;s+=`<path d="M${190-L} ${y}H190" stroke="#101c33" stroke-width="${i%10==0?1.8:.9}"/>`;if(i%10==0)s+=txt(212,y+5,i/10,15);}
+    s+=`<g transform="translate(24 ${125+(app-125)*0+eye*95+(Y(trueR)-125)})"><path d="M-18 0Q0 -13 18 0Q0 13 -18 0Z" fill="#fff" stroke="#0d2147" stroke-width="1.5"/><circle cx="4" r="6" fill="#0b8fb0"/><circle cx="5" r="2.5"/></g>`;
+    if(Math.abs(eye)<.07)s+=`<path d="M42 ${Y(trueR)}H68" stroke="#1a9c6b" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+    rv.innerHTML=DEFS+s;}
+  paint();
+  o.querySelector('#eye').oninput=e=>{eye=e.target.value/100;if(Math.abs(eye)<.07&&first){first=false;sfx.good();}paint();};
+  const ei=o.querySelector('#eye'), setEye=v=>{ei.value=Math.round(clamp(v,-1,1)*100);ei.dispatchEvent(new Event('input'));};
+  const dragEye=(node,scale,ok)=>{let y0=null,e0;node.onpointerdown=e=>{if(ok&&!ok(e))return;e.preventDefault();node.setPointerCapture(e.pointerId);y0=e.clientY;e0=eye;};
+    node.onpointermove=e=>{if(y0!=null)setEye(e0+(e.clientY-y0)/scale());};node.onpointerup=node.onpointercancel=()=>{y0=null;};};
+  dragEye(o.querySelector('#eh'),()=>100);
+  rv.style.cursor='grab';dragEye(rv,()=>{const m=rv.getScreenCTM();return 95*m.d;},e=>{const q=rv.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(rv.getScreenCTM().inverse()).x<60;});
+  const close=()=>{o.remove();paused--;};
+  o.querySelector('#rok').onclick=()=>{const v=parseFloat(rd.value.replace(',','.'));if(!is2dp(rd.value)||v>50){toast('Give the reading to 2 decimal places, e.g. 1.20');rd.className='no';return;}
+    const err=Math.abs(v-trueR), tol=chal()?.051:.051, finish=()=>{S.readErr.push(err);close();done(Math.round(v*100)/100);};
+    if(Math.abs(v*20-Math.round(v*20))>1e-6){return mistake('eye','Reading precision','The second decimal place of a burette reading must be 0 or 5.','Graduations are 0.1 cm³ apart, so you can only estimate to the nearest 0.05 cm³.',[['Read again']]);}
+    const parallax=Math.abs(eye)>(chal()?.07:.12);
+    if(err>tol||parallax){const keep=err<=tol?null:['Keep my reading',finish];
+      return mistake('eye',parallax?'Parallax error':'Meniscus misread',parallax?`Your eye is ${eye<0?'above':'below'} the meniscus, so it appears against the wrong graduation.`:`Your value is ${f2(err)} cm³ away from the bottom of the meniscus. The scale increases <b>downwards</b>.`,'A wrong burette reading goes straight into your titre and then into the identity of the acid.',[['Read again'],...(keep?[keep]:[])],keep?undefined:4);}
+    sfx.good();toast(`Recorded ${f2(v)} cm³`);finish();};
+}
+
+/* ---------- burette tap control: rotate (or drag up/down) ---------- */
+function tapControl(onChange){
+  const h=`<svg id="knob" viewBox="-60 -60 120 120" width="104" height="104" style="touch-action:none;cursor:grab;flex:none"><circle r="56" fill="#e3edf7" stroke="#b9cbe0"/><path d="M38 0A38 38 0 0 1 0 38" fill="none" stroke="#9db3cc" stroke-dasharray="3 4"/><g id="kh"><rect x="-44" y="-11" width="88" height="22" rx="11" fill="#d32f2f"/><circle r="13" fill="#8e1b1b"/><circle cx="32" r="4" fill="#ffd9d9"/></g>${txt(0,-42,'TAP',11)}<g id="kt">${txt(0,52,'CLOSED',11)}</g></svg>`;
+  return {html:h,bind(start=0){const k=el('knob');let a=start,s=null;
+    const set=v=>{v=clamp(v,0,90);if(Math.floor(v/15)!==Math.floor(a/15))sfx.tap();a=v;el('kh').setAttribute('transform',`rotate(${a})`);el('kt').innerHTML=txt(0,52,a<4?'CLOSED':a>80?'FULLY OPEN':Math.round(a/.9)+'% open',11);onChange(a);};
+    const ang=e=>{const r=k.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;};
+    k.onpointerdown=e=>{e.preventDefault();k.setPointerCapture(e.pointerId);s={g:ang(e),y:e.clientY,a};};
+    k.onpointermove=e=>{if(!s||paused)return;let d=ang(e)-s.g;d=((d+540)%360)-180;s.g+=d;const dy=e.clientY-s.y;s.y=e.clientY;set(a+d+dy*.7);};
+    k.onpointerup=k.onpointercancel=()=>{s=null;if(a<6)set(0);};
+    set(a);return {set,get a(){return a}};}};
+}
+
+/* ---------- MINI-GAME 1: BURETTE ---------- */
+function buretteStage(refill){
+  beginStage('burette');setStage(refill?'Refill the burette':'1 · Prepare the burette');
+  const BX=200,BY=-30, WIDE=[0,-70,400,590], TALL=[0,-140,400,660];
+  let r=refill?S.burette.r:60, bubble=!refill, tapView=false, ctl=null;
+  const bur=()=>buretteSvg({r:Math.max(r,-6),open:ctl?ctl.a:0,bubble:bubble&&tapView,full:r<52});
+  const base=()=>lab(490)+standSvg(90,490)+clampSvg(90,BX,BY+200);
+  const burG=()=>`<g id="bur" transform="translate(${BX} ${BY})">${bur()}</g><g id="stream"></g>`;
+  const paint=()=>put('bur',bur());
+
+  function position(){setCam(...WIDE);
+    draw(base()+`<rect x="${BX-16}" y="${BY}" width="32" height="420" rx="12" fill="#19b4d0" opacity="${chal()?0:.12}"/><g id="bur">${buretteSvg({r:60,full:false,turn:.22})}</g>`);
+    task('Put the burette on the retort stand.','Drag the burette into the clamp.');
+    drag('bur',335,40,(x,y)=>{if(near(x,y,BX,BY,80)){good('Clamped.',BX,BY+200);el('bur').onpointerdown=null;setTimeout(turn,60);return [BX,BY];}return false;});
+
+    function turn(){const t0=performance.now();task('Turn the burette so the scale faces you.','');
+      const step=now=>{const g=el('bur');if(!g)return;const k=clamp((now-t0)/900,0,1),e=k*k*(3-2*k),gr=g.querySelector('.grad');
+        gr&&gr.setAttribute('transform',`scale(${.22+.78*e} 1)`);
+        if(k<1)requestAnimationFrame(step);else{sfx.clink();setTimeout(wash,600);}};requestAnimationFrame(step);}demo('335 240','200 190');}
+  function wash(){setCam(...WIDE);draw(base()+burG()+`<g id="water">${washSvg()}</g><g id="acid">${bottleSvg('A','0.130 mol/dm³','url(#gl)','none')}</g>`);
+    task('Final rinse of the burette.','It has been washed with water. Drag the correct final rinse liquid to the top of the burette.');
+    let done=false;const d=ok=>(x,y)=>{if(done||!near(x,y-80,BX,BY+60,130))return false;if(ok){done=true;sfx.pour();good('Rinsed with acid A.',BX,BY);setTimeout(addFunnel,500);}else mistake('spill','Water left in the burette','Rinsing with water last leaves droplets inside.','The water dilutes acid A to below 0.130 mol/dm³, so your titre would be too large.');return false;};
+    drag('water',55,490,d(false));drag('acid',335,490,d(true));demo('335 440',`${BX} 70`);}
+  function addFunnel(){tickFn=null;ctl=null;tapView=false;setCam(...TALL);draw(base()+burG()+`<g id="fun">${funnelSvg()}</g>`);
+    task('Place the funnel.','The tap is closed. Drag the funnel onto the top of the burette.');
+    drag('fun',60,200,(x,y)=>{if(!near(x,y,BX,BY-20,70))return false;good('',BX,BY);setTimeout(fill,200);return [BX,BY+12];});demo('60 200',`${BX} ${BY-20}`);}
+  function fill(){let pt=0,over=false,docked=false;
+    draw(base()+burG()+`<g transform="translate(${BX} ${BY+12})">${funnelSvg()}</g><g id="bot">${bottleSvg('A','0.130 mol/dm³','url(#gl)','none')}</g>`);
+    task('Fill with acid A to above the zero mark.','Drag the bottle to the funnel, then hold Pour. Go well past 0.00.',B('pour','Hold to pour','cy')+B('rm','Remove funnel','alt'));
+    const d=drag('bot',335,490,(x,y)=>{if(!near(x,y,BX+90,BY+60,120))return false;docked=true;d.off();const g=el('bot');g.replaceWith(g.cloneNode(false));const g2=el('bot');g2.setAttribute('transform',`translate(${BX+50} ${BY+44})`);
+      
+      g2.innerHTML=`<g id="tilt">${bottleSvg('A','0.130 mol/dm³','url(#gl)','none')}</g>`;sfx.clink();return [BX+50,BY+44];});
+    demo('335 440',`${BX+90} ${BY+80}`);
+    
+    const h=hold(el('pour'));
+    const stream=()=>put('stream',h.on&&docked?`<path d="M${BX+21} ${BY-31}Q${BX} ${BY-30} ${BX} ${BY-6}V${Math.min(BY+34+r*6,BY+345)}" stroke="#7fbde8" stroke-width="4" fill="none" opacity=".85"/>`:'');
+    tickFn=dt=>{el('tilt')&&el('tilt').setAttribute('transform',h.on?'rotate(-80 0 -70)':'rotate(-15 0 -70)');
+      if(h.on&&!docked){toast('Bring the bottle to the funnel first.');h.stop();return;}
+      stream();if(!h.on)return;pt-=dt;if(pt<0){pt=.16;sfx.fill(1-r/55);}
+      r=r>52?r-70*dt:r-(r>2?11:2.5)*dt;paint();
+      if(r<-3.8&&!over){over=true;h.stop();stream();mistake('spill','Overfilled','Acid has risen above the top of the burette and spilled down the outside.','Spilt acid is a hazard and drips disturb your readings. Pour slowly near the top.',[['Wipe up and continue',()=>{r=-2.5;over=false;paint();}]]);}};
+    click('rm',()=>{if(r>-1.3)return toast('Pour a little more, to well above the 0.00 mark.');h.stop();tickFn=null;good('Funnel removed.',BX,BY);flush();});}
+
+  /* open the tap, flush the bubble, then close near 0.00 in the magnified view */
+  function flush(){let zoom=false,goneFor=0,wide=0,dn=0,opened=false,finished=false;
+    const zoomSvg=()=>{const Y=v=>230+v*130, y=clamp(Y(r),-60,600);
+      let s=lab(600)+`<rect x="130" y="-80" width="130" height="700" fill="#fff"/><path d="M130 ${y-16}Q195 ${y+16} 260 ${y-16}V620H130Z" fill="#9ecdef" opacity=".8"/><path d="M130 ${y-16}Q195 ${y+16} 260 ${y-16}" fill="none" stroke="#0f4673" stroke-width="3"/><rect x="130" y="-80" width="130" height="700" fill="url(#gl)" stroke="#6c89a8" stroke-width="2"/>`;
+      if(!chal())s+=`<rect x="262" y="${Y(0)}" width="10" height="${Y(.5)-Y(0)}" fill="#1a9c6b" opacity=".45"/>`;
+      for(let i=0;i<=30;i++){const L=i%10==0?80:i%5==0?54:30;s+=`<path d="M${260-L} ${Y(i/10)}H260" stroke="#101c33" stroke-width="${i%10==0?2.4:1}"/>`;if(i%10==0)s+=txt(292,Y(i/10)+7,i/10,22);}
+      return s+txt(70,Y(0)+5,'0 mark →',14,'#0b5f79')+(ctl&&ctl.a>5?txt(70,60,'tap open',13,'#14807a'):txt(70,60,'tap closed',13,'#54678a'));};
+    const view=()=>{if(zoom)put('zv',zoomSvg());else paint();};
+    const goZoom=()=>{zoom=true;tapView=false;setCam(0,0,400,520,0);draw('<g id="zv"></g>');view();demoFrom=null;
+      task('Close the tap at the 0.00 mark.','Watch the bottom of the meniscus. Close the tap when it is exactly at, or just below, zero.',tc.html);ctl=tc.bind(ctl.a);};
+    const tc=tapControl(()=>{if(!ctl)return;view();});
+    if(bubble){setCam(110,285,180,210,700);setTimeout(()=>{tapView=true;paint();},700);}else setCam(...WIDE,500);
+    draw(base()+burG()+`<g transform="translate(200 490)">${beakerSvg('Waste','','#cfe6f7',.25)}</g>`);
+    task(bubble?'Open the tap to flush out the air bubble.':'Open the tap to run the level down.',bubble?'Open it fully. The view will zoom in on the zero mark.':'Open the tap. The view will zoom in on the zero mark.',tc.html);
+    ctl=tc.bind(0);
+    const topUp=()=>{addFunnel();};
+    tickFn=dt=>{if(finished)return;const a=ctl.a;
+      if(a>5){opened=true;const q=(a/90)**2*.9;r+=q*dt;dn-=dt;if(dn<0){dn=Math.max(.07,.3-q*.12);sfx.pour();}
+        if(a>55){wide+=dt;if(wide>.3&&bubble){bubble=false;good('Air bubble flushed out.');}}}
+      if(!bubble)goneFor+=dt;
+      if(!zoom){put('stream',a>5?(a>35?`<path d="M${BX} ${BY+416}V488" stroke="#7fbde8" stroke-width="${a/30}"/>`:`<circle cx="${BX}" cy="${BY+420+(performance.now()/3%60)}" r="3" fill="#7fbde8"/>`):'');paint();
+        if(opened&&((!bubble&&goneFor>.5)||r>-.6))goZoom();}
+      else view();
+      if(r>1){tickFn=null;ctl=null;return mistake('leak','Level ran too far below zero','The tap stayed open and the meniscus is well past the 0.00 mark.','Starting near zero leaves enough acid for the titration and makes the reading easy.',[['Top up and try again',topUp]]);}
+      if(opened&&a<=5){
+        if(bubble){tickFn=null;ctl=null;return mistake('bubble','Air bubble still trapped','There is still an air bubble in the jet below the tap.','If it escapes during the titration, its space is counted as acid delivered. Open the tap fully to flush it.',[['Top up and flush again',topUp]]);}
+        if(r<-.02){opened=false;toast('Still above 0.00. Open the tap again.');return;}
+        finished=true;tickFn=null;r=Math.max(0,Math.round(r*20)/20);view();if(r>.5)lose(5);good(`Tap closed at ${r<.03?'the zero mark':'just below zero'}.`);
+        setTimeout(()=>{ctl=null;S.burette.r=r;S.burette.ready=true;setCam(0,0,400,520,0);draw(base()+burG());
+          if(refill){S.burette.init=null;endStage(hub);return;}
+          readBurette('Initial',r,v=>{S.burette.init=v;endStage(hub);});},900);}};}
+  if(refill){bubble=false;addFunnel();}else position();
+}
+
+/* ---------- MINI-GAME 2: PIPETTE ---------- */
+function pipetteStage(){
+  beginStage('pipette');setStage('2 · The perfect pipette');setCam(0,0,400,520);unpinch();
+  let u=0,filler=false,d=0,press='',zoomed=false,aWarned=false;
+  const inner=()=>pipetteSvg(u,filler,d,press,true);
+  const pipG=(x,y,rot=0)=>`<g id="pip" transform="translate(${x} ${y}) rotate(${rot})"><g id="pa">${inner()}</g></g>`;
+  const show=()=>put('pa',inner());
+  const bk=x=>`<g transform="translate(${x} 480)">${beakerSvg('B','NaOH 0.240')}</g>`;
+  const fl=(x,liq=0)=>`<g id="fl" transform="translate(${x} 480)">${flaskSvg(liq,'#bcd9f2',.8)}</g>`;
+  const holdBtn=(id,fn)=>hold(el(id),fn);
+  /* press-and-hold on a part of the drawing itself */
+  let touching='';const touch=(id,on)=>{const g=el(id);if(!g)return;g.addEventListener('pointerdown',e=>{if(e.target.id!==on.id||paused)return;e.preventDefault();touching=on.k;on.down&&on.down();});};
+  const release=()=>{touching='';};addEventListener('pointerup',release);addEventListener('pointercancel',release);
+
+  function rinse(){draw(lab(480)+pipG(200,450)+`<g id="water">${washSvg()}</g><g id="naoh">${beakerSvg('B','NaOH 0.240')}</g>`);
+    task('Final rinse of the pipette.','It has been washed with water. Drag the correct final rinse liquid to the pipette.');
+    const dr=ok=>(x,y)=>{if(!near(x,y-80,200,330,110))return false;if(ok){sfx.pour();good('Rinsed with solution B.',200,300);setTimeout(deflate,500);}else mistake('spill','Pipette contaminated with water','Water would remain inside the pipette.','It dilutes the NaOH, so fewer than the expected moles reach the flask.');return false;};
+    drag('water',70,480,dr(false));drag('naoh',320,480,dr(true));demo('320 430','200 330');}
+
+  /* step 1: press A and squeeze the bulb */
+  function deflate(){let aOn=false,acc=0,done=false;touching='';
+    const paint=()=>put('big',fillerSvg(d,aOn?'A':'',true));
+    draw(lab(480)+`<g id="big" transform="translate(200 430) scale(1.9)"></g>`);paint();
+    task('Empty the air from the pipette filler.','Press valve A, then tap or hold the bulb to deflate it.',B('bA','Press A')+B('bB','Squeeze bulb (hold)','cy'));
+    demo('200 158','200 244');
+    const pressA=()=>{if(done)return;aOn=!aOn;sfx.tap();el('bA').textContent=aOn?'A is pressed ✓':'Press A';paint();};
+    const squeeze=amt=>{if(done)return;if(!aOn){if(!aWarned){aWarned=true;mistake('calc','Valve A is closed','The bulb will not deflate: the air has no way out.','Valve A lets air escape from the bulb. Press A first, then squeeze.',[['Try again']]);touching='';btn.stop();}else toast('Press valve A first.');return;}
+      d=Math.min(1,d+amt);paint();if(d>=1){done=true;sfx.good();toast('Release A: the bulb stays deflated.');aOn=false;paint();tickFn=null;setTimeout(attach,900);}};
+    el('big').addEventListener('pointerdown',e=>{if(paused)return;e.preventDefault();if(e.target.id==='vA')pressA();if(e.target.id==='vB'){touching='B';svg.setPointerCapture(e.pointerId);squeeze(.14);}});
+    click('bA',pressA);const btn=holdBtn('bB');el('bB').addEventListener('pointerdown',()=>squeeze(.14));
+    tickFn=dt=>{if((btn.on||touching==='B')&&aOn){acc-=dt;if(acc<0){acc=.25;noise(.2,1500,.08);}squeeze(.6*dt);}};}
+
+  /* step 2: fit it to the pipette */
+  function attach(){filler=false;draw(lab(480)+pipG(150,480)+`<g id="fil">${fillerSvg(1)}</g>${txt(200,505,'Never pipette by mouth',11,'#a33')}`);
+    task('Attach the filler to the pipette.','Drag the deflated filler onto the top of the 25.0 cm³ pipette.');
+    drag('fil',310,330,(x,y)=>{if(!near(x,y,150,222,55))return false;filler=true;good('',150,218);setTimeout(dip,250);return [150,222];});demo('310 300','150 200');}
+
+  /* step 3: dip into NaOH */
+  function dip(){setCam(0,-10,400,540);draw(lab(480)+bk(130)+fl(330)+pipG(245,450));
+    task('Dip the pipette into solution B.','Drag the pipette so that its tip is well under the liquid surface.');
+    drag('pip',245,450,(x,y)=>{if(Math.abs(x-130)<30&&y>430&&y<495){good('Tip submerged.',130,440);setTimeout(drawUp,200);return [130,470];}if(Math.abs(x-130)<45&&y<=430)toast('Lower the tip below the surface.');return false;});demo('245 210','130 230');}
+
+  function zoomer(x,y,wide,btn){ /* zoom on the calibration mark: button, pinch or wheel */
+    let z=45;zoomed=false;
+    const apply=ms=>{if(zoomed)setCam(x-z/2,y+PM-z*.45,z,z*1.12,ms);else setCam(...wide,ms);el(btn).textContent=zoomed?'🔍 Zoom out':'🔍 Zoom in';show();};
+    click(btn,()=>{zoomed=!zoomed;const o=el('demo');o&&o.remove();apply(600);});
+    pinch(k=>{z=clamp(z/k,30,160);if(!zoomed){if(k<=1)return;zoomed=true;}apply(0);});
+    svg.onwheel=e=>{e.preventDefault();z=clamp(z+e.deltaY*.1,30,160);zoomed=true;apply(0);};
+    apply(600);}
+
+  /* step 4: press S to draw up past the mark */
+  function drawUp(){press='';touching='';draw(lab(480)+bk(130)+fl(330)+pipG(130,470));let acc=0;
+    task('Press S to suck up solution B.','Tap S to draw up a little, or hold S to keep drawing until the meniscus passes the line. Zoom in and check that the bottom of the meniscus is above it.',B('bS','Hold S','cy')+B('zm','🔍 Zoom in','alt')+B('nx','Above the line ✓'));
+    zoomer(130,470,[0,20,300,500],'zm');demo('130 188','130 188');
+    const btn=holdBtn('bS');let held=0;
+    el('pip').addEventListener('pointerdown',e=>{if(paused)return;e.preventDefault();if(e.target.id==='vS'){touching='S';svg.setPointerCapture(e.pointerId);}else if(e.target.id==='vE'||e.target.id==='vA')toast('S is the suction valve.');});
+    tickFn=dt=>{const on=btn.on||touching==='S';if(press!==(on?'S':'')){press=on?'S':'';show();}if(!on){held=0;return;}
+      const first=held===0;held+=dt;if(!first&&held<.35)return;
+      u+=first?(u<22?2:u<24.3?.8:.3):(u<22?9:u<24.3?4:1.8)*dt;if(first)acc=0;d=clamp(1-u/34,0,1);acc-=dt;if(acc<0){acc=.18;sfx.fill(u/27);}show();
+      if(u>27.2){btn.stop();touching='';u=26;d=.25;press='';mistake('spill','Liquid drawn into the filler','NaOH has been sucked past the top of the pipette.','It contaminates the filler and the next solution, and damages the rubber.',[['Clean and continue',show]]);}};
+    click('nx',()=>{if(u<=25.15)return mistake('eye','Not above the line','The bottom of the meniscus has not passed the calibration line.','You can only adjust by letting liquid out, so draw above the line first.');tickFn=null;press='';adjust();});}
+
+  /* step 5: press E to bring the meniscus down onto the mark */
+  function adjust(){touching='';draw(lab(480)+bk(130)+fl(330)+pipG(130,405));let acc=0;
+    task('Press E to lower the meniscus onto the line.','The tip is now above the liquid. Release slowly until the BOTTOM of the meniscus just touches the line.',B('bE','Hold E','cy')+B('one','One drop','alt')+B('zm','🔍 Zoom out','alt')+B('ok','On the line ✓')+B('again','Draw up again','alt'));
+    zoomer(130,405,[0,-30,300,520],'zm');zoomed=true;setCam(107.5,405+PM-20,45,50.4,700);el('zm').textContent='🔍 Zoom out';show();
+    const btn=holdBtn('bE');
+    el('pip').addEventListener('pointerdown',e=>{if(paused)return;e.preventDefault();if(e.target.id==='vE'){touching='E';svg.setPointerCapture(e.pointerId);}});
+    const low=()=>{if(u<24.8){btn.stop();touching='';press='';tickFn=null;mistake('eye','Below the calibration line','The meniscus has fallen under the line.','The pipette would deliver less than 25.0 cm³ of NaOH.',[['Draw up again',()=>{u=24.5;drawUp();}]]);}};
+    tickFn=dt=>{const on=btn.on||touching==='E';if(press!==(on?'E':'')){press=on?'E':'';show();}if(!on)return;u-=Math.min(.7,.12+Math.abs(u-25)*.55)*dt;acc-=dt;if(acc<0){acc=.25;sfx.pour();}show();low();};
+    click('one',()=>{u-=.045;sfx.drip();show();low();});click('again',drawUp);
+    click('ok',()=>{const tol=chal()?.05:.08;if(Math.abs(u-25)>tol)return mistake('eye','Meniscus not on the line',u>25?'The liquid is still above the line.':'The liquid is below the line.','The pipette delivers exactly 25.0 cm³ only when the bottom of the meniscus touches the line.',[[u>25?'Release a little more':'Draw up again',u>25?null:drawUp]]);
+      u=25;press='';show();tickFn=null;good('Exactly 25.0 cm³.',130,405+PM);setTimeout(transfer,800);});}
+
+  /* step 6: carry to the flask */
+  function transfer(){unpinch();zoomed=false;setCam(0,-60,400,580);draw(lab(480)+bk(70)+fl(270)+pipG(105,405));
+    task('Transfer to the conical flask.','Drag the pipette so its tip is inside the neck of the flask.');
+    drag('pip',105,405,(x,y)=>{if(!near(x,y,270,422,55))return false;good('',270,370);setTimeout(removeFiller,200);return [270,422];});demo('105 170','270 190');}
+
+  /* step 7: remove the filler and drain under gravity */
+  function removeFiller(){let left=25,draining=false,acc=0;
+    draw(lab(480)+fl(270)+pipG(270,422)+`<g id="st"></g><g id="off"></g>`);
+    task('Remove the pipette filler.','Tap the filler to take it off.',B('rm','Remove filler','cy'));demo('270 66');
+    const flip=()=>{put('off',`<g id="ff" transform="translate(270 164)">${fillerSvg(0)}</g>`);const t0=performance.now();
+      const step=t=>{const g=el('ff');if(!g)return;const k=clamp((t-t0)/1100,0,1),a=Math.min(1,k/.45),b=clamp((k-.45)/.55,0,1);
+        /* first tip it clockwise off the stem, then swing it down to lie on the bench */
+        const x=270+a*24+b*14,y=164-a*14+b*b*312;g.setAttribute('transform',`translate(${x} ${y}) rotate(${a*55+b*35}) scale(${1-b*.45})`);
+        if(k<1)requestAnimationFrame(step);else{draining=true;sfx.clink();}};requestAnimationFrame(step);};
+    const take=()=>{if(!filler||paused)return;filler=false;sfx.tap();show();flip();
+      task('Let the solution drain by gravity.','Wait until the flow stops.',B('lift','Lift pipette out','alt'));
+      click('lift',()=>mistake('leak','Lifted before drainage finished','Liquid is still inside the pipette.','Less than 25.0 cm³ would be transferred.'));};
+    click('rm',take);el('pip').addEventListener('pointerdown',e=>{if(/^v/.test(e.target.id))take();});
+    tickFn=dt=>{if(!draining)return;left=Math.max(0,left-6*dt);u=left+.45;acc-=dt;if(acc<0){acc=.18;sfx.pour();}show();put('fl',flaskSvg(25-left,'#bcd9f2',.8));
+      put('st',left>0?`<path d="M270 422V${478-14-(25-left)*.95}" stroke="#7fbde8" stroke-width="2.5"/>`:'');if(!left){draining=false;tickFn=null;tilt();}};}
+
+  /* step 8: tilt the flask and tap the tip on the dry base */
+  function tilted(a,drop){ /* flask rotated about (270,408); the liquid surface stays level */
+    const g=`rotate(${a} 270 408) translate(270 468)`,lv=468-30+a*1.1+(drop?-1.5:0);
+    return `<clipPath id="tc"><path transform="${g}" d="M-15 -118V-82L-51 -9Q-54 -1 -43 -1H43Q54 -1 51 -9L15 -82V-118Z"/></clipPath>
+     <rect clip-path="url(#tc)" x="150" y="${lv}" width="260" height="120" fill="#bcd9f2" opacity=".85"/><g transform="${g}">${flaskSvg(0)}</g>`;}
+  function tilt(){let a=0,set=false;
+    draw(lab(480)+`<g id="tf">${tilted(0)}</g>`+pipG(270,410));
+    task('Tilt the conical flask.','Drag the flask sideways (or use the slider) to tilt it, so part of the base stays dry.',`<input id="ts" type="range" min="0" max="20" value="0" style="max-width:240px">`);
+    demo('270 450','330 440');
+    const to=v=>{if(set)return;a=clamp(v,0,20);el('ts').value=a;put('tf',tilted(a));if(a>=18){set=true;good('Flask tilted.',230,450);setTimeout(tapTip,350);}};
+    el('ts').oninput=e=>to(+e.target.value);
+    let sx=null;el('tf').style.cursor='grab';el('tf').onpointerdown=e=>{e.preventDefault();el('tf').setPointerCapture(e.pointerId);sx=pt(e).x-a*3;};el('tf').onpointermove=e=>{if(sx!=null)to((pt(e).x-sx)/3);};el('tf').onpointerup=()=>sx=null;}
+  function tapTip(){let taps=0,busy=false;const R=35,TX=222.5,TY=451,ux=Math.sin(R*Math.PI/180),uy=-Math.cos(R*Math.PI/180);
+    const at=k=>`translate(${TX+ux*k} ${TY+uy*k}) rotate(${R})`;
+    draw(lab(480)+`<g id="tf">${tilted(20)}</g>`+pipG(TX,TY,R)+`<g id="fx"></g>`);
+    el('pip').setAttribute('transform',at(12));
+    task('Gently tap the tip against the dry base.','Tap the pipette (or the button) until the last drop runs out.',B('tp','Tap gently','cy')+B('fin','Lift pipette out ✓'));
+    demo('300 340','270 390');
+    const tapIt=()=>{if(busy||paused)return;if(taps>=2)return toast('The last drop is out. A little stays in the tip: leave it.');busy=true;el('pip').setAttribute('transform',at(0));sfx.clink();
+      setTimeout(()=>{taps++;el('pip')&&el('pip').setAttribute('transform',at(taps<2?10:0));
+        if(taps===2){u=.12;show();put('tf',tilted(20,true));put('fx',`<circle cx="${TX}" cy="${TY+4}" r="4" fill="#7ab6e2"><animate attributeName="cx" from="${TX}" to="${TX+22}" dur=".7s" begin="indefinite" fill="freeze"/><animate attributeName="cy" from="${TY+2}" to="${TY+10}" dur=".7s" begin="indefinite" fill="freeze"/><animate attributeName="opacity" values="1;1;0" dur=".8s" begin="indefinite" fill="freeze"/></circle>`);
+          el('fx').querySelectorAll('animate').forEach(n=>n.beginElement());sfx.drip();good('Last drop delivered.',TX,TY);}busy=false;},220);};
+    click('tp',tapIt);el('pip').style.cursor='pointer';el('pip').addEventListener('pointerdown',e=>{e.preventDefault();tapIt();});
+    click('fin',()=>{if(taps<2)return mistake('leak','Last drop still hanging','The tip has not been tapped against the dry base yet.','That drop is part of the 25.0 cm³, so less NaOH would be transferred.');
+      removeEventListener('pointerup',release);removeEventListener('pointercancel',release);u=0;S.flask.pip=true;good('25.0 cm³ of NaOH transferred.',270,430);endStage(hub);});}
+  rinse();
+}
+/* pinch-to-zoom on the main stage */
+let pinchFn=null;const pts=new Map();let pd=0;
+svg.addEventListener('pointerdown',e=>pts.set(e.pointerId,e),true);
+addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size==2&&pinchFn){const [a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pd)pinchFn(d/pd);pd=d;}});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{pts.delete(e.pointerId);pd=0;}));
+function pinch(f){pinchFn=f}function unpinch(){pinchFn=null;svg.onwheel=null;}
+
+/* ---------- MINI-GAME 3: INDICATOR ---------- */
+function indicatorStage(){
+  beginStage('indicator');setStage('3 · The perfect drops');setCam(0,0,400,520);
+  let drops=0,out=false,moving=false,pos=[280,381];
+  const flask=()=>flaskSvg(25,drops?BLUE:CLEAR,drops?Math.min(.95,.45+drops*.2):.55);
+  const lid=()=>out?`${dropperLid(true)}`:dropperLid(false);
+  draw(lab(480)+`<g id="fl" transform="translate(170 480)">${flask()}</g><g id="bot" transform="translate(280 480)">${indBottle(false)}</g><g id="fx"></g><g id="drp" transform="translate(280 381)">${lid()}</g>`);
+  function move(to,done){moving=true;const a=pos.slice(),t0=performance.now();const step=t=>{const k=clamp((t-t0)/450,0,1),g=el('drp');if(!g)return;
+    pos=[a[0]+(to[0]-a[0])*k,a[1]+(to[1]-a[1])*k-Math.sin(k*Math.PI)*40];g.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`);
+    if(k<1)requestAnimationFrame(step);else{moving=false;done&&done();}};requestAnimationFrame(step);}
+  const buttons=()=>{task(out?'Tap again for another drop.':'Press the indicator bottle to add a drop.',out?'2–3 drops is plenty. Then put the lid back on the bottle.':'The dropper is fitted to the lid: it comes out and releases one drop.',B('dr','Add a drop','cy')+B('ret','Put lid back'));
+    click('dr',press);click('ret',close);};
+  function drop(){drops++;sfx.drip();put('fx',`<circle cx="170" r="3.2" fill="#d8e8ff" stroke="#3b64c4"><animate attributeName="cy" from="362" to="440" dur=".35s" begin="indefinite" fill="freeze"/><animate attributeName="opacity" values="1;1;0" dur=".45s" begin="indefinite" fill="freeze"/></circle>`);
+    el('fx').querySelectorAll('animate').forEach(a=>a.beginElement());
+    setTimeout(()=>{put('fl',flask());if(drops===1)toast('Watch: colourless NaOH turns blue.');},350);
+    if(drops===6)mistake('mix','Too much indicator','The flask now holds far more indicator than needed.','Indicators are weak acids, so excess uses up some NaOH, and a very deep colour makes the end-point hard to see.',[['Start with a fresh flask',()=>{S.flask.pip=false;pipetteStage();}]]);}
+  function press(){if(paused||moving||drops>5)return;if(out)return drop();sfx.clink();out=true;el('drp').innerHTML=lid();buttons();demoFrom=null;move([170,302],drop);}
+  function close(){if(paused||moving)return;if(!drops)return toast('Add the indicator first.');if(drops>3)lose((drops-3)*7);if(drops<2)lose(8);
+    const done=()=>{out=false;el('drp').innerHTML=lid();good('Lid back on.',280,370);S.flask.ind=true;setTimeout(()=>endStage(hub),450);};
+    task('Closing the bottle.','');if(out)move([280,381],done);else done();}
+  buttons();onTap('bot',press);onTap('drp',press);demo('280 440','280 420');
+}
+
+/* ---------- MINI-GAME 4: TITRATION ---------- */
+function titrationStage(){
+  beginStage('titration');setStage('4 · The last drop');setCam(0,-50,400,570);
+  const BX=200,BY=-36, n=S.trials.length, rough=false, VE=endVol(S.acid);
+  let placed=false;
+  const scene=(fx,fy,tx=BX,ty=481)=>lab(490)+standSvg(80,490)+clampSvg(80,BX,150)
+    +`<g id="bur" transform="translate(${BX} ${BY})">${buretteSvg({r:S.burette.r})}</g><g id="tl" transform="translate(${tx} ${ty})"><ellipse cx="8" cy="14" rx="80" ry="6" fill="#000" opacity=".18"/><path d="M-72 9H56V14H-72Z" fill="#d5dde7" stroke="#8d9bad"/><path d="M56 9L76-9V-4L56 14Z" fill="#b4c0ce" stroke="#8d9bad"/><path d="M-72 9L-52-9H76L56 9Z" fill="#fff" stroke="#8d9bad"/></g>
+    <g id="st"></g><g id="fk" transform="translate(${fx} ${fy})"></g>`;
+  const still=flaskSvg(25,BLUE,.9);
+  draw(scene(330,488,310,498));put('fk',still);
+  const flaskStep=()=>{
+  task('Put the flask under the burette.','Drag the flask onto the white tile.');
+  drag('fk',330,488,(x,y)=>{if(!near(x,y,BX,486,55))return false;good('The white tile makes the colour change easy to see.',BX,450);placed=true;setTimeout(initial,200);return [BX,486];});demo('330 440','200 440');};
+  if(S.tile){draw(scene(330,488));put('fk',still);flaskStep();}else{
+  task('Put a white tile in place.','Drag the white tile under the burette.');
+  const tile=drag('tl',310,498,(x,y)=>{if(!near(x,y,BX,481,65))return false;good('White tile in place.',BX,450);tile.off();S.tile=true;setTimeout(flaskStep,250);return [BX,481];});demo('310 498',`${BX} 481`);}
+
+  function initial(){
+    const need=VE+.35;
+    if(50-S.burette.r<need){return modal(`<h2>Check the burette</h2><p>The level is at about ${S.burette.r.toFixed(0)} cm³. There may not be enough acid for a full titration.</p>`,[['Top up to 0.00 cm³',()=>{topUpBurette();initial();}],['Refill it myself',()=>{S.burette.ready=false;S.stageKey=null;buretteStage(true);}]]);}
+    if(S.burette.init==null)readBurette('Initial',S.burette.r,v=>{S.burette.init=v;run();});else run();}
+
+  function run(){
+    const t={n,rough,init:S.burette.init,fin:null,vol:null,sel:false};S.cur=t;
+    const r0=S.burette.r;let added=0,mixed=0,ang=0,dropQ=0,swirl=0,phase=0,dripT=0,stillT=0,swT=0,fast=0,unswirled=0,swTime=0,flowTime=0,gone=false,tipped=false,warnedFast=false,drops=[],zoom=0,ep=endVol(S.acid);
+    let cache=-1,cph=14,rinsed=false,asked=false;
+    function promptRinse(){
+      toast('Nearing the end-point. Tap the wash bottle to rinse the sides of the flask.',3500);
+      put('dr',`<g id="wb" style="cursor:pointer"><rect x="218" y="330" width="66" height="84" fill="transparent"/><g transform="translate(240 406.8) scale(.6)">${washSvg()}</g>${txt(252,342,'Tap to rinse',11)}</g>`);
+      el('wb').onpointerdown=e=>{e.stopPropagation();e.preventDefault();rinse();};}
+    const mustRinse=()=>{if(asked&&!rinsed){toast('Tap the wash bottle to rinse the sides first.');return true;}return false;};
+    function rinse(){
+      if(ep-added>2){return toast('Rinse the sides when you are nearer the end-point.');}
+      rinsed=true;sfx.pour();toast('Sides rinsed with deionised water. All the acid and alkali can now react.',2800);
+      const flow=d=>`<path d="${d}" fill="none" stroke="#5aaee6" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 6"><animate attributeName="stroke-dashoffset" from="30" to="0" dur=".4s" repeatCount="indefinite"/></path>`;
+      put('dr',`<g style="pointer-events:none"><g transform="translate(240 406.8) scale(.6)">${washSvg()}</g>${flow(`M222 354L${BX} 368L${BX-11} 376V404L${BX-40} 468`)}${flow(`M${BX+11} 376V404L${BX+40} 468`)}</g>`);
+      setTimeout(()=>put('dr',''),1800);}
+    draw(scene(BX,486)+`<g id="hb"></g><g id="dr"></g>`);
+    el('fk').style.cursor='grab';
+    const tc=tapControl(a=>{ang=a;});
+    task(`Titration ${n+1}: find the end-point.`,
+      `Open the tap and drag in circles on the flask to swirl. ${rough?'':'Slow to single drops near the end. '}Close the tap when the blue just disappears.`,
+      tc.html+`<div style="display:flex;flex-direction:column;gap:6px">${B('one','Single drop 💧','cy')}${B('rn','Rinse sides','cy')}${B('stop','Stop & read burette')}${B('re','Discard & restart','alt')}</div>`);
+    const ctl=tc.bind(0);
+    demo('160 440','240 440');setTimeout(()=>{const d=el('demo');d&&d.remove()},4000);
+    click('one',()=>{if(!mustRinse())dropQ+=DROP;});
+    click('rn',rinse);
+    click('re',()=>{ctl.set(0);restart();});
+    /* circular drag anywhere in the lower half swirls the flask */
+    let sw=null;
+    svg.onpointerdown=e=>{const p=pt(e);if(p.y<250||paused)return;sw={id:e.pointerId,a:Math.atan2(p.y-440,p.x-BX)};svg.setPointerCapture(e.pointerId);};
+    svg.onpointermove=e=>{if(!sw||e.pointerId!==sw.id)return;const p=pt(e),a=Math.atan2(p.y-440,p.x-BX);let d=a-sw.a;d=Math.atan2(Math.sin(d),Math.cos(d));sw.a=a;swirl=clamp(swirl+Math.abs(d)*.22,0,1);};
+    svg.onpointerup=svg.onpointercancel=()=>sw=null;
+    const stopSw=()=>{svg.onpointerdown=svg.onpointermove=null;};
+    function restart(){S.redo=true;stopSw();tickFn=null;S.cur=null;S.burette.r=Math.min(50,Math.round((r0+added)*20)/20);S.burette.init=null;S.flask={pip:false,ind:false};setCam(0,0,400,520);
+      prepAgain();}
+    tickFn=dt=>{
+      if(ang>5&&mustRinse()){ctl.set(0);ang=0;}
+      let q=ang>5?(ang/90)**2*2.3*dt:0;
+      if(dropQ>0){q+=dropQ;dropQ=0;sfx.drip();drops.push({y:BY+420});}
+      if(q){added+=q;flowTime+=dt;dripT-=dt;const rate=(ang/90)**2*2.3;
+        if(ang>5&&dripT<0){dripT=clamp(DROP/Math.max(rate,.01),.07,.7);sfx.drip();drops.push({y:BY+420});}}
+      /* mixing: swirling carries fresh acid into the bulk */
+      swirl=Math.max(0,swirl-dt*.9);mixed+=(added-mixed)*Math.min(1,dt*(.12+swirl*9));
+      if(added-mixed<.004)mixed=added;
+      const pool=added-mixed, rem=ep-added;
+      if(ang>5){swTime+=swirl>.15?dt:0;if(swirl<.1)stillT+=dt;else stillT=0;}
+      if(stillT>(chal()?3.5:2.5)&&pool>.6){stillT=0;ctl.set(0);return mistake('mix','You forgot to swirl','Acid is collecting in a layer near the top: a colourless patch over blue solution.','Unmixed acid has not reacted with all the NaOH, so the colour misleads you and you overshoot.',[['Swirl and continue']]);}
+      if(prac()&&!warnedFast&&rem<1&&rem>.05&&ang>5&&(ang/90)**2*2.3>.3){warnedFast=true;ctl.set(0);return mistake('mix','Too fast near the end-point','The colourless patches now take a long time to vanish, yet acid is still streaming in.','Near the end-point one extra second of flow overshoots it. Add acid drop by drop.',[['Go dropwise']]);}
+      if(!chal()&&!rinsed&&!asked&&rem<=1){asked=true;ctl.set(0);promptRinse();}
+      if(mixed!==cache){cache=mixed;cph=pHof(S.acid,mixed);}
+      const close=clamp(1-rem/6,0,1);
+      const op=clamp(.38+.55*(cph-9.4)/1.6,.38,.92);   /* stays clearly blue until the end-point */
+      phase+=dt*(5+swirl*9);const wob=swirl>.05?Math.sin(phase)*swirl:0;
+      const plume=clamp(pool*1.2+(ang>5?.2+close*.25:0),0,.6);
+      const fx=BX+wob*7,fy=486-Math.abs(Math.cos(phase))*swirl*3;
+      el('fk').setAttribute('transform',`translate(${fx} ${fy}) rotate(${wob*3})`);
+      put('fk',flaskSvg(25+added*.4,cph>9.4?BLUE:CLEAR,cph>9.4?op:.55,wob,cph>9.4?plume:0)+``);
+      if(swirl>.3){swT-=dt;if(swT<0){swT=.3;sfx.swirl();}}
+      /* burette, stream, drops */
+      const r=r0+added;put('bur',buretteSvg({r,open:ang}));
+      drops.forEach(d=>d.y+=260*dt);drops=drops.filter(d=>d.y<460-added*.4);
+      put('st',(ang>40?`<path d="M${BX} ${BY+416}V448" stroke="#8fc4e8" stroke-width="${ang/38}"/>`:'')+drops.map(d=>`<path d="M${BX} ${d.y-6}q5 8 0 10q-5-2 0-10" fill="#7ab6e2" stroke="#3b7fb0" stroke-width=".5"/>`).join('')
+      );
+      if(prac()&&close>.55&&!tipped){tipped=true;toast('Patches linger: go dropwise.',2500);}
+      /* camera: move in on jet and flask as the end approaches */
+      const z=close>.7?1:0;if(z!==zoom){zoom=z;z?(el('demo')&&el('demo').remove(),setCam(105,305,190,192,1100)):setCam(0,-50,400,570,900);}
+      if(!gone&&cph<=9.4&&pool<.05)gone=true;          /* students judge the end-point themselves */
+      if(r>=50){ctl.set(0);stopSw();tickFn=null;S.cur=null;S.burette={ready:false,r:50};S.flask={pip:false,ind:false};return mistake('leak','Burette ran below 50.00','The level has passed the end of the scale.','The volume delivered can no longer be measured, so this titration is void.',[['Back to bench',hub]]);}
+    };
+    
+    click('stop',()=>{
+      if(ctl.a>5){return mistake('leak','The tap is still open','Acid is still running while you try to read.','You must close the tap first, or the final reading keeps changing.',[['Close the tap',()=>ctl.set(0)]]);}
+      if(added-mixed>.03){return toast('Swirl to mix the last acid in, then look at the colour.');}
+      if(pHof(S.acid,added)>9.4){return mistake('mix','Not at the end-point yet','The solution is still blue.','Some NaOH is unreacted, so the titre would be too small.',[['Keep titrating']]);}
+      if(!rinsed){return mistake('mix','Sides not rinsed','Splashes on the sides of the flask have not reacted.','Rinse them into the mixture with deionised water before you judge the end-point.',[['Rinse now',rinse]]);}
+      const rFin=Math.round((r0+added)*20)/20, excess=Math.max(0,added-ep), titre=Math.round((rFin-t.init)*100)/100;
+      stopSw();tickFn=null;setCam(0,0,400,520);S.burette.r=rFin;
+      const read=()=>readBurette('Final',rFin,v=>{t.fin=v;t.excess=excess;S.trials.push(t);S.cur=null;S.burette.init=null;S.flask={pip:false,ind:false};
+        lose(rough?0:Math.min(40,excess*80));if(!rough&&flowTime>2&&swTime/flowTime<.4)lose(10);S.avg=null;endStage(recordsStage);});
+      if(titre>23.30){return mistake('over','End-point overshot',`The solution stays colourless, but you added about ${f2(Math.round(excess*20)/20)} cm³ more acid than was needed.`,'The reaction cannot be reversed by taking acid out, so this titre is too high.',[['Top up to 0.00 cm³ and restart',()=>{restart();clearModals();topUpBurette();prepAgain();}],['Restart without topping up',restart],['Record it anyway',read]],rough?0:undefined);}
+      confetti();toast(excess<=.06?'PERFECT end-point!':'End-point reached.');setTimeout(read,700);});
+  }
+}
+/* fresh flask for another attempt */
+function prepAgain(){
+  const sec='border:1px solid #c5d3e4;border-radius:12px;padding:8px;margin-top:8px;text-align:center';
+  const o=modal(`<h2>Repeat titration</h2><div style="${sec}"><p><b>Burette</b><br>Level: ${f2(S.burette.r)} cm³</p>${canTopUp()?'<button class="b cy" id="tu">⤒ Top up burette to 0.00 cm³</button>':''}</div>
+   <div style="${sec}"><p><b>Flask</b><br>Use a clean flask with a new 25.0 cm³ of B and indicator.</p><button class="b cy" id="qp">Quick prepare</button> <button class="b alt" id="pm">Prepare it myself</button></div>`,[]);
+  const shut=()=>{o.remove();paused--;};
+  click('tu',()=>{shut();topUpBurette();prepAgain();});
+  click('qp',()=>{shut();S.flask={pip:true,ind:true};sfx.pour();hub();toast('Fresh 25.0 cm³ of B and indicator ready.');});
+  click('pm',()=>{shut();hub();pipetteStage();});
+}
+
+/* ---------- MINI-GAME 5: RECORDS ---------- */
+function recordsStage(){
+  clearModals();tickFn=null;if(S.stageKey!=='records'){S.stageKey='records';S.stageLost=0;}setStage('5 · Exam booklet');setCam(0,0,400,520,300);unpinch();
+  draw(lab(330)+`<g transform="translate(200 420) scale(1.3)">${flaskSvg(32)}</g>`+`<g transform="translate(70 420)">${washSvg()}</g>`);
+  const T=S.trials, cols=Math.max(3,T.length);
+  const head=[...Array(cols)].map((_,i)=>`<th>${i+1}</th>`).join('');
+  const cells=f=>[...Array(cols)].map((_,i)=>`<td>${T[i]?f(T[i],i):''}</td>`).join('');
+  const need=T.findIndex(t=>t.vol==null);
+  const tbl=`<div class="scroll"><table><tr><th>Titration</th>${head}</tr>
+    <tr><td>Final burette reading / cm³</td>${cells(t=>f2(t.fin))}</tr>
+    <tr><td>Initial burette reading / cm³</td>${cells(t=>f2(t.init))}</tr>
+    <tr><td>Volume of acid A used / cm³</td>${cells((t,i)=>t.vol!=null?f2(t.vol):`<input type="text" inputmode="decimal" id="v${i}">`)}</tr>
+    <tr><td>Used in average (✓)</td>${cells((t,i)=>t.vol!=null?`<input type="checkbox" id="s${i}" ${t.sel?'checked':''} style="width:20px;height:20px">`:'')}</tr></table></div>`;
+  const complete=need<0;
+  modal(`<h2>Results table</h2>${tbl}${complete?`<p style="font-size:12.5px">${chal()?'Tick the titres you will use, then give the average.':'Tick <b>concordant</b> titres (within 0.20 cm³ of each other), then give their mean to 2 d.p.'}</p><p style="text-align:center">Average titre = <input id="av" type="text" inputmode="decimal"> cm³</p>`:`<p style="font-size:12.5px">Volume used = final reading − initial reading. Fill in the empty box.</p>`}`,
+    complete?[['Check average',check],['Another titration',again]]:[['Check subtraction',sub]]);
+  addCalc([...document.querySelectorAll('.ov')].pop());
+  T.forEach((t,i)=>{const c=el('s'+i);if(c)c.onchange=()=>t.sel=c.checked;});
+  function sub(o){let bad=null;if(T.some((t,i)=>t.vol==null&&!is2dp(o.querySelector('#v'+i).value))){recordsStage();return toast('Give each volume to 2 decimal places, e.g. 23.10',2600);}T.forEach((t,i)=>{if(t.vol!=null)return;const real=Math.round((t.fin-t.init)*100)/100,v=parseFloat((o.querySelector('#v'+i)||{}).value);if(Math.abs(v-real)<.005)t.vol=real;else bad=[t,real];});
+    if(bad){mistake('calc','Titre calculated wrongly',`Check: ${f2(bad[0].fin)} − ${f2(bad[0].init)}.`,'Titre = final reading − initial reading. An arithmetic slip changes your average.',[['Try again',recordsStage],['Show me',()=>{bad[0].vol=bad[1];recordsStage();}]]);}else{sfx.good();recordsStage();}}
+  function again(){S.stageKey=null;S.stageLost=0;prepAgain();}
+  function check(o){const sel=T.filter(t=>t.sel), v=parseFloat(o.querySelector('#av').value);
+    const back=[['Back to table',recordsStage]];
+    if(sel.length>1&&!is2dp(o.querySelector('#av').value)){recordsStage();return toast('Give the average to 2 decimal places, e.g. 23.10',2600);}
+    if(sel.length<2)return mistake('calc','Not enough concordant results','Tick at least two accurate titres.','One result cannot show that your technique is repeatable. Do another titration if you need to.',back);
+    const vs=sel.map(t=>t.vol),spread=Math.max(...vs)-Math.min(...vs);
+    if(spread>.2001)return mistake('calc','Titres are not concordant',`Your ticked titres differ by ${f2(spread)} cm³.`,'Only results within 0.20 cm³ of each other should be averaged. Titrate again if none agree.',back);
+    const mean=vs.reduce((a,b)=>a+b)/vs.length;
+    if(!(Math.abs(v-mean)<=.0051))return mistake('calc','Average is wrong',`Add the ticked titres and divide by ${sel.length}.`,'This average is what identifies your acid.',back);
+    S.avg=Math.round(mean*100)/100;S.spread=spread;progress();endStage(()=>modal(`<h2>Average titre</h2><p style="font-size:30px;text-align:center;font-weight:800;color:#0b8fb0">${f2(S.avg)} cm³</p><p style="text-align:center">of acid A neutralises 25.0 cm³ of B.</p>`,[['Identify the acid',mysteryStage]]));}
+}
+
+/* ---------- MINI-GAME 6: MYSTERY ---------- */
+function mysteryStage(){
+  beginStage('mystery');setStage('6 · Identify the acid');unpinch();setCam(0,0,400,520,300);
+  draw(lab(380)+`<g transform="translate(200 440)">${bottleSvg('A','unknown acid','url(#gl)','none')}</g>`);
+  const info=`<p style="font-size:12px;background:#eef6fc;border-radius:8px;padding:6px">A: 0.130 mol/dm³ · NaOH: 0.240 mol/dm³ · 25.0 cm³<br>Your average titre of A: <b>${f2(S.avg)} cm³</b></p>`;
+  const inp=(id)=>`<input type="text" inputmode="decimal" id="${id}">`;
+  const sel=(id,opts)=>`<select id="${id}"><option value="">choose…</option>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;
+  let tries=0;
+  function step(title,body,check,next){
+    const vals={};
+    const o=modal(`<h2>${title}</h2>${info}${body}<p id="fb" style="color:#a35b06;font-size:13px"></p><div style="text-align:center"><button class="b cy" id="chk">Check</button></div>`,[]);
+    addCalc(o);
+    o.querySelector('#chk').onclick=()=>{const bad=check(o);if(bad){tries++;S.mist.push('Calculation: '+title);lose(chal()?10:5);sfx.bad();o.querySelector('#fb').innerHTML=bad;}else{sfx.good();o.remove();paused--;next();}};
+  }
+  const num=(o,id,target,tol)=>{const e=o.querySelector('#'+id),ok=Math.abs(parseFloat(e.value)-target)<=tol;e.className=ok?'ok':'no';return ok;};
+  const nB=.006, nA=()=>C_A*S.avg/1000;
+  const s1=()=>step('1 · Moles of NaOH',`<p>Moles of NaOH in 25.0 cm³ = ${inp('m')} mol</p>`,o=>num(o,'m',nB,.00005)?0:'moles = concentration × volume in dm³. Divide cm³ by 1000.',s2);
+  const s2=()=>step('2 · Moles of acid',`<p>Moles of acid A in your average titre = ${inp('a')} mol</p>`,o=>num(o,'a',nA(),.00002)?0:'moles of acid = 0.130 × average titre ÷ 1000.',s3);
+  const ratio=()=>Math.round(nB/nA());
+  const s3=()=>step('3 · Mole ratio',`<p>Step 1: moles of NaOH = <b>${nB.toPrecision(3)} mol</b><br>Step 2: moles of acid = <b>${nA().toPrecision(3)} mol</b></p><p>moles of NaOH : moles of acid<br>= ${inp('r')} : 1</p><p><i>Leave the final answer to the nearest whole number.</i></p>`,
+    o=>{const e=o.querySelector('#r'),ok=/^\s*\d+\s*$/.test(e.value)&&+e.value===ratio();e.className=ok?'ok':'no';return ok?0:'Divide the moles of NaOH by the moles of acid, then give the nearest whole number.';},s4);
+  const s4=()=>step('4 · Identify the acid',WHO.map(k=>`<p style="font-size:13px">${ACIDS[k].eq.replace(/(\d?)NaOH/,(m,c)=>`<b>${c||1}</b>NaOH`)}</p>`).join('')+`<p>Your ratio is ${ratio()} : 1. Acid A is ${sel('id',[...WHO.map(k=>[k,ACIDS[k].name+' '+ACIDS[k].f]),['none','None: my results are unreliable']])}</p>`,
+    o=>{const g=o.querySelector('#id').value, best=WHO.map(k=>[Math.abs(S.avg-6/ACIDS[k].ratio/C_A),k]).sort((x,y)=>x[0]-y[0])[0], fit=best[0]<=1.5?best[1]:'none';
+      if(g!==fit)return fit==='none'?'Your ratio does not match any equation. What does that say about the results?':'Which equation has the mole ratio closest to yours?';
+      S.guess=g;return 0;},finish);
+  function finish(){const ok=S.guess===S.acid;S.done=true;progress();
+    const note=S.guess==='H3PO4'||S.acid==='H3PO4'?'<p style="font-size:12px;color:#54678a">This game uses the full 1:3 neutralisation of H₃PO₄. In a real laboratory thymolphthalein changes nearer the 1:2 stage (Na₂HPO₄).</p>':'';
+    if(S.guess==='none'){return modal(`<h2>Inconclusive</h2><p>Your results do not match any of the three acids. Check your technique and run more titrations.</p>`,[['Back to bench',()=>{S.avg=null;S.done=false;S.trials.forEach(t=>t.sel=false);hub();}]]);}
+    modal(`<h2>${ok?'Acid identified!':'Not quite'}</h2><p>You identified <b>${ACIDS[S.guess].name} (${ACIDS[S.guess].f})</b>.</p><p>${ok?'That is correct.':`The bottle actually contained ${ACIDS[S.acid].f}. Your titre points elsewhere, so look at your end-points and readings.`}</p>${note}`,
+      [['See my report',()=>endStage(report)]]);}
+  s1();
+}
+
+/* ---------- FINAL REPORT ---------- */
+/* O-Level grade bands: [minimum mark, grade, colour] */
+const GRADES=[[75,'A1','#d0392b'],[70,'A2','#d0392b'],[65,'B3','#f0ad28'],[60,'B4','#f0ad28'],[55,'C5','#5f9e57'],[50,'C6','#5f9e57'],[45,'D7','#72aaae'],[40,'E8','#72aaae'],[0,'F9','#d9534a']];
+function report(){
+  clearModals();setStage('Performance report');S.done=true;progress();
+  const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1), sc=S.scores;
+  const acc=S.trials.filter(t=>t.sel), trueV=endVol(S.acid);
+  const m={ 'Experimental accuracy':clamp(100-Math.abs(S.avg-trueV)*60,0,100),
+    'Laboratory technique':avg(['burette','pipette','indicator'].map(k=>sc[k]).filter(v=>v!=null)),
+    'Procedural sequence':clamp(100-S.seq*20,0,100),
+    'Measurement precision':clamp(100-avg(S.readErr)*500,0,100),
+    'End-point accuracy':clamp(100-avg(acc.map(t=>t.excess))*250,0,100),
+    'Consistency of results':clamp(100-Math.max(0,(S.spread||0)-.05)*300,0,100)};
+  let all=Math.round(avg(Object.values(m)));if(S.guess!==S.acid)all=Math.min(all,54);
+  const w=rating(all)[1], [,grade,gc]=GRADES.find(g=>all>=g[0]);
+  const tips={'Experimental accuracy':'Rinse correctly and stop at the first permanent colour change.','Laboratory technique':'Review tap, funnel, pipette and dropper handling.','Procedural sequence':'Prepare burette and flask (NaOH, then indicator) before titrating.','Measurement precision':'Keep your eye level and read the bottom of the meniscus to 0.05 cm³.','End-point accuracy':'Go drop by drop, swirling, once patches linger.','Consistency of results':'Aim for titres within 0.10 cm³.'};
+  const need=Object.keys(m).filter(k=>m[k]<85).map(k=>`<li><b>${k}:</b> ${tips[k]}</li>`).join('');
+  const counts={};S.mist.forEach(x=>counts[x]=(counts[x]||0)+1);
+  const badges=[S.guess===S.acid&&'🔬 Acid Detective',!S.mist.length&&'🛡️ Flawless Run',m['End-point accuracy']>=95&&'💧 Last-Drop Master',m['Measurement precision']>=95&&'👁️ Eagle Eye',(S.spread<=.1)&&'🎯 Concordant'].filter(Boolean);
+  sfx.done();confetti();
+  modal(`<p style="text-align:center;margin:10px 0"><span style="color:#808080;font-size:48px;font-weight:800">${grade}</span></p><p style="text-align:center;font-size:18px"><b>${w}</b> · ${all}/100</p>
+   <table style="font-family:system-ui">${Object.entries(m).map(([k,v])=>`<tr><td>${k}</td><td><b>${Math.round(v)}%</b></td></tr>`).join('')}<tr><td>Mistakes made</td><td><b>${S.mist.length}</b></td></tr></table>
+   <div class="scroll" style="margin-top:20px"><table style="width:100%;border-collapse:collapse;font-family:system-ui"><tr><th style="border:1px solid #555;background:none;color:#111;padding:6px">Titration</th>${S.trials.map((t,i)=>`<th style="border:1px solid #555;background:none;color:#111;padding:6px">${i+1}</th>`).join('')}</tr>${[['Final burette reading / cm³','fin'],['Initial burette reading / cm³','init'],['Volume of A added / cm³','vol']].map(([l,k])=>`<tr><td style="border:1px solid #555;background:none;padding:8px 6px;text-align:left">${l}</td>${S.trials.map(t=>`<td style="border:1px solid #555;background:none;padding:8px 6px;text-align:center">${f2(t[k])}</td>`).join('')}</tr>`).join('')}</table></div>
+   <p>Average titre: <b>${f2(S.avg)} cm³</b><br>Identified acid: <b>${ACIDS[S.guess].f}</b> ${S.guess===S.acid?'✓':`(actual: ${ACIDS[S.acid].f})`}</p>
+   ${badges.length?`<p><b>Achievements:</b> ${badges.join(' · ')}</p>`:''}
+   <p><b>To improve</b></p><ul style="padding-left:18px;font-size:13px">${need||'<li>Outstanding. Try Challenge Mode.</li>'}${Object.entries(counts).map(([k,c])=>`<li>${k}${c>1?' ×'+c:''}</li>`).join('')}</ul>`,
+   [['Play again',()=>start(S.mode)],['Home',home]]);
+}
+
+/* ---------- TITLE SCREEN & HUD ---------- */
+function home(){
+  clearModals();tickFn=null;unpinch();let h=$('#home');h&&h.remove();h=document.createElement('div');h.id='home';
+  h.innerHTML=`<div class="hc"><button class="bk">← Back</button><div class="chem">Chemistry</div><span class="pill">Experiment 1</span><h2>Acid-base titration</h2><hr><svg viewBox="0 70 400 440" preserveAspectRatio="xMidYMax meet">${DEFS}${lab(470)}
+   ${standSvg(50,470)}${clampSvg(50,120,200)}<g transform="translate(120 75) scale(.7)">${buretteSvg({r:4})}</g>
+   <g transform="translate(122 470)">${flaskSvg(28,BLUE,.85)}</g><g transform="translate(205 468)">${bottleSvg('A','unknown acid','url(#gl)','none')}</g><g transform="translate(268 470)">${beakerSvg('B','NaOH')}</g>
+   <g transform="translate(325 468) scale(.8)">${indBottle()}</g>
+   <g transform="translate(372 470)"><path d="M-20 0H20" stroke="#56616e" stroke-width="6"/><g transform="translate(0 -12) rotate(-5) scale(.8)">${pipetteSvg(14,true)}</g></g></svg><div class="m"><div class="row"><div class="mr"><button class="b cy" data-m="std">STANDARD MODE</button><button class="q" aria-label="About Standard mode" aria-expanded="false">ⓘ</button></div><div class="d" hidden>On-screen instructions, with 💡 hints if you get stuck.</div><div class="mr"><button class="b alt" data-m="practice">PRACTICE MODE</button><button class="q" aria-label="About Practice mode" aria-expanded="false">ⓘ</button></div><div class="d" hidden>Guided: a moving dot shows each movement, and mistakes cost fewer points.</div><div class="mr"><button class="b" data-m="challenge" style="border:1px solid #56dcef">CHALLENGE MODE</button><button class="q" aria-label="About Challenge mode" aria-expanded="false">ⓘ</button></div><div class="d" hidden>On your own: no on-screen instructions, stricter meniscus reading, bigger penalties, and hints cost points.</div></div></div></div>`;
+  document.body.appendChild(h);
+  h.querySelector('.bk').onclick=()=>parent.postMessage({type:'menu'},'*');
+  h.querySelectorAll('.q').forEach(q=>q.onclick=()=>{const d=q.parentNode.nextElementSibling;d.hidden=!d.hidden;q.setAttribute('aria-expanded',!d.hidden);});
+  h.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{audio();sfx.clink();h.remove();start(b.dataset.m);});
+}
+function info(){modal(`<h2>Experimental information</h2><p><b>A</b>: 0.130 mol/dm³ unknown acid (HCl, H₂SO₄ or H₃PO₄) — in the burette.</p><p><b>B</b>: 0.240 mol/dm³ NaOH — pipette 25.0 cm³ into the flask.</p><p><b>C</b>: thymolphthalein — blue in alkali, colourless at the end-point.</p>${chal()?'':'<p>Order: fill burette · pipette B · add C · titrate with swirling · record · repeat until concordant · average · identify.</p>'}`,[['Close']]);}
+function start(mode){S=newState(mode);$('#score').textContent='0 pts';
+  const note=mode==='practice'?'Practice Mode: a moving dot shows each movement and mistakes cost little.':mode==='challenge'?'Challenge Mode: no guidance and tighter tolerances.':'Use 💡 if you get stuck.';
+  const o=modal(`<h2 class="vh">Task</h2><div class="sheet"><div class="body"><p>In this experiment you will carry out a titration to determine the identity of an acid.</p><p>The acid is one of the three:</p><ul><li>hydrochloric acid, HC<i>l</i></li><li>sulfuric acid, H<sub>2</sub>SO<sub>4</sub></li><li>phosphoric acid, H<sub>3</sub>PO<sub>4</sub>.</li></ul><p><b>Instructions</b></p><p><b>A</b> is 0.130 mol/dm<sup>3</sup> acid.</p><p><b>B</b> is 0.240 mol/dm<sup>3</sup> sodium hydroxide, NaOH.</p><p><b>C</b> is thymolphthalein indicator.</p><div class="st"><span>step 1</span><p>Fill the burette with <b>A</b>.</p></div><div class="st"><span>step 2</span><p>Use the pipette to transfer 25.0&nbsp;cm<sup>3</sup> of <b>B</b> into the conical flask.</p></div><div class="st"><span>step 3</span><p>Add a few drops of indicator <b>C</b> to the conical flask. Ensure that the lid is placed back on the container of indicator <b>C</b> after use.</p></div><div class="st"><span>step 4</span><p>Put a white tile in place under the burette and stand the flask on it. Add <b>A</b> from the burette whilst constantly swirling the flask. Near the end-point, rinse the sides of the flask with deionised water. The end-point of the titration is when the solution changes from blue to colourless.</p></div><div class="st"><span>step 5</span><p>Record your results in an appropriate format in the space provided.</p></div><div class="st"><span>step 6</span><p>Repeat the titration as many times as you consider to be necessary to achieve consistent results.</p></div><div class="turn">[Turn over</div></div><div class="mg" aria-hidden="true"><span>DO NOT WRITE IN THIS MARGIN</span><span>DO NOT WRITE IN THIS MARGIN</span><span>DO NOT WRITE IN THIS MARGIN</span></div></div><p class="note">${note}</p>`,[['Start the experiment',hub]]);
+  o.classList.add('exam');o.querySelector('.card').classList.add('paper');
+  draw(lab(470));}
+$('#bInfo').onclick=info;$('#bHint').onclick=()=>hint(false);
+$('#bMute').onclick=e=>{muted=!muted;audio();master&&(master.gain.value=muted?0:.5);e.target.textContent=muted?'🔇':'🔊';};
+$('#bPause').onclick=()=>modal(`<h2>Paused</h2><p>Take a breath. Nothing is dripping.</p>`,[['Resume'],['Quit to title',home]]);
+$('#bRe').onclick=()=>modal(`<h2>Restart</h2><p>What would you like to restart?</p>`,[['This stage',()=>{unpinch();svg.onpointerdown=svg.onpointermove=null;const n=sceneName[0];S.cur=null;
+    if(n==='1'){S.burette={ready:false,r:50.6};hub();buretteStage();}else if(n==='2'){S.flask={pip:false,ind:false};hub();pipetteStage();}else if(n==='3'){S.flask.ind=false;hub();indicatorStage();}
+    else if(n==='4'){S.burette.init=null;hub();titrationStage();}else if(n==='5'){hub();recordsStage();}else if(n==='6'){hub();mysteryStage();}else hub();}],
+  ['Whole experiment',()=>start(S.mode)],['Cancel']]);
+const boot=d=>{if(d&&d.mode&&d.burette){S=d;S.cur=null;S.stageKey=null;hub();}else home();};
+window.claude?.hot?.snapshot?.(()=>S||{});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__g={get S(){return S},endVol,pHof};
+
+</~script><script>
+let CAND=null,_hidden=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toMenu=()=>parent.postMessage({type:'menu'},'*');
+(function(){
+  const hb=document.createElement('button');hb.className='ic';hb.textContent='⌂';hb.setAttribute('aria-label','Cover page');
+  hb.onclick=()=>modal('<h2>Back to cover page?</h2><p>Your progress in this experiment is kept.</p>',[['Cover page',toMenu],['Stay']]);
+  document.querySelector('header').prepend(hb);
+  const decorate=()=>{};
+  const oh=home;home=function(){oh();decorate();};decorate();
+  const or=report;report=function(){or();const c=[...document.querySelectorAll('.ov .card')].pop();if(!c)return;
+    parent.postMessage({type:'done',grade:c.querySelector('p').textContent.trim()},'*');
+    if(CAND)c.insertAdjacentHTML('afterbegin','<p style="text-align:center;font-size:13px"><b>'+esc(CAND.name)+'</b><br>Centre '+esc(CAND.centre)+' · Index '+esc(CAND.index)+'</p>');};
+  addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const t=e.data.type;
+    if(t==='cand')CAND=e.data.cand;
+    if(t==='hide'&&!_hidden){_hidden=true;paused++;AC&&AC.suspend();}
+    if(t==='show'&&_hidden){_hidden=false;paused=Math.max(0,paused-1);AC&&AC.resume();}});
+})();
+</~script>
+<script>
+(function(){
+const chord=(n,gap,d,v,type)=>n.forEach((f,i)=>tone(f,d,v,type||'sine',null,i*gap));
+Object.assign(sfx,{
+ good(){chord([659,880,1319],.07,.28,.16,'triangle');tone(2637,.25,.04,'sine',null,.2)},
+ bad(){tone(220,.22,.16,'sawtooth',110);tone(165,.3,.14,'square',82,.12)},
+ clink(){chord([1976,2960,4186],.012,.3,.07)},
+ drip(){tone(620,.09,.2,'sine',1650);tone(1400,.05,.05,'sine',2400,.05)},
+ tap(){tone(520,.06,.1,'triangle',760)}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button')){audio();sfx.tap()}},true);
+const r=report;report=function(){const x=r.apply(this,arguments);audio();const m=(document.querySelector('.card')||document.body).textContent.match(/(\d+)\/100/);if(m&&+m[1]<50){chord([392,440,523],.14,.3,.12,'triangle');return x}
+ chord([523,659,784,1047],.13,.35,.17,'triangle');[523,659,784,1047].forEach(f=>tone(f,.9,.07,'sine',null,.55));return x};
+})();
+</~script></body></html>
+</script>
+<script type="text/plain" id="app2"><!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Chemistry Practical Guru: QA</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#e9eef4;color:#0d2147;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{user-select:none;-webkit-user-select:none}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:1100px;margin:0 auto;background:#f6f9fc}
+header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0b1f45;color:#fff}
+header .t{flex:1;min-width:0}header b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prog{height:4px;background:#ffffff26;border-radius:3px;margin-top:4px}#prog i{display:block;height:100%;width:0;background:#35d0e6;border-radius:3px;transition:width .5s}
+#score{font-weight:700;color:#7ee8f7;font-variant-numeric:tabular-nums;font-size:13px}
+.ic{width:32px;height:32px;border-radius:8px;border:0;background:#ffffff1c;color:#fff;font-size:15px;cursor:pointer;flex:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#stageWrap{flex:1;min-height:0;position:relative;overflow:hidden}
+#stage{width:100%;height:100%;display:block;touch-action:none}
+#panel{background:#fff;border-top:1px solid #d5e0ec;padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-height:48%;overflow:auto}
+#task{font-weight:600;font-size:14px}#sub{font-size:12.5px;color:#54678a}
+#ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px}
+button.b{border:0;border-radius:10px;background:linear-gradient(#1a3c78,#0f2a5a);color:#fff;font:600 14px system-ui;padding:11px 14px;cursor:pointer;touch-action:none}
+button.b.alt{background:#e3edf7;color:#0f2a5a}button.b.cy{background:linear-gradient(#19b4d0,#0b8fb0)}
+button.b:active{transform:scale(.97)}
+input[type=range]{width:100%;accent-color:#0b8fb0;height:30px}
+input[type=text],select{font:600 16px system-ui;border:2px solid #b9cbe0;border-radius:8px;padding:6px 8px;width:92px;color:#0d2147;background:#fff;user-select:text;-webkit-user-select:text}
+select{width:auto}
+input.ok{border-color:#1a9c6b;background:#e9f8f1}input.no{border-color:#d9822b;background:#fff4e6}
+@media(min-width:820px) and (orientation:landscape){main{flex-direction:row}#panel{width:340px;max-height:none;border-top:0;border-left:1px solid #d5e0ec;padding:18px}#task{font-size:17px}#sub{font-size:14px}}
+.ov{position:absolute;inset:0;background:#08152ecc;display:flex;align-items:center;justify-content:center;padding:12px;z-index:20;backdrop-filter:blur(3px)}
+.card{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:440px;max-height:100%;overflow:auto;box-shadow:0 20px 60px #0007;animation:pop .28s}
+.card h2{font-size:19px;margin-bottom:6px}.card p{margin:6px 0;font-size:14px}.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.card svg.ill{display:block;margin:4px auto;width:150px;height:110px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b4610e;background:#fff1de;border-radius:6px;padding:2px 8px}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.stars{font-size:44px;text-align:center;letter-spacing:6px}.stars span{display:inline-block;color:#d3dce8;animation:star .5s both}
+.stars span.on{color:#f5b301;text-shadow:0 3px 10px #f5b30166}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.35)}}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff;color:#000;font-family:"Times New Roman",serif}
+td,th{border:1.2px solid #222;padding:3px 4px;text-align:center}th:first-child,td:first-child{text-align:left;min-width:110px}
+td input[type=text]{width:58px;font-size:14px;padding:3px;border-radius:4px}
+.scroll{overflow-x:auto}
+.confetti{position:absolute;width:8px;height:12px;top:-20px;z-index:30;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(90vh) rotate(720deg);opacity:0}}
+/* title screen */
+#home{position:fixed;inset:0;z-index:10;background:#eef4fa;display:flex;flex-direction:column;overflow:auto}
+#home svg{width:100%;flex:1;min-height:220px;display:block}
+#home .m{background:linear-gradient(#0b1f45,#081634);color:#fff;text-align:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+#home h1{font-size:clamp(23px,6.6vw,40px);letter-spacing:.04em;line-height:1.1}
+#home h3{color:#56dcef;font-size:clamp(13px,3.8vw,18px);letter-spacing:.18em;margin-top:4px}
+#home p{opacity:.85;font-size:13px;margin:5px 0}
+#home .row{display:flex;flex-direction:column;gap:7px;max-width:340px;margin:8px auto 0}
+.bubble{animation:bub 3s linear infinite}@keyframes bub{to{transform:translateY(-40px);opacity:0}}
+.float{animation:sh 4s ease-in-out infinite}@keyframes sh{50%{opacity:.25}}
+.glow{animation:gl 1.1s ease-in-out infinite;cursor:pointer}@keyframes gl{50%{filter:drop-shadow(0 0 8px #12c4e6) drop-shadow(0 0 3px #12c4e6)}}
+.drag{cursor:grab}.tap{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.card,.stars span,.confetti{animation:none}}
+.ov.exam{background:#6f747b;padding:0;backdrop-filter:none;z-index:25}
+.card.paper{max-width:760px;height:100%;border-radius:0;box-shadow:none;animation:none;background:transparent;padding:10px 9px calc(16px + env(safe-area-inset-bottom));color:#111;font-family:Arial,Helvetica,sans-serif;text-align:left}
+.paper .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.paper .sheet{display:flex;background:#fdfcf8;box-shadow:0 6px 18px rgba(0,0,0,.4),3px 3px 0 #e4e2da,6px 6px 0 #cfccc3;margin-right:5px}
+.paper .body{flex:1;min-width:0;padding:10px 10px 14px 14px}
+.paper .pg{text-align:center;font-weight:700;font-size:14px;margin-bottom:14px}
+.paper .sheet p{font-size:14.5px;line-height:1.45;margin:0 0 14px}
+.paper ul{margin:0 0 14px 18px;font-size:14.5px;line-height:1.6}.paper li{padding-left:6px}
+.paper sub,.paper sup{line-height:0;font-size:.7em}
+.paper .st{display:grid;grid-template-columns:45px 1fr;column-gap:3px;font-size:14px;line-height:1.45}
+.paper .st p{font-size:14px}
+.paper .turn{text-align:right;font-weight:700;font-size:13px;margin-top:8px}
+.paper .mg{width:22px;flex:none;border-left:1px solid #999;background:#eeede7;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.paper .mg span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.paper .note{font-size:12.5px;color:#fff;margin:14px 0 4px;text-align:center}
+.paper .row{justify-content:center}.paper .row .b{background:#111;border-radius:6px}
+.chip{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border-radius:9px;border:2px solid #c5d3e4;background:#fff;color:#0d2147;font:500 13.5px system-ui;cursor:pointer}
+.chip.on{border-color:#0b8fb0;background:#e2f6fb;font-weight:700}.chip.on::before{content:"✓ "}.chip.bad{border-color:#d9822b;background:#fff4e6}
+#home .bk{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:2;background:#fff;color:#0b1f45;border:1px solid #9cc9e8;border-radius:20px;padding:8px 14px;font-size:14px}#home h2{font-size:clamp(18px,5.2vw,26px);line-height:1.25}#home .mr{display:flex;gap:7px}#home .mr .b:first-child{flex:1}#home .mr .q{width:46px;flex:none;border:1px solid #56dcef;border-radius:10px;background:none;color:#fff;font-size:18px}#home .d{font-size:13px;line-height:1.4;text-align:left;padding:0 4px}.paper .row .b{background:#dbe7f3!important;color:#1d334f!important;border:1px solid #b7c8dc!important}</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600&display=swap" rel="stylesheet"><style>#home h2{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:600}#home .d{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:400}#home .b,#home .bk{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:500;letter-spacing:.03em}</style><style>#home{background:#6f747b;padding:calc(12px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom))}
+#home .hc{flex:none;width:100%;max-width:640px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 10px 30px #0003;padding:16px 22px 26px;color:#24344a;text-align:center}
+#home .chem{font-family:Inter,system-ui,Roboto,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.24em;padding-left:.24em;color:#111;line-height:1.3;text-align:center;font-size:20.7px}
+#home .pill{display:inline-block;margin-top:10px;padding:4px 16px;border-radius:99px;background:#e6edf5;color:#34506f;font:600 14px Inter,system-ui,Roboto,sans-serif;letter-spacing:.06em}
+#home h2{margin-top:8px;color:#24344a;font-size:clamp(19px,5.4vw,26px)}
+#home hr{border:0;border-top:1px solid #d5dce5;margin:16px 0}
+#home svg{flex:none;height:auto;min-height:0;max-height:38vh;border-radius:12px}
+#home .m{background:none;color:#24344a;padding:0}
+#home .row{max-width:none;margin-top:16px}
+#home .b,#home .b.cy,#home .b.alt{background:#fff!important;color:#1d334f!important;border:1px solid #b7c8dc!important;border-radius:12px;box-shadow:none;padding:13px}
+#home .b.cy{background:#dbe7f3!important}
+#home .mr .q{background:#fff;color:#34506f;border:1px solid #b7c8dc;border-radius:12px}
+#home .d{color:#34455c}
+#home .bk{position:static;display:block;margin:0 0 10px -8px;background:#fff;color:#34506f;border:1px solid #b7c8dc;border-radius:12px}
+</style><style>#home .chem{font-family:Inter,sans-serif!important;font-weight:400!important;letter-spacing:.24em!important;text-transform:uppercase;color:#111!important}</style></head><body>
+<div id="app"><header><div class="t"><b id="stageName">Laboratory</b><div id="prog"><i></i></div></div><span id="score">0 pts</span>
+<button class="ic" id="bInfo" aria-label="Experiment information">ⓘ</button><button class="ic" id="bHint" aria-label="Hint">💡</button><button class="ic" id="bMute" aria-label="Mute">🔊</button><button class="ic" id="bPause" aria-label="Pause">⏸</button><button class="ic" id="bRe" aria-label="Restart">↻</button></header>
+<main><div id="stageWrap"><svg id="stage" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet"></svg></div><div id="panel"><div id="task"></div><div id="sub"></div><div id="ctl"></div></div></main></div>
+<script>
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f2=v=>v.toFixed(2);
+const BLUE='#1747d1', CLEAR='#dcebf5';
+const DEFS=`<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#7f9bbb" stop-opacity=".45"/><stop offset=".12" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#cfe3f2" stop-opacity=".12"/><stop offset=".8" stop-color="#cfe3f2" stop-opacity=".1"/><stop offset=".92" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#6f8cae" stop-opacity=".5"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#56616e"/><stop offset=".35" stop-color="#e4eaf0"/><stop offset=".6" stop-color="#98a3af"/><stop offset="1" stop-color="#48525e"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c6a0"/><stop offset=".6" stop-color="#dca57c"/><stop offset="1" stop-color="#bd8058"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9fbfd"/><stop offset="1" stop-color="#e1e9f2"/></linearGradient>
+<linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5ced8"/><stop offset=".08" stop-color="#eef2f6"/><stop offset=".3" stop-color="#d4dce5"/><stop offset="1" stop-color="#a7b3c1"/></linearGradient>
+<linearGradient id="amber" x1="0" x2="1"><stop offset="0" stop-color="#6e3b0c"/><stop offset=".25" stop-color="#c9812f"/><stop offset="1" stop-color="#60320a"/></linearGradient>
+<radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>`;
+const txt=(x,y,t,s=11,c='#0d2147',a='middle',w=600)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-weight="${w}" font-family="system-ui" style="pointer-events:none">${t}</text>`;
+const shadow=(x,y,rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.16}" fill="url(#sh)"/>`;
+function lab(benchY=500){
+  return `<rect x="-600" y="-400" width="1600" height="1500" fill="url(#wall)"/><rect x="-600" y="${benchY}" width="1600" height="800" fill="url(#bench)"/><path d="M-600 ${benchY}h1600" stroke="#8c9aab" stroke-width="2"/>`;
+}
+function bottleSvg(label,sub,col='url(#gl)',cap='#fff'){
+  return shadow(0,2,38)+`<rect x="-28" y="-80" width="56" height="78" rx="9" fill="#d8ebf8" opacity=".75"/><path d="M-12 -100 V-92 Q-28 -86 -30 -74 V-8 Q-30 0 -22 0 H22 Q30 0 30 -8 V-74 Q28 -86 12 -92 V-100Z" fill="${col}" stroke="#6c89a8" stroke-width="1.6"/>
+  ${cap==='none'?'<ellipse cy="-100" rx="12" ry="2.5" fill="none" stroke="#6c89a8" stroke-width="2"/>':`<rect x="-14" y="-112" width="28" height="13" rx="3" fill="${cap}" stroke="#7d8ca1" stroke-width="1.4"/>`}<rect x="-27" y="-62" width="54" height="36" rx="3" fill="#fff" stroke="#9fb3c9"/>${txt(0,-46,label,12)}${txt(0,-33,sub,7.5)}`;}
+function washSvg(){return shadow(0,2,30)+`<path d="M-20 -62Q-24 -70 -8 -74V-84H8V-74Q24 -70 20 -62V-6Q20 0 14 0H-14Q-20 0 -20 -6Z" fill="#f4f8fc" stroke="#8ea6c0" stroke-width="1.6"/><path d="M0 -84V-96Q0 -102 -8 -102L-30 -88" fill="none" stroke="#7d8ca1" stroke-width="5.5" stroke-linecap="round"/><path d="M0 -84V-96Q0 -102 -8 -102L-30 -88" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>${txt(0,-36,'Distilled',8)}${txt(0,-26,'water',8)}`;}
+const svg=$('#stage');
+let S, paused=0, tickFn=null, sceneName='', muted=false;
+const prac=()=>S.mode==='practice', chal=()=>S.mode==='challenge';
+/* audio */
+let AC,master,hum;
+function audio(){ if(AC){AC.resume();return;} try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.5;master.connect(AC.destination);
+  const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=92;g.gain.value=.012;o.connect(g);g.connect(master);o.start();}catch(e){} }
+function tone(f,d=.12,v=.2,type='sine',f1,at=0){if(!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d);}
+function noise(d,freq,v=.15){if(!AC)return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=v;s.connect(f);f.connect(g);g.connect(master);s.start();}
+let swAt=-1;
+function swoosh(){if(!AC||AC.currentTime-swAt<.38)return;const t=swAt=AC.currentTime,d=.55,n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);
+  let last=0;for(let i=0;i<n;i++){last=(last+.12*(Math.random()*2-1))/1.02;a[i]=last*3;}
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.Q.value=1.4;
+  f.frequency.setValueAtTime(280,t);f.frequency.exponentialRampToValueAtTime(1300,t+d*.55);f.frequency.exponentialRampToValueAtTime(380,t+d);
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.55,t+d*.4);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);}
+const sfx={fill(){swoosh()},pour(){swoosh()},clink(){tone(1900,.14,.12);tone(2900,.1,.07)},drip(){tone(900,.07,.18,'sine',1700)},tap(){tone(240,.04,.15,'square')},
+  swirl(){noise(.2,420,.08)},good(){tone(660,.12,.18);tone(990,.18,.18,'sine',0,.09)},bad(){tone(220,.25,.15,'triangle',160)},
+  pop(){noise(.12,900,.9);tone(180,.18,.5,'square',60)},
+  done(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,.17,'triangle',0,i*.1))}};
+
+/* scene & camera */
+let cam=[0,0,400,520],camTw;
+function setCam(x,y,w,h,ms=600){const a=cam.slice(),b=[x,y,w,h],t0=performance.now();cancelAnimationFrame(camTw);
+  const step=t=>{let k=ms?clamp((t-t0)/ms,0,1):1;k=k<.5?2*k*k:1-2*(1-k)**2;cam=a.map((v,i)=>v+(b[i]-v)*k);svg.setAttribute('viewBox',cam.join(' '));if(k<1)camTw=requestAnimationFrame(step);};step(t0);}
+function draw(html){svg.innerHTML=DEFS+html;}
+const el=id=>document.getElementById(id);
+function put(id,html){const e=el(id);if(e&&e._h!==html){e.innerHTML=html;e._h=html;}}
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+/* drag an element positioned with translate(x,y). drop(x,y) returns true to keep it there */
+function drag(id,x,y,drop,move){const g=el(id);if(!g)return;g.classList.add('drag');let s,pos=[x,y];const set=(a,b)=>g.setAttribute('transform',`translate(${a} ${b})`);set(x,y);
+  g.onpointerdown=e=>{if(paused)return;e.preventDefault();e.stopPropagation();g.setPointerCapture(e.pointerId);const p=pt(e);s=[p.x-pos[0],p.y-pos[1]];sfx.clink();};
+  g.onpointermove=e=>{if(!s)return;const p=pt(e);pos=[p.x-s[0],p.y-s[1]];set(...pos);move&&move(...pos);};
+  g.onpointerup=g.onpointercancel=()=>{if(!s)return;s=null;if(Math.hypot(pos[0]-x,pos[1]-y)<6){pos=[x,y];set(x,y);hint(true);return;}
+    const r=drop(...pos);if(!r){pos=[x,y];set(x,y);}else if(Array.isArray(r)){pos=r;set(...r);}else{x=pos[0];y=pos[1];}};
+  return {move(a,b){pos=[x,y]=[a,b];set(a,b);},off(){g.onpointerdown=null;g.classList.remove('drag');}};}
+const near=(x,y,tx,ty,r=55)=>Math.hypot(x-tx,y-ty)<r;
+function onTap(id,fn){const g=el(id);if(!g)return;g.classList.add('tap');g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(!paused)fn(e);};}
+function hold(btn,fn,end){let on=false;btn.onpointerdown=e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);if(paused)return;on=true;};
+  const up=()=>{if(on){on=false;end&&end();}};btn.onpointerup=btn.onpointercancel=up;return {get on(){return on&&!paused},stop:up};}
+
+/* practice-mode demonstration: a ghost finger traces the gesture */
+let demoFrom,demoTo,hintText='';
+function demo(a,b,text){demoFrom=a;demoTo=b;hintText=text||hintText;const o=el('demo');o&&o.remove();if(!prac()||!a)return;
+  svg.insertAdjacentHTML('beforeend',`<g id="demo" style="pointer-events:none" opacity=".75"><circle r="14" fill="#19b4d0" opacity=".3"/><circle r="6" fill="#0b8fb0" stroke="#fff" stroke-width="2"/>
+  <animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" values="${a};${b||a};${b||a}" keyTimes="0;0.7;1"/></g>`);}
+function task(t,sub,buttons=''){$('#task').textContent=t;$('#sub').innerHTML=chal()?'':(sub||'');$('#ctl').innerHTML=buttons;hintText=sub||t;const o=el('demo');o&&o.remove();}
+const B=(id,label,cls='')=>`<button class="b ${cls}" id="${id}">${label}</button>`;
+function click(id,fn){const b=el(id);if(b)b.onclick=()=>{audio();sfx.tap();fn(b);};}
+function hint(quiet){if(quiet&&!prac())return;if(!quiet&&chal()){lose(3);}toast(hintText,3200);if(!quiet&&demoFrom){const m=S.mode;S.mode='practice';demo(demoFrom,demoTo);S.mode=m;setTimeout(()=>{const o=el('demo');o&&m!=='practice'&&o.remove()},3600);}}
+let toastT;
+function toast(msg,ms=1900){let t=el('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:absolute;left:8px;right:8px;top:8px;margin:auto;max-width:420px;background:#0b1f45ee;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;text-align:center;z-index:40;pointer-events:none';$('#app').appendChild(t);}
+  t.textContent=msg;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',ms);}
+function good(msg,x,y){sfx.good();msg&&toast(msg);if(x!=null){svg.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#12c4e6" stroke-width="4" style="pointer-events:none"><animate attributeName="r" from="8" to="55" dur=".6s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" dur=".6s" fill="freeze"/></circle>`);}}
+function confetti(){for(let i=0;i<34;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#19b4d0','#1747d1','#f5b301','#7ee8f7'][i%4];c.style.animationDelay=Math.random()*.4+'s';$('#stageWrap').appendChild(c);setTimeout(()=>c.remove(),2300);}}
+
+/* modal */
+function modal(html,buttons){paused++;const o=document.createElement('div');o.className='ov';
+  o.innerHTML=`<div class="card">${html}<div class="row">${buttons.map((b,i)=>`<button class="b ${i?'alt':'cy'}" data-i="${i}">${b[0]}</button>`).join('')}</div></div>`;
+  $('#app').appendChild(o);o.style.position='fixed';
+  o.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{sfx.tap();o.remove();paused--;const f=buttons[b.dataset.i][1];f&&f(o);});return o;}
+function clearModals(){document.querySelectorAll('.ov').forEach(o=>o.remove());paused=0;}
+/* scoring */
+function lose(n){S.stageLost+=n;showScore();}
+const stageScore=()=>clamp(100-S.stageLost,0,100);
+function rating(p){return p>=90?[3,'PERFECT!','Textbook technique.']:p>=75?[2,'EXCELLENT!','Very close. Polish the details.']:p>=55?[1,'GOOD JOB!','You are getting there.']:[0,'KEEP PRACTISING!','Every good chemist repeats the experiment.'];}
+const starRow=n=>`<div class="stars">${[0,1,2].map(i=>`<span class="${i<n?'on':''}" style="animation-delay:${.2+i*.25}s">★</span>`).join('')}</div>`;
+/* mistake: pause, show, explain, then let the student fix it */
+const ILL={
+ spill:`<path d="M60 20h30v60H60z" fill="#8fc4e8" opacity=".6"/><path d="M58 20q-10 30-16 80M92 20q10 30 16 80" stroke="#3d8fc4" stroke-width="5" fill="none"/><ellipse cx="75" cy="100" rx="55" ry="7" fill="#8fc4e8"/>`,
+ leak:`<path d="M75 5v45" stroke="#6c89a8" stroke-width="12"/><path d="M75 62q-8 12 0 16t0-16M75 84q-8 12 0 16t0-16" fill="#3d8fc4"/><ellipse cx="75" cy="106" rx="30" ry="4" fill="#8fc4e8"/>`,
+ bubble:`<path d="M66 5v55l6 45M84 5v55l-6 45" stroke="#6c89a8" stroke-width="3" fill="none"/><ellipse cx="75" cy="55" rx="6" ry="17" fill="#fff" stroke="#1f5f93" stroke-width="2"/>`,
+ eye:`<path d="M30 60Q75 85 120 60" stroke="#1f5f93" stroke-width="4" fill="none"/><path d="M5 20L75 73" stroke="#d9822b" stroke-dasharray="5 4" stroke-width="2"/><path d="M5 73H75" stroke="#1a9c6b" stroke-width="2"/>${txt(112,95,'eye level',11)}`,
+ mix:`<g transform="translate(75 108) scale(.85)">${''}<path d="M-15 -110V-80L-50 -6H50L15 -80V-110" fill="#1747d1" opacity=".5"/><ellipse cy="-55" rx="16" ry="12" fill="#eef7ff"/></g>`,
+ over:`<g transform="translate(75 105)"><path d="M-15 -100V-70L-45 -4H45L15 -70V-100" fill="${CLEAR}" stroke="#6c89a8" stroke-width="3"/></g>`,
+ calc:`<rect x="30" y="20" width="90" height="70" rx="8" fill="#eef4fa" stroke="#6c89a8"/>${txt(75,62,'final − initial',12)}`};
+function mistake(ill,title,what,why,buttons,cost){S.mist.push(title);lose(cost!=null?cost:(chal()?16:prac()?6:10));sfx.bad();tickFn&&(tickFn.released=true);
+  modal(`<span class="tag">Pause — something went wrong</span><h2>${title}</h2><svg class="ill" viewBox="0 0 150 110">${ILL[ill]||ILL.calc}</svg><p>${what}</p><p><b>Why it matters:</b> ${why}</p>`,buttons||[['Correct it']]);}
+let last=performance.now();
+(function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused&&tickFn)tickFn(dt);requestAnimationFrame(loop);})(last);
+let pinchFn=null;function unpinch(){pinchFn=null;svg.onwheel=null;}
+/* ---------- TUBES AND QA APPARATUS ---------- */
+const CM=24;                                   /* drawing units per cm of liquid */
+const TUBES={test:{w:30,h:150,name:'test-tube'},boil:{w:44,h:176,name:'boiling tube'}};
+function tubeSvg(kind,o={}){ /* origin: bottom centre */
+  const {w,h}=TUBES[kind],r=w/2,{liq=0,col=CLEAR,ppt=0,fizz=0,mg=0,chips=0}=o,y=-liq*CM;
+  const shape=`M${-r} ${-h}V${-r}A${r} ${r} 0 0 0 ${r} ${-r}V${-h}`;
+  const cid='tc'+(++tubeSvg.n);
+  let s=`<clipPath id="${cid}"><path d="${shape}Z"/></clipPath><g clip-path="url(#${cid})">`;
+  if(liq>0)s+=`<rect x="${-r}" y="${y}" width="${w}" height="${-y}" fill="${col}" opacity=".75"/>`;
+  if(ppt>0){const o2=Math.min(1,ppt*1.2);s+=`<rect x="${-r}" y="${y}" width="${w}" height="${-y}" fill="#d9dee4" opacity="${o2}"/>`;
+    for(let i=0;i<90*ppt;i++)s+=`<circle cx="${((i*37)%(w-4))-r+2}" cy="${-2-((i*53)%Math.max(6,liq*CM-4))}" r="${1+i%3*.8}" fill="#fff" opacity="${o2}"/>`;}
+  if(chips>0)for(let i=0;i<5;i++){const x=(i-2)*w*.17,cy=-8-(i%2)*8,k=chips*(7+i%2*2);s+=`<path d="M${x-k} ${cy}L${x-k*.4} ${cy-k*.8}L${x+k*.7} ${cy-k*.5}L${x+k} ${cy+k*.3}L${x} ${cy+k*.7}Z" fill="#ece8dc" stroke="#9c9786"/>`;}
+  if(mg>0){const L=14+44*mg;s+=`<path d="M-7 -5q10 ${-L*.3} 3 ${-L*.55}t7 ${-L*.45}" fill="none" stroke="#8d969f" stroke-width="${3+3*mg}" stroke-linecap="round"/>`;}
+  if(fizz>0&&liq>0)for(let i=0;i<Math.round(18*fizz);i++){const x=((i*29)%(w-10))-r+5,d=(.55+(i%5)*.14).toFixed(2),b=-6-(i*17)%24;
+    s+=`<circle cx="${x}" cy="${b}" r="${1.4+i%3*.8}" fill="#fff" stroke="#6d93b8" stroke-width=".6"><animate attributeName="cy" values="${b};${y+2}" dur="${d}s" begin="-${(i*.13).toFixed(2)}s" repeatCount="indefinite"/></circle>`;}
+  s+='</g>';
+  if(liq>0)s+=`<ellipse cx="0" cy="${y}" rx="${r-1}" ry="2.6" fill="#fff" opacity=".55" stroke="#5f8fb8" stroke-width=".8"/>`;
+  if(fizz>.3&&liq>0)for(let i=0;i<6;i++)s+=`<circle cx="${(i-2.5)*w*.13}" cy="${y-3}" r="${2+i%2}" fill="#fff" stroke="#8aa9c6" stroke-width=".6"/>`;
+  return s+`<path d="${shape}" fill="url(#gl)" stroke="#5f7d9e" stroke-width="2"/><ellipse cx="0" cy="${-h}" rx="${r+3}" ry="3.4" fill="none" stroke="#5f7d9e" stroke-width="2.4"/><path d="M${-r+5} ${-h+12}V${-r-6}" stroke="#fff" stroke-width="3" opacity=".65" stroke-linecap="round"/>`;}
+tubeSvg.n=0;
+const rackSvg=()=>`<rect x="-52" y="-62" width="104" height="10" rx="3" fill="#b98a57"/><path d="M-48 -55V0M48 -55V0" stroke="#9a6f42" stroke-width="7"/><rect x="-56" y="-6" width="112" height="9" rx="3" fill="#b98a57"/>`;
+const rbottle=(a,b,cap='#fff')=>bottleSvg(a,b,'url(#gl)',cap);
+/* plastic squeeze bottle with a central spout: origin bottom centre, spout tip at y=-116 */
+function sqSvg(label,sub,o={}){const {inv=false,sq=false,body='#dbeefa'}=o,w=sq?23:28;
+  return (inv?'':shadow(0,2,36))+`<path d="M-28 -6Q-28 0 -20 0H20Q28 0 28 -6Q${w} -36 28 -66Q28 -78 14 -80H-14Q-28 -78 -28 -66Q${-w} -36 -28 -6Z" fill="${body}" fill-opacity=".92" stroke="#6c89a8" stroke-width="1.6"/>
+  <path d="M-6 -90L-2 -116H2L6 -90Z" fill="${body}" stroke="#6c89a8" stroke-width="1.4"/><rect x="-15" y="-90" width="30" height="11" rx="2" fill="${body}" stroke="#6c89a8" stroke-width="1.6"/>
+  <g transform="${inv?'rotate(180 0 -40)':''}"><rect x="-23" y="-57" width="46" height="34" rx="3" fill="#fff" stroke="#9fb3c9"/>${txt(0,-42,label,12)}${txt(0,-29,sub,7.5)}</g>`;}
+/* bottle held upside down with its spout tip at (x,tipY) */
+const hover=(x,tipY,label,sub,o={})=>`<g transform="translate(${x} ${tipY-116}) rotate(180)">${sqSvg(label,sub,{...o,inv:true})}</g>`;
+const guide=(x,base,cm,label)=>`<g style="pointer-events:none"><path d="M${x-36} ${base-cm*CM}h72" stroke="#d9480f" stroke-width="1.8" stroke-dasharray="5 3"/>${txt(x-58,base-cm*CM+4,label,11,'#b23c0b')}</g>`;
+const jarSvg=(l,kind)=>shadow(0,2,32)+`<rect x="-26" y="-58" width="52" height="58" rx="8" fill="url(#gl)" stroke="#6c89a8" stroke-width="1.6"/><rect x="-22" y="-69" width="44" height="12" rx="3" fill="#46515f"/>`
+  +(kind==='mg'?'<path d="M-14 -5q8 -14 0 -24M-2 -5q8 -14 0 -24M11 -5q8 -14 0 -24" fill="none" stroke="#8d969f" stroke-width="4"/>':[-13,1,13,-5,8].map((x,i)=>`<path d="M${x-7} ${-6-i%3*7}l6 -8l9 3l-2 9z" fill="#ece8dc" stroke="#9c9786"/>`).join(''))
+  +`<rect x="-20" y="-50" width="40" height="18" rx="3" fill="#fff" stroke="#9fb3c9"/>${txt(0,-37,l,13)}`;
+function burnerSvg(on=true){return shadow(0,2,46)+`<path d="M-34 0H34L22 -12H-22Z" fill="#3b4655"/><rect x="-9" y="-78" width="18" height="68" fill="url(#steel)"/><rect x="-12" y="-34" width="24" height="12" rx="2" fill="#56616e"/>`
+  +(on?`<path d="M-10 -78Q-20 -108 0 -146Q20 -108 10 -78Z" fill="#4a8cff" opacity=".55"><animate attributeName="d" dur=".35s" repeatCount="indefinite" values="M-10 -78Q-20 -108 0 -146Q20 -108 10 -78Z;M-10 -78Q-18 -110 2 -140Q22 -106 10 -78Z;M-10 -78Q-20 -108 0 -146Q20 -108 10 -78Z"/></path><path d="M-7 -78Q-8 -96 0 -110Q8 -96 7 -78Z" fill="#9fe8ff"/>`:'');}
+/* splint: origin at the burning end */
+const splintSvg=(st)=>`<rect x="-2" y="-2" width="100" height="6" rx="2" fill="#d9b77e" stroke="#9a7845" transform="rotate(-18)"/>`
+  +(st==='lit'?'<path d="M-2 2Q-16 -12 -3 -34Q10 -14 6 0Z" fill="#ff9a1f"/><path d="M0 0Q-6 -9 0 -20Q6 -9 4 0Z" fill="#ffe36b"/>':st==='glow'?'<circle r="6" fill="#ff5a1f"/><circle r="3" fill="#ffd04a"/>':'<circle r="3.4" fill="#7a5230"/>');
+/* litmus strip: origin at the lower (testing) end. When col is set, the lower two thirds take that colour */
+const RED='#e0567a';
+const litmusSvg=(col,wet)=>{const id='lg'+(++tubeSvg.n);return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".22" stop-color="${RED}"/><stop offset=".46" stop-color="${col}"/></linearGradient><rect x="-7" y="-52" width="14" height="52" rx="2" fill="url(#${id})" stroke="#6b4a6b" stroke-width=".8"/><path d="M-12 -78L-3 -50M12 -78L3 -50" stroke="#56616e" stroke-width="4" stroke-linecap="round"/>`+(wet?'<circle cx="-2" cy="-10" r="2.2" fill="#fff" opacity=".8"/><circle cx="3" cy="-22" r="1.6" fill="#fff" opacity=".8"/>':'');};
+const thumbSvg=()=>`<path d="M-13 3Q-15 -8 0 -9Q14 -9 16 -2L70 -20Q84 -22 84 -8L80 6L22 8Q-8 13 -13 3Z" fill="url(#skin)" stroke="#9b6440"/>`;
+const holderSvg=()=>`<path d="M-22 -7H22V7H-22Z" fill="none" stroke="#7a5230" stroke-width="5"/><path d="M22 -4H92M22 6L92 14" stroke="#b98a57" stroke-width="8" stroke-linecap="round"/>`;
+const pipSvg=(f=0,sq=false)=>`<path d="M-3.5 -92V-14L-1.2 0H1.2L3.5 -14V-92Z" fill="url(#gl)" stroke="#6c89a8" stroke-width="1.4"/>${f?`<path d="M-2.5 ${-8-f*50}V-14L-.8 -1H.8L2.5 -14V${-8-f*50}Z" fill="#7fbde8"/>`:''}<ellipse cx="0" cy="-108" rx="${sq?8:12}" ry="18" fill="#c73b3b" stroke="#7d2020" stroke-width="1.5"/>`;
+/* delivery tube from a boiling tube mouth (0,0) into a second tube dx to the right, ending depth units below */
+const delivery=(dx,depth)=>{const p=`M0 20V-36H${dx}V${depth}`;return `<path d="M-26 -12H26L20.5 18H-20.5Z" fill="#8a4b2a" stroke="#5e3018" stroke-width="1.5"/><path d="${p}" fill="none" stroke="#5f7d9e" stroke-width="8" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="#eef7ff" stroke-width="4.5" stroke-linejoin="round"/>`;};
+/* tilted tube: origin at the bottom; the liquid surface stays level */
+function angledSvg(a,liq,fizz=0){const {w,h}=TUBES.boil,r=w/2,id='at'+(++tubeSvg.n),lv=-liq*CM*Math.cos(a*Math.PI/180);
+  let s=`<clipPath id="${id}"><path transform="rotate(${a})" d="M${-r} ${-h}V${-r}A${r} ${r} 0 0 0 ${r} ${-r}V${-h}Z"/></clipPath><g clip-path="url(#${id})"><rect x="-80" y="${lv}" width="220" height="${40-lv}" fill="#cfe6f7" opacity=".85"/><path d="M-80 ${lv}h220" stroke="#5f8fb8"/>`;
+  for(let i=0;i<Math.round(14*fizz);i++)s+=`<circle cx="${(i*11)%34-6}" cy="0" r="${2+i%3}" fill="#fff" stroke="#6d93b8"><animate attributeName="cy" values="-4;${lv}" dur="${.4+(i%4)*.12}s" begin="-${(i*.11).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+  return s+`</g><g transform="rotate(${a})">${tubeSvg('boil')}<g transform="translate(0 ${-h+30})">${holderSvg()}</g></g>`;}
+
+/* ---------- OBSERVATION BANK ---------- */
+const OBS={
+ 1:[['In the test-tube',['effervescence','magnesium strip dissolves / gets smaller','colourless solution formed','white ppt formed','blue solution formed','no observable change']],
+    ['Gas test',['gas extinguishes a lighted splint with a “pop” sound','gas relights a glowing splint','gas forms a white ppt in limewater','gas turns damp red litmus blue']],
+    ['Gas identified',['the gas is hydrogen','the gas is oxygen','the gas is carbon dioxide','the gas is ammonia']]],
+ 2:[['In the boiling tube',['effervescence','solid E dissolves / gets smaller','colourless solution formed','white ppt formed in the boiling tube','blue solution formed','no observable change']],
+    ['Gas test',['gas extinguishes a lighted splint with a “pop” sound','gas relights a glowing splint','gas forms a white ppt in limewater','gas turns damp red litmus blue']],
+    ['Gas identified',['the gas is hydrogen','the gas is oxygen','the gas is carbon dioxide','the gas is ammonia']]],
+ 3:[['Adding NaOH dropwise',['white ppt formed','green ppt formed','blue ppt formed','no observable change']],
+    ['Adding NaOH in excess',['ppt is insoluble in excess','ppt dissolves to form a colourless solution','ppt dissolves to form a dark blue solution']]],
+ 4:[['On warming with NaOH',['white ppt formed','brown ppt formed','pungent gas is produced','solid dissolves']],
+    ['Gas test',['gas turns damp red litmus blue','gas turns damp blue litmus red','gas bleaches litmus','gas forms a white ppt in limewater']],
+    ['Gas identified',['the gas is ammonia','the gas is chlorine','the gas is carbon dioxide','the gas is hydrogen']]],
+ 5:[['Test (tick each reagent you added)',['add dilute nitric acid','add aqueous silver nitrate','add dilute hydrochloric acid','add aqueous barium nitrate','add aqueous sodium hydroxide']],
+    ['Observations',['white ppt formed','yellow ppt formed','no observable change']]]};
+const KEY={1:[0,1,2,6,10],2:[0,1,2,8,12],3:[0,4],4:[2,4,8],5:[0,1,5]};
+const all=t=>OBS[t].flatMap(g=>g[1]);
+const INSTR={1:'Add about a 2 cm depth of dilute hydrochloric acid to a test-tube. Add one piece of solid <b>D</b>.',
+ 2:'Add about a 2 cm depth of dilute hydrochloric acid to the boiling tube containing solid <b>E</b>.<br>Keep the reaction mixture for use in Test 3.',
+ 3:'Use a dropping pipette to add about a 1 cm depth of the solution produced in Test 2 to a test-tube. Add aqueous sodium hydroxide dropwise, then in excess.',
+ 4:'Transfer 1 cm depth of solution <b>F</b> to a boiling tube. Add an equal volume of aqueous sodium hydroxide. Warm the mixture carefully and test the gas produced.',
+ 5:'Solution <b>F</b> contains only two different aqueous ions. One of them is a halide. Use a 1 cm depth of solution <b>F</b> to test the identity of the halide ion. Record your test and observations in Table 2.'};
+
+/* ---------- STATE AND SCORING ---------- */
+let stageLostMax=100;
+function newState(mode){return {mode,done:{},obs:{},tech:{},obsScore:{},mist:[],stageLost:0,stageKey:null,concl:null};}
+const doneCount=()=>[1,2,3,4,5].filter(t=>S.done[t]).length;
+function showScore(){const v=Object.values(S.tech).reduce((a,b)=>a+b,0)+Object.values(S.obsScore).reduce((a,b)=>a+b,0)/2;$('#score').textContent=Math.round(v+(S.stageKey?stageScore():0))+' pts';}
+function progress(){$('#prog i').style.width=(S.concl!=null?100:doneCount()*18)+'%';}
+function setStage(n){sceneName=n;$('#stageName').textContent=n;progress();}
+function endStage(next){const k=S.stageKey,p=Math.round(stageScore()),[n,w,m]=rating(p);S.tech[k]=p;S.stageKey=null;S.stageLost=0;showScore();
+  tickFn=null;sfx.done();n&&confetti();modal(`${starRow(n)}<h2 style="text-align:center">${w}</h2><p style="text-align:center">Technique: <b>${p} / 100</b><br>Now record what you saw.</p>`,[['Record observations',next]]);}
+function reset(t){S.stageKey='t'+t;S.stageLost=0;tickFn=null;unpinch();svg.onpointerdown=svg.onpointermove=null;showScore();setCam(0,0,400,520,300);setStage('Test '+t);}
+
+/* ---------- HOLD-TO-POUR (shared) ---------- */
+/* the squeeze bottle hovers above the tube; a guide line marks the depth wanted */
+function pourStep(o){ /* {scene,label,sub2,look,x,mouthY,baseY,start,target,title,sub,tube,done(depth)} */
+  let liq=o.start,docked=false,acc=0,was=null;const tip=o.mouthY-24, add=+(o.target-o.start).toFixed(1);
+  const paint=on=>{put('tube',o.tube(liq));
+    put('stream',on?`<path d="M${o.x} ${tip}V${o.baseY-Math.max(6,liq*CM)}" stroke="#7fbde8" stroke-width="3.5" fill="none" opacity=".9"/>`:'');
+    if(docked&&was!==on){was=on;put('bot',`<g transform="rotate(180)">${sqSvg(o.label,o.sub2,{...o.look,inv:true,sq:on})}</g>`);}};
+  draw(o.scene+`<g transform="translate(${o.x} ${o.baseY})" id="tube"></g>`+guide(o.x,o.baseY,o.target,add+' cm')+`<g id="stream"></g><g id="bot">${sqSvg(o.label,o.sub2,o.look)}</g>`);
+  paint(false);
+  task(o.title,o.sub+' Drag the bottle above the tube, then hold to squeeze. Stop at the dashed line.',B('pour','Hold to squeeze','cy')+B('ok','Depth is right ✓'));
+  const home=[335,495], dock=[o.x,tip-116];
+  const d=drag('bot',...home,(x,y)=>{if(!near(x,y-100,o.x,o.mouthY-40,130))return false;docked=true;d.off();paint(false);sfx.clink();return dock;});
+  demo(`${home[0]} ${home[1]-50}`,`${o.x} ${o.mouthY-70}`);
+  const h=hold(el('pour'));
+  tickFn=dt=>{if(h.on&&!docked){toast('Hold the bottle above the tube first.');h.stop();return;}
+    if(!h.on){if(docked)paint(false);else put('stream','');return;}
+    liq+=.8*dt;acc-=dt;if(acc<0){acc=.3;sfx.pour();}paint(true);
+    if(liq>o.target+1.6){h.stop();paint(false);mistake('spill','Far too much added',`The liquid is well above the guide line.`,'Large volumes waste reagent, can spill, and make the change hard to see.',[['Tip some away',()=>{liq=o.target;paint(false);}]]);}};
+  click('ok',()=>{h.stop();const tol=chal()?.3:.45,err=liq-o.target;
+    if(Math.abs(err)>tol)return mistake('spill',err<0?'Not enough liquid':'Too much liquid',`The surface should be at the dashed guide line.`,'Volumes are estimated by eye, but they should still be close to the instruction.',[[err<0?'Add more':'Adjust it',()=>{if(err>0){liq=o.target;paint(false);}}]]);
+    tickFn=null;good('Good estimate.',o.x,o.baseY-liq*CM);setTimeout(()=>o.done(liq),600);});
+}
+function choose(title,text,opts){ /* opts: [label, ok, why] */
+  const o=modal(`<h2 style="font-size:17px">${title}</h2><p>${text}</p><div style="display:flex;flex-direction:column;gap:7px">${opts.map((a,i)=>`<button class="b alt" data-o="${i}">${a[0]}</button>`).join('')}</div>`,[]);
+  o.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const a=opts[b.dataset.o];sfx.tap();o.remove();paused--;
+    if(a[1]===true)return a[3]();if(typeof a[1]==='function')return a[1]();
+    mistake('calc','Think again',a[2],'Choosing the right apparatus and test is part of the practical skill.',[['Choose again',()=>choose(title,text,opts)]]);});
+}
+function gasChoice(next,right,text){
+  const why={splint:'A lighted splint is the test for hydrogen.',glow:'A glowing splint is the test for oxygen.',lime:'Limewater is the test for carbon dioxide.',litmus:'Damp red litmus is the test for ammonia.'};
+  const label={splint:'🔥 Lighted splint',glow:'✨ Glowing splint',lime:'🧪 Limewater',litmus:'📄 Damp red litmus'};
+  choose('Which gas test?',text,['splint','glow','lime','litmus'].map(k=>k===right?[label[k],true,'',next]:[label[k],false,why[k]+' Think about which gas this reaction is likely to produce.']));
+}
+
+/* ---------- TEST 1: D + HCl ---------- */
+function test1(){
+  reset(1);const X=170,BASE=470,mouth=BASE-TUBES.test.h;
+  const bench=lab(495)+`<g transform="translate(${X} 495)">${rackSvg()}</g>`;
+  function acid(){pourStep({scene:bench,label:'HCl',sub2:'dilute',x:X,baseY:BASE,mouthY:mouth,start:0,target:2,tube:l=>tubeSvg('test',{liq:l}),title:'Add about 2 cm of dilute hydrochloric acid.',sub:'',done:addMg});}
+  let L=2;
+  function addMg(depth){L=depth;draw(bench+`<g id="tube" transform="translate(${X} ${BASE})">${tubeSvg('test',{liq:L})}</g><g transform="translate(320 495)">${jarSvg('D','mg')}</g><g id="mg"><path d="M0 0q9 -16 2 -30t6 -28" fill="none" stroke="#8d969f" stroke-width="6" stroke-linecap="round"/><rect x="-16" y="-72" width="48" height="80" fill="#fff" opacity="0"/></g>`);
+    task('Add one piece of solid D.','Drag the strip of D into the mouth of the test-tube.');
+    drag('mg',318,420,(x,y)=>{if(!near(x,y,X,mouth,60))return false;el('mg').remove();sfx.drip();react();return true;});demo('320 390',`${X} ${mouth}`);}
+  let mg=1;
+  function react(){let t=0,acc=0,asked=false;
+    draw(bench+`<g id="tube" transform="translate(${X} ${BASE})"></g>`);
+    task('Watch carefully.','Look at the liquid and the solid.');
+    const paint=()=>put('tube',tubeSvg('test',{liq:L,fizz:mg>.3?1:.5,mg}));paint();setCam(X-90,270,180,234,900);
+    tickFn=dt=>{t+=dt;acc-=dt;if(acc<0){acc=.22;noise(.18,3200,.07);}const m=Math.max(.45,1-t*.1);if(Math.abs(m-mg)>.04){mg=m;paint();}
+      if(t>3&&!asked){asked=true;task('A gas is being produced.','Test and identify it.',B('gt','Test the gas','cy'));click('gt',()=>gasChoice(popTest,'splint','A metal is reacting with a dilute acid.'));}};}
+  function popTest(){tickFn=null;setCam(0,0,400,520,400);let covered=false,lit=false,built=0;
+    draw(bench+`<g transform="translate(${X} ${BASE})">${tubeSvg('test',{liq:L,fizz:.8,mg:.4})}</g><g transform="translate(330 495)">${burnerSvg()}</g><g id="th"></g><g id="sp">${splintSvg('off')}<rect x="-24" y="-40" width="130" height="66" fill="#fff" opacity="0"/></g>`);
+    task('Collect the gas, then light the splint.','Cover the mouth with your thumb to trap the gas. Then drag the splint into the Bunsen flame.',B('cv','Cover mouth with thumb','cy'));
+    click('cv',()=>{covered=true;put('th',`<g transform="translate(${X} ${mouth-3})">${thumbSvg()}</g>`);el('cv').textContent='Covered ✓';sfx.tap();built=performance.now();});
+    const sp=drag('sp',60,230,(x,y)=>{
+      if(!lit){if(near(x,y,330,380,55)){lit=true;put('sp',splintSvg('lit')+'<rect x="-24" y="-40" width="130" height="66" fill="#fff" opacity="0"/>');sfx.pour();toast('Splint lit. Now bring it to the mouth of the tube.');demo('330 380',`${X} ${mouth-12}`);return [x,y];}return false;}
+      if(!near(x,y,X,mouth-12,55))return [x,y];
+      if(!covered||performance.now()-built<1200){mistake('calc','Too little gas collected',covered?'Give the gas a moment to build up under your thumb.':'The gas escaped into the air before you tested it.','Trap the gas for a few seconds so there is enough to give a clear “pop”.',[['Try again']]);return false;}
+      put('th','');sp.off();sfx.pop();good('',X,mouth);
+      svg.insertAdjacentHTML('beforeend',`<g transform="translate(${X} ${mouth-26})" style="pointer-events:none"><path d="M0 -38L10 -12L36 -20L20 2L40 20L12 16L6 42L-8 16L-36 26L-18 4L-38 -16L-12 -14Z" fill="#ffd34d" opacity=".9"/>${txt(0,7,'POP!',20,'#8a3b00','middle',800)}<animate attributeName="opacity" values="1;1;0" dur="1.6s" fill="freeze" begin="indefinite"/></g>`);
+      const a=svg.querySelector('animate[begin="indefinite"]');a&&a.beginElement();put('sp',splintSvg('off'));
+      setTimeout(()=>endStage(()=>record(1)),1500);return [X,mouth-12];});
+    demo('60 230','330 380');}
+  acid();
+}
+
+/* ---------- TEST 2: E + HCl ---------- */
+function test2(){
+  reset(2);const X=130,LX=262,BASE=468,mouth=BASE-TUBES.boil.h;
+  const bench=lab(495)+`<g transform="translate(${X} 495)">${rackSvg()}</g>`;
+  pourStep({scene:bench,label:'HCl',sub2:'dilute',x:X,baseY:BASE,mouthY:mouth,start:0,target:2,tube:l=>tubeSvg('boil',{liq:l,chips:1,fizz:l>.2?1:0}),title:'Add about 2 cm of dilute HCl to solid E.',sub:'The boiling tube already contains E.',done:L=>{
+    draw(bench+`<g transform="translate(${X} ${BASE})">${tubeSvg('boil',{liq:L,chips:1,fizz:1})}</g>`);
+    task('A gas is being produced.','Test and identify it quickly, while it is still fizzing.',B('gt','Test the gas','cy'));
+    click('gt',()=>gasChoice(()=>lime(L),'lime','A solid is fizzing in dilute acid. Which gas is it likely to be?'));}});
+  function lime(L){
+    draw(bench+`<g transform="translate(${X} ${BASE})">${tubeSvg('boil',{liq:L,chips:.9,fizz:1})}</g><g transform="translate(${LX} 495)">${rackSvg()}</g><g id="lw" transform="translate(${LX} ${BASE})">${tubeSvg('test',{liq:2.2})}</g>${txt(LX,492,'limewater',12)}<g id="bub"></g><g id="dt">${delivery(LX-X,148)}</g>`);
+    task('Bubble the gas into limewater.','Drag the delivery tube so its bung fits into the boiling tube.');
+    const d=drag('dt',60,150,(x,y)=>{if(!near(x,y,X,mouth,55))return false;d.off();good('Bung fitted.',X,mouth);bubble(L);return [X,mouth];});
+    demo('60 150',`${X} ${mouth}`);}
+  function bubble(L){let p=0,acc=0,shown=-1,fin=false;
+    put('bub',[0,1,2,3,4].map(i=>`<circle cx="${LX+(i%3-1)*6}" cy="${mouth+146}" r="${2.5+i%3}" fill="#fff" stroke="#5f8fb8"><animate attributeName="cy" values="${mouth+148};${BASE-2.2*CM+3}" dur=".7s" begin="-${i*.14}s" repeatCount="indefinite"/></circle>`).join(''));
+    tickFn=dt=>{p=Math.min(1,p+dt*.28);acc-=dt;if(acc<0){acc=.25;sfx.drip();}const q=Math.floor(p*10)/10;
+      if(q!==shown){shown=q;put('lw',tubeSvg('test',{liq:2.2,ppt:q}));}
+      if(p>=1&&!fin){fin=true;tickFn=null;good('The limewater has turned cloudy.',LX,BASE-40);setTimeout(()=>endStage(()=>record(2)),1500);}};}
+}
+
+/* ---------- TEST 3: NaOH on the solution from Test 2 ---------- */
+function test3(){
+  reset(3);const RX=95,X=250,BASE=468,bm=BASE-TUBES.boil.h,tm=BASE-TUBES.test.h;
+  const bench=lab(495)+`<g transform="translate(${RX} 495)">${rackSvg()}</g><g transform="translate(${X} 495)">${rackSvg()}</g>`;
+  const src=`<g transform="translate(${RX} ${BASE})">${tubeSvg('boil',{liq:2,chips:.6})}</g>${txt(RX,492,'from Test 2',11)}`;
+  let depth=0,fill=0,squeezed=false;
+  draw(bench+src+`<g id="tube" transform="translate(${X} ${BASE})">${tubeSvg('test')}</g>${guide(X,BASE,1,'1 cm')}<g id="pp">${pipSvg()}<rect x="-24" y="-132" width="48" height="136" fill="#fff" opacity="0"/></g>`);
+  const pipHtml=()=>pipSvg(fill,squeezed)+'<rect x="-24" y="-132" width="48" height="136" fill="#fff" opacity="0"/>';
+  task('Transfer about 1 cm of the Test 2 solution.','Squeeze the teat, drag the pipette into the boiling tube, then release. Carry it to the empty test-tube and squeeze again.',B('sq','Squeeze teat','cy')+B('rl','Release / empty')+B('ok','1 cm is in ✓','alt'));
+  let at='';const d=drag('pp',345,300,(x,y)=>{if(near(x,y,RX,BASE-24,70)){at='src';return [RX,BASE-14];}if(near(x,y,X,tm,80)){at='dst';return [X,tm+4];}at='';return [x,y];},()=>{at='';});
+  demo('345 230',`${RX} ${bm+40}`);
+  click('sq',()=>{squeezed=true;if(at==='dst'&&fill){depth+=.5;fill=0;sfx.drip();put('tube',tubeSvg('test',{liq:depth}));if(depth>2)lose(5);}else if(at==='src')toast('Now release the teat to draw liquid up.');put('pp',pipHtml());});
+  click('rl',()=>{if(!squeezed)return toast('Squeeze the teat first.');squeezed=false;if(at==='src'){fill=1;sfx.pour();toast('Liquid drawn up. Move to the test-tube and squeeze.');}put('pp',pipHtml());});
+  click('ok',()=>{if(depth<1)return toast(depth?'A little more: about 1 cm is needed.':'The test-tube is still empty.');if(depth>2)return mistake('spill','Too much solution','You have far more than 1 cm.','A large sample needs much more sodium hydroxide to reach excess.',[['Start with a clean tube',test3]]);naoh();});
+  function naoh(){let n=0,liq=depth,shaken=false,excess=false,acc=0,h;
+    const state=()=>({liq,ppt:clamp((n-1)/4,0,shaken?.9:.7)});
+    draw(bench+src+`<g id="tube" transform="translate(${X} ${BASE})"></g>${guide(X,BASE,depth+2,'excess')}<g id="stream"></g><g id="drop"></g><g id="nb">${hover(X,tm-24,'NaOH','aqueous')}</g>`);
+    const paint=()=>put('tube',tubeSvg('test',state()));paint();setCam(40,160,360,350,800);
+    task('Add aqueous sodium hydroxide dropwise, then in excess.','Tap for single drops and watch after each one. Shake. Only then hold to add excess.',B('one','Add one drop 💧','cy')+B('sk','Shake')+B('ex','Hold: add in excess','alt')+B('ok','Test complete ✓'));
+    const fall=()=>{put('drop','');put('drop',`<circle cx="${X}" cy="${tm-20}" r="4.5" fill="#d8ecff" stroke="#3b64c4"><animate attributeName="cy" from="${tm-20}" to="${BASE-liq*CM}" dur=".3s" begin="indefinite" fill="freeze"/><animate attributeName="opacity" values="1;1;0" dur=".35s" begin="indefinite" fill="freeze"/></circle>`);el('drop').querySelectorAll('animate').forEach(a=>a.beginElement());};
+    click('one',()=>{if(n>=12)return toast('That is enough drops. Shake, then add in excess.');n++;liq+=.07;sfx.drip();fall();setTimeout(paint,280);if(n===2)toast('Look closely…');});
+    click('sk',()=>{sfx.swirl();shaken=n>=3;let k=0;const w=setInterval(()=>{const g=el('tube');if(!g||++k>12){clearInterval(w);g&&g.setAttribute('transform',`translate(${X} ${BASE})`);return;}g.setAttribute('transform',`translate(${X} ${BASE}) rotate(${k%2?7:-7} 0 -20)`);},55);setTimeout(paint,300);});
+    h=hold(el('ex'));
+    tickFn=dt=>{if(!h.on){put('stream','');return;}
+      if(n<3){h.stop();return mistake('mix','Excess added too soon','You must add the sodium hydroxide dropwise first.','Some ppts dissolve in excess. Adding it all at once can make you miss the ppt completely.',[['Add drops first']]);}
+      if(liq>=5){h.stop();return;}
+      liq+=1.1*dt;acc-=dt;if(acc<0){acc=.3;sfx.pour();}excess=liq>=depth+2;paint();put('stream',`<path d="M${X} ${tm-24}V${BASE-liq*CM}" stroke="#7fbde8" stroke-width="3.5"/>`);};
+    click('ok',()=>{if(n<3)return toast('Add more drops and watch for a change.');if(!excess)return mistake('mix','Not yet in excess','You have not added enough sodium hydroxide to say what happens in excess.','Whether the ppt dissolves tells aluminium, zinc and calcium ions apart.',[['Keep adding']]);
+      tickFn=null;sfx.swirl();shaken=true;paint();good('',X,BASE-60);setTimeout(()=>endStage(()=>record(3)),900);});}
+}
+
+/* ---------- TEST 4: F + NaOH, warm ---------- */
+function test4(){
+  reset(4);const X=150,BASE=468,mouth=BASE-TUBES.boil.h;
+  const bench=lab(495)+`<g transform="translate(${X} 495)">${rackSvg()}</g>`;
+  const tube=l=>tubeSvg('boil',{liq:l});
+  function f(){pourStep({scene:bench,label:'F',sub2:'solution',x:X,baseY:BASE,mouthY:mouth,start:0,target:1,tube,title:'Transfer 1 cm depth of solution F.',sub:'',done:a=>pourStep({scene:bench,label:'NaOH',sub2:'aqueous',x:X,baseY:BASE,mouthY:mouth,start:a,target:a*2,tube,title:'Add an equal volume of aqueous NaOH.',sub:'',done:b=>gasChoice(()=>warm(b),'litmus','Sodium hydroxide will be warmed with F. Which test will you have ready?')})});}
+  function warm(L){let held=false,wet=false,heat=0,gas=0,acc=0,lx=null;
+    const FX=130,A=38,start=[255,470],tube=(f)=>angledSvg(A,L,f);
+    const rest=()=>lab(495)+`<g transform="translate(${FX} 495)">${burnerSvg()}</g>`;
+    draw(rest()+`<g transform="translate(${X+90} 495)">${rackSvg()}</g><g id="bt" transform="translate(${X+90} ${BASE})">${tubeSvg('boil',{liq:L})}<g id="hd"></g></g><g id="ho">${holderSvg()}<rect x="-26" y="-20" width="124" height="44" fill="#fff" opacity="0"/></g>`);
+    task('Hold the boiling tube with a test-tube holder.','Drag the wooden holder onto the upper part of the tube.');
+    drag('ho',70,200,(x,y)=>{if(!near(x,y,X+90,mouth+32,60))return false;el('ho').remove();put('hd',`<g transform="translate(0 ${-TUBES.boil.h+30})">${holderSvg()}</g>`);held=true;sfx.clink();aim();return true;});
+    demo('110 200',`${X+90} ${mouth+32}`);
+    function aim(){choose('Before you heat','Where should the mouth of the boiling tube point?',[['Away from myself and others',true,'',heatIt],['Towards me, so I can see inside',false,'Hot alkali can spurt out. Never point the mouth at anyone.'],['Towards my partner',false,'Hot alkali can spurt out. Never point the mouth at anyone.']]);}
+    function heatIt(){heat=0;gas=0;
+      draw(rest()+`<g id="hm"></g><g id="bt">${tube(0)}</g><g id="sp"></g>`);
+      let pos=start.slice(),level=-1;
+      const meter=()=>{const col=heat>.8?'#d7261e':heat>.4?'#f08c00':'#4c9be8';
+        put('hm',`<rect x="20" y="120" width="18" height="260" rx="9" fill="#fff" stroke="#46515f"/><rect x="20" y="120" width="18" height="52" rx="9" fill="#d7261e" opacity=".2"/><rect x="20" y="172" width="18" height="104" fill="#1a9c6b" opacity=".2"/><rect x="23" y="${377-heat*254}" width="12" height="${heat*254}" rx="6" fill="${col}"/>${txt(36,110,'BOILS OVER',9,'#b3261e')}${txt(29,398,'heat',11)}<rect x="12" y="408" width="88" height="10" rx="5" fill="#fff" stroke="#46515f"/><rect x="12" y="408" width="${gas*88}" height="10" rx="5" fill="#0b8fb0"/>${txt(56,432,'gas produced',10)}`);};
+      meter();
+      task('Hover the bottom of the tube over the flame.','Keep the heat in the green zone by moving the tube in and out of the flame. If the bar reaches the top, the mixture boils over.');
+      drag('bt',...start,(x,y)=>[x,y],(x,y)=>{pos=[x,y];});
+      demo(`${start[0]} ${start[1]-30}`,`${FX} 345`);
+      tickFn=dt=>{const hot=near(pos[0],pos[1],FX,352,55);
+        if(hot){const o=el('demo');o&&o.remove();heat+=dt*(chal()?.3:.22);acc-=dt;if(acc<0){acc=.3;noise(.15,900,.06+heat*.08);}}else heat=Math.max(0,heat-dt*.18);
+        if(heat>.4)gas=Math.min(1,gas+dt*.25);
+        const f=heat>.8?1:heat>.6?.6:heat>.4?.3:0;if(f!==level){level=f;put('bt',tube(f));}
+        meter();
+        if(heat>=1){tickFn=null;return boilOver(pos);}
+        if(gas>=1){tickFn=null;sfx.good();toast('Enough gas is coming off. Test it now.');setTimeout(litmus,700);}};
+      function boilOver([x,y]){const mx=x+Math.sin(A*Math.PI/180)*TUBES.boil.h,my=y-Math.cos(A*Math.PI/180)*TUBES.boil.h;
+        noise(.6,1100,.4);el('bt').onpointerdown=null;
+        put('sp',Array.from({length:22},(_,i)=>{const dx=20+(i*13)%90,up=20+(i*29)%80;return `<circle r="${3+i%4}" fill="#9fd0f0" stroke="#4a86ad"><animateMotion dur="${.7+(i%5)*.12}s" repeatCount="indefinite" path="M${mx} ${my}q${dx*.5} ${-up} ${dx} ${up*.6}"/></circle>`;}).join(''));
+        setTimeout(()=>mistake('spill','The mixture boiled over','It spurted out of the boiling tube. This attempt cannot be used.','Hot sodium hydroxide burns skin and eyes. Warm gently, hovering in and out of the flame.',[['Clean up and redo',heatIt]]),1100);}
+    }
+    function litmus(){
+      draw(lab(495)+`<g transform="translate(330 495)">${burnerSvg()}</g><g transform="translate(${X} 495)">${rackSvg()}</g><g transform="translate(${X} ${BASE})">${tubeSvg('boil',{liq:L,fizz:.45})}<g transform="translate(0 ${-TUBES.boil.h+30})">${holderSvg()}</g></g><g id="fume"></g><g id="wash" transform="translate(345 185) scale(.8)">${washSvg()}<rect x="-30" y="-105" width="60" height="105" fill="#fff" opacity="0"/></g><g id="lit">${litmusSvg(RED,false)}<rect x="-22" y="-84" width="44" height="92" fill="#fff" opacity="0"/></g>`);
+      put('fume',[0,1,2].map(i=>`<path d="M${X-8+i*8} ${mouth-6}q-8 -12 0 -24t0 -24" fill="none" stroke="#b8c7d6" stroke-width="3" opacity=".5"><animate attributeName="opacity" values="0;.7;0" dur="1.8s" begin="-${i*.6}s" repeatCount="indefinite"/></path>`).join(''));
+      task('A gas is coming off. Test it.','Prepare the red litmus paper, then drag it to the mouth of the boiling tube without touching the glass.');
+      const body=()=>litmusSvg(lx||RED,wet)+'<rect x="-22" y="-84" width="44" height="92" fill="#fff" opacity="0"/>';
+      drag('wash',345,185,(x,y)=>{if(!near(x,y-60,70,190,90))return false;wet=true;put('lit',body());sfx.pour();toast('Red litmus is now damp.');demo('70 200',`${X} ${mouth-8}`);return false;});
+      const lp=drag('lit',70,230,(x,y)=>{if(!near(x,y,X,mouth-10,50))return [x,y];
+        if(!wet){mistake('calc','Dry litmus paper','Nothing happens: the litmus paper is dry.','Ammonia must dissolve in water to form an alkaline solution before litmus can change colour.',[['Damp it first']]);return false;}
+        lp.off();el('demo')&&el('demo').remove();let k=0;const w=setInterval(()=>{k++;lx=k<3?'#c45c92':k<5?'#8f66b0':'#2f5fd0';put('lit',body());if(k>=5){clearInterval(w);sfx.good();toast('The damp red litmus has turned blue.',2600);setTimeout(()=>endStage(()=>record(4)),1700);}},380);return [X,mouth-10];});
+      demo('350 140','80 200');}
+  }
+  f();
+}
+
+/* ---------- PART TWO: halide test on F ---------- */
+const REAGENTS={hno3:['HNO₃','dilute nitric acid',{}],hcl:['HCl','dilute hydrochloric',{}],h2so4:['H₂SO₄','dilute sulfuric',{}],
+  agno3:['AgNO₃','silver nitrate',{body:'#c9812f'}],bano3:['Ba(NO₃)₂','barium nitrate',{}],naoh:['NaOH','aqueous',{}]};
+function test5(){
+  reset(5);const X=200,BASE=468,mouth=BASE-TUBES.test.h;
+  const bench=lab(495)+`<g transform="translate(${X} 495)">${rackSvg()}</g>`;
+  let liq=1,stage=0;
+  pourStep({scene:bench,label:'F',sub2:'solution',x:X,baseY:BASE,mouthY:mouth,start:0,target:1,tube:l=>tubeSvg('test',{liq:l}),title:'Put 1 cm depth of solution F in a test-tube.',sub:'',done:a=>{liq=a;pick();}});
+  function scene(ppt){return bench+`<g id="tube" transform="translate(${X} ${BASE})">${tubeSvg('test',{liq,ppt})}</g><g id="drop"></g>`;}
+  function pick(){
+    draw(scene(0));
+    task(stage?'Choose the reagent to add next.':'Test for the halide ion. Which reagent goes in first?','',Object.entries(REAGENTS).map(([k,v])=>B('r-'+k,v[0],'alt')).join(''));
+    Object.keys(REAGENTS).forEach(k=>click('r-'+k,()=>choice(k)));}
+  function choice(k){
+    const right=stage?'agno3':'hno3';
+    if(k===right)return add(k);
+    const why={hcl:'Hydrochloric acid contains chloride ions, so you would be adding the very ion you are testing for.',
+      h2so4:'Sulfuric acid can form a ppt with silver ions and confuse the result.',
+      agno3:'Acidify first. Without acid, other ions such as carbonate can also give a ppt with silver ions.',
+      bano3:'Barium nitrate is used to test for sulfate ions, not halides.',
+      naoh:'Sodium hydroxide tests for cations. It would form a brown solid with silver nitrate.',
+      hno3:'The solution is already acidified. Now add the reagent that reacts with halide ions.'};
+    mistake('calc','Not the right reagent',why[k],'The test must give a result that can only come from the ion in F.',[['Choose again',pick]]);}
+  function add(k){const [label,sub,look]=REAGENTS[k];let n=0;
+    draw(scene(0)+`<g id="nb">${hover(X,mouth-24,label,sub.replace('dilute ',''),look)}</g>`);
+    task(`Add ${k==='hno3'?'dilute nitric acid':'aqueous silver nitrate'} dropwise.`,'Tap to add drops. Watch the solution.',B('one','Add one drop 💧','cy')+B('nx',stage?'Test complete ✓':'Next reagent →','alt'));
+    click('one',()=>{if(n>=6)return toast('That is enough.');n++;liq+=.08;sfx.drip();
+      put('drop','');put('drop',`<circle cx="${X}" cy="${mouth-20}" r="4.5" fill="#d8ecff" stroke="#3b64c4"><animate attributeName="cy" from="${mouth-20}" to="${BASE-liq*CM}" dur=".3s" begin="indefinite" fill="freeze"/><animate attributeName="opacity" values="1;1;0" dur=".35s" begin="indefinite" fill="freeze"/></circle>`);el('drop').querySelectorAll('animate').forEach(a=>a.beginElement());
+      setTimeout(()=>put('tube',tubeSvg('test',{liq,ppt:stage?clamp(n/4,0,.9):0})),280);});
+    click('nx',()=>{if(n<3)return toast('Add a few more drops.');if(!stage){stage=1;return pick();}tickFn=null;good('',X,BASE-40);setTimeout(()=>endStage(()=>record(5)),900);});}
+}
+
+/* ---------- RECORDING OBSERVATIONS ---------- */
+function record(t,sel=new Set(S.obs[t]||[])){
+  S.stageKey=null;tickFn=null;setStage('Record Test '+t);
+  let i=0,body=`${tHead(t===5?2:1)}${t===5?'':`<span class="tag">test ${t}</span>`}<p style="font-size:13px">${INSTR[t]}</p><p style="font-size:12.5px;color:#54678a">Tap <b>everything</b> that applies.</p>`;
+  OBS[t].forEach(([g,list])=>{body+=`<p style="font-weight:700;margin:8px 0 3px">${g}</p>`;list.forEach(x=>{body+=`<button class="chip${sel.has(i)?' on':''}" data-c="${i}" aria-pressed="${sel.has(i)}">${x}</button>`;i++;});});
+  const o=modal(body+'<p id="fb" role="status" style="color:#a35b06;font-size:13px"></p>',[]);
+  o.querySelector('.card').insertAdjacentHTML('beforeend',`<div class="row">${B('save','Write into table','cy')}</div>`);
+  o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const n=+b.dataset.c;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('on',sel.has(n));b.setAttribute('aria-pressed',sel.has(n));sfx.tap();});
+  let tries=0,first=null;
+  o.querySelector('#save').onclick=()=>{
+    if(!sel.size){o.querySelector('#fb').textContent='Choose at least one observation.';return;}
+    const miss=KEY[t].filter(k=>!sel.has(k)).length,extra=[...sel].filter(k=>!KEY[t].includes(k)).length;
+    const mark=Math.round(100*clamp((KEY[t].length-miss-extra)/KEY[t].length,0,1));
+    if(first==null)first=mark;
+    if(!chal()&&(miss||extra)&&tries<2){tries++;sfx.bad();o.querySelector('#fb').innerHTML=`${extra?extra+' choice(s) do not match what happened. ':''}${miss?miss+' observation(s) still missing.':''}`;if(prac())o.querySelectorAll('[data-c]').forEach(b=>{const n=+b.dataset.c;b.classList.toggle('bad',sel.has(n)&&!KEY[t].includes(n));});return;}
+    S.obs[t]=[...sel].sort((a,b)=>a-b);S.obsScore[t]=first;S.done[t]=true;o.remove();paused--;sfx.good();showScore();hub();};
+}
+const written=t=>S.obs[t]?S.obs[t].map(i=>all(t)[i]).join('; ')+'.':'';
+const tHead=n=>`<h2 style="font-size:17px;margin:12px 0 6px">Table ${n}</h2>`;
+function table2(mark){const sel=S.obs[5]||[],n=OBS[5][0][1].length,a=all(5);
+  const cell=test=>{const mine=sel.filter(i=>(i<n)===test);if(!S.obs[5])return '<i>not done yet</i>';if(!mark)return mine.map(i=>a[i]).join('<br>');
+    return mine.map(i=>`<span style="color:${KEY[5].includes(i)?'#126b49':'#b3261e'}">${KEY[5].includes(i)?'✓':'✗'} ${a[i]}</span>`).concat(KEY[5].filter(i=>(i<n)===test&&!sel.includes(i)).map(i=>`<span style="color:#8a5200">missing: ${a[i]}</span>`)).join('<br>');};
+  return `${tHead(2)}<table><tr><th style="min-width:0">test</th><th>observations</th></tr><tr><td style="text-align:left;min-width:0">${cell(true)}</td><td style="text-align:left">${cell(false)}</td></tr></table>`;}
+function tableHtml(mark){return `${tHead(1)}<table><tr><th style="min-width:0;width:34px">test</th><th>observations</th></tr>${[1,2,3,4].map(t=>`<tr><td style="min-width:0;text-align:center"><b>${t}</b></td><td style="text-align:left">${S.obs[t]?(mark?S.obs[t].map(i=>`<span style="color:${KEY[t].includes(i)?'#126b49':'#b3261e'}">${KEY[t].includes(i)?'✓':'✗'} ${all(t)[i]}</span>`).join('<br>')+KEY[t].filter(i=>!S.obs[t].includes(i)).map(i=>`<br><span style="color:#8a5200">missing: ${all(t)[i]}</span>`).join(''):written(t)):'<i>not done yet</i>'}</td></tr>`).join('')}</table>`;}
+
+/* ---------- BENCH ---------- */
+const TESTS={1:test1,2:test2,3:test3,4:test4,5:test5};
+function hub(){
+  clearModals();tickFn=null;unpinch();svg.onpointerdown=svg.onpointermove=null;S.stageKey=null;S.stageLost=0;showScore();setStage('Laboratory bench');setCam(0,0,400,520,300);demoFrom=null;
+  const next=[1,2,3,4,5].find(t=>!S.done[t]);
+  const card=(t,x,y,w,art,label)=>`<g id="c${t}" class="${prac()&&t===next?'glow':''}" role="button" tabindex="0" aria-label="Test ${t}${S.done[t]?', done':''}"><rect x="${x}" y="${y}" width="${w}" height="150" rx="14" fill="#fff" stroke="${S.done[t]?'#1a9c6b':'#c5d3e4'}" stroke-width="${S.done[t]?3:1.5}"/><g transform="translate(${x+w/2} ${y+116}) scale(.6)" style="pointer-events:none">${art}</g><rect x="${x+w/2-82}" y="${y+122}" width="164" height="22" rx="11" fill="#0b1f45"/>${txt(x+w/2,y+137,(S.done[t]?'✓ ':'')+label,12,'#fff')}</g>`;
+  draw(lab(500)+card(1,14,14,178,`<g transform="translate(-40 0)">${jarSvg('D','mg')}</g><g transform="translate(40 0) scale(.9)">${tubeSvg('test',{liq:2,mg:1})}</g>`,'Test 1: solid D')
+    +card(2,208,14,178,tubeSvg('boil',{liq:1.4,chips:1}),'Test 2: solid E')
+    +card(3,14,174,178,`<g transform="translate(-35 0)">${tubeSvg('test',{liq:2.4,ppt:.8})}</g><g transform="translate(40 0)">${sqSvg('NaOH','')}</g>`,'Test 3: from Test 2')
+    +card(4,208,174,178,`<g transform="translate(-45 0)">${sqSvg('F','solution')}</g><g transform="translate(45 0)">${burnerSvg(false)}</g>`,'Test 4: solution F')
+    +card(5,14,334,372,`<g transform="translate(-90 0)">${sqSvg('HNO₃','')}</g><g>${tubeSvg('test',{liq:1.4,ppt:.8})}</g><g transform="translate(90 0)">${sqSvg('AgNO₃','',{body:'#c9812f'})}</g>`,'Part 2: halide test'));
+  const n=doneCount();
+  task(n===5?'Both parts are recorded. Draw your conclusions.':prac()?(next===5?'Next: Part 2.':`Next: Test ${next}.`):'Choose a test.',n===5?'Open the conclusions page.':'Tap a test. Read its instructions first.',B('bk','📄 My tables','alt')+(n===5?B('cc','Conclusions →','cy'):''));
+  click('bk',()=>modal(`${tableHtml()}${table2()}`,[['Close']]));
+  if(n===5)click('cc',conclude);
+  [1,2,3,4,5].forEach(t=>{const go=()=>{if(paused)return;audio();if(S.done[t])return toast('This one is already recorded.');
+      if(t===3&&!S.done[2])return mistake('calc','Out of sequence','Test 3 uses the solution produced in Test 2.','Read all the instructions before starting, as the question tells you.',[['Back to bench']],4);
+      if(t===5&&![1,2,3,4].every(k=>S.done[k]))return toast('Finish Tests 1 to 4 first.');
+      modal(`<h2>${t===5?'Part 2':'Test '+t}</h2><p>${INSTR[t]}</p>`,[['Carry out',TESTS[t]],['Back']]);};
+    onTap('c'+t,go);el('c'+t).onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go();};});
+}
+
+/* ---------- CONCLUSIONS ---------- */
+const QS=[
+ ['Which cation in E do Tests 2 and 3 show?',['Ca²⁺','Al³⁺','Zn²⁺','Pb²⁺'],0],
+ ['Which anion is in E?',['carbonate, CO₃²⁻','sulfate, SO₄²⁻','chloride, Cl⁻','nitrate, NO₃⁻'],0]];
+const IONS=['ammonium, NH₄⁺','calcium, Ca²⁺','copper(II), Cu²⁺','zinc, Zn²⁺','chloride, Cl⁻','bromide, Br⁻','iodide, I⁻','nitrate, NO₃⁻','sulfate, SO₄²⁻','carbonate, CO₃²⁻','unknown'];
+function conclude(){
+  setStage('Conclusions');let q=0,right=0;
+  const eTable=`<p style="font-size:12.5px;margin:6px 0 4px">Your observations on solid <b>E</b>:</p><table style="margin-bottom:10px"><tr><th style="min-width:0;width:34px">test</th><th>observations</th></tr>${[2,3].map(t=>`<tr><td style="min-width:0;text-align:center"><b>${t}</b></td><td style="text-align:left">${written(t)}</td></tr>`).join('')}</table>`;
+  const ask=()=>{const [text,opts]=QS[q],pb=opts.some(x=>x.startsWith('Pb')),order=opts.map((_,i)=>i).sort(()=>Math.random()-.5);
+    const o=modal(`<h2 style="font-size:16px">${text}</h2>${eTable}<div style="display:flex;flex-direction:column;gap:7px">${order.map(i=>{const off=opts[i].startsWith('Pb');return `<button class="b alt" data-o="${i}" style="text-align:left;font-weight:500${off?';opacity:.4;cursor:not-allowed':''}"${off?' disabled':''}>${opts[i]}${off?' *':''}</button>`;}).join('')}</div>${pb?'<p style="font-size:12px;color:#54678a">* Test for Pb²⁺ is not included in the K324 syllabus.</p>':''}`,[]);
+    o.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===QS[q][2];o.remove();paused--;
+      const go=()=>{if(++q<QS.length)ask();else ions();};
+      if(ok){right++;sfx.good();go();}else{sfx.bad();S.mist.push('Conclusion about E');
+        if(chal())go();else modal(`<h2>Not quite</h2><p>The answer is: <b>${opts[QS[q][2]]}</b></p>`,[['Continue',go]]);}});};
+  const ions=()=>{const sel=n=>`<p>ion ${n} <select id="ion${n}" style="max-width:220px"><option value="">choose…</option>${IONS.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></p>`;
+    const o=modal(`<h2>Ions in solution F</h2><p>Using your results from both parts, deduce the ions present in solution <b>F</b>. If you are unable to identify an ion, choose ‘unknown’.</p>${sel(1)}${sel(2)}${table2()}<div style="text-align:center;margin-top:10px"><button class="b cy" id="sub">Submit</button></div>`,[]);
+    o.querySelector('#sub').onclick=()=>{const v=[1,2].map(n=>o.querySelector('#ion'+n).value);if(v.includes(''))return toast('Choose both ions.');
+      const marks=(v.includes('0')?1:0)+(v.includes('4')?1:0);S.ions=v.map(i=>IONS[+i]);if(marks<2)S.mist.push('Ions in F');
+      S.concl=Math.round((right+marks)/(QS.length+2)*100);o.remove();paused--;report();};};
+  ask();
+}
+
+/* ---------- REPORT ---------- */
+const GRADES=[[75,'A1'],[70,'A2'],[65,'B3'],[60,'B4'],[55,'C5'],[50,'C6'],[45,'D7'],[40,'E8'],[0,'F9']];
+function report(){
+  clearModals();setStage('Performance report');progress();
+  const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+  const m={'Practical technique':avg(Object.values(S.tech)),'Observations (first attempt)':avg(Object.values(S.obsScore)),'Conclusions':S.concl};
+  const tot=Math.round(avg(Object.values(m))),[n,w]=rating(tot),grade=GRADES.find(g=>tot>=g[0])[1];
+  const counts={};S.mist.forEach(x=>counts[x]=(counts[x]||0)+1);
+  sfx.done();n&&confetti();
+  modal(`<p style="text-align:center;font-size:48px;font-weight:800;color:#54678a">${grade}</p><p style="text-align:center;font-size:18px"><b>${w}</b> · ${tot}/100</p>
+    <table style="font-family:system-ui">${Object.entries(m).map(([k,v])=>`<tr><td>${k}</td><td><b>${Math.round(v)}%</b></td></tr>`).join('')}<tr><td>Mistakes made</td><td><b>${S.mist.length}</b></td></tr></table>
+    <p><b>Your tables, marked</b></p>${tableHtml(true)}${table2(true)}<p>Your ions in F: <b>${(S.ions||[]).join(' and ')}</b></p>
+    <p><b>The unknowns</b><br>D: magnesium · E: calcium carbonate · F: ammonium chloride</p>
+    <p style="font-size:13px">Mg + 2HCl → MgCl₂ + H₂<br>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂<br>Ca²⁺ + 2OH⁻ → Ca(OH)₂<br>NH₄Cl + NaOH → NaCl + H₂O + NH₃<br>Ag⁺ + Cl⁻ → AgCl</p>
+    ${S.mist.length?`<p><b>To improve</b></p><ul style="padding-left:18px;font-size:13px">${Object.entries(counts).map(([k,c])=>`<li>${k}${c>1?' ×'+c:''}</li>`).join('')}</ul>`:''}`,
+    [['Play again',()=>start(S.mode)],['Home',home]]);
+}
+
+/* ---------- TITLE SCREEN & HUD ---------- */
+function home(){
+  clearModals();tickFn=null;unpinch();let h=$('#home');h&&h.remove();h=document.createElement('div');h.id='home';
+  h.innerHTML=`<div class="hc"><button class="bk">← Back</button><div class="chem">Chemistry</div><span class="pill">Experiment 2</span><h2>Qualitative analysis</h2><hr><svg viewBox="0 190 400 320" preserveAspectRatio="xMidYMax meet">${DEFS}${lab(470)}
+   <g transform="translate(55 470)">${burnerSvg()}</g><g transform="translate(150 470)">${rackSvg()}</g><g transform="translate(130 445)">${tubeSvg('test',{liq:2,mg:1,fizz:1})}</g><g transform="translate(172 445)">${tubeSvg('boil',{liq:2.4,ppt:.8})}</g>
+   <g transform="translate(240 470)">${jarSvg('D','mg')}</g><g transform="translate(300 470)">${jarSvg('E','c')}</g><g transform="translate(362 470)">${rbottle('F','solution')}</g></svg><div class="m"><div class="row"><div class="mr"><button class="b cy" data-m="std">STANDARD MODE</button><button class="q" aria-label="About Standard mode" aria-expanded="false">ⓘ</button></div><div class="d" hidden>On-screen instructions, with 💡 hints if you get stuck.</div><div class="mr"><button class="b alt" data-m="practice">PRACTICE MODE</button><button class="q" aria-label="About Practice mode" aria-expanded="false">ⓘ</button></div><div class="d" hidden>Guided: a moving dot shows movements, wrong observations are highlighted, and mistakes cost fewer points.</div><div class="mr"><button class="b" data-m="challenge" style="border:1px solid #56dcef">CHALLENGE MODE</button><button class="q" aria-label="About Challenge mode" aria-expanded="false">ⓘ</button></div><div class="d" hidden>On your own: no on-screen instructions, observations marked only at the end, bigger penalties, and hints cost points.</div></div></div></div>`;
+  document.body.appendChild(h);
+  h.querySelector('.bk').onclick=()=>parent.postMessage({type:'menu'},'*');
+  h.querySelectorAll('.q').forEach(q=>q.onclick=()=>{const d=q.parentNode.nextElementSibling;d.hidden=!d.hidden;q.setAttribute('aria-expanded',!d.hidden);});
+  h.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{audio();sfx.clink();h.remove();start(b.dataset.m);});
+}
+function start(mode){S=newState(mode);$('#score').textContent='0 pts';progress();
+  const note=mode==='practice'?'Practice Mode: a moving dot shows movements and wrong observations are highlighted.':mode==='challenge'?'Challenge Mode: no guidance, and observations are marked only at the end.':'Use 💡 if you get stuck.';
+  const o=modal(`<h2 class="vh">Task</h2><div class="sheet"><div class="body"><p>You will carry out experiments on solid <b>D</b>, solid <b>E</b> and solution <b>F</b> and draw conclusions from your observations.</p><p><b>Read all the instructions carefully before starting the experiments.</b></p><p>Carry out the following tests. The volumes given are approximate and should be estimated rather than measured. Record <b>all</b> your observations in Table 1. Test and identify any gases produced. <b>If no observable change is observed for a test, write ‘no observable change’.</b></p>${[1,2,3,4].map(t=>`<div class="st"><span>test ${t}</span><p>${INSTR[t]}</p></div>`).join('')}<p style="margin-top:14px">${INSTR[5]}</p><p>Then use all your results to deduce the ions present in solution <b>F</b>.</p><div class="turn">[Turn over</div></div><div class="mg" aria-hidden="true"><span>DO NOT WRITE IN THIS MARGIN</span><span>DO NOT WRITE IN THIS MARGIN</span></div></div><p class="note">${note}</p>`,[['Start the experiment',hub]]);
+  o.classList.add('exam');o.querySelector('.card').classList.add('paper');draw(lab(470));}
+$('#bInfo').onclick=()=>modal(`${tableHtml()}${table2()}`,[['Close']]);
+$('#bHint').onclick=()=>hint(false);
+$('#bMute').onclick=e=>{muted=!muted;audio();master&&(master.gain.value=muted?0:.5);e.target.textContent=muted?'🔇':'🔊';};
+$('#bPause').onclick=()=>modal(`<h2>Paused</h2><p>Take a breath. Nothing is boiling.</p>`,[['Resume'],['Quit to title',home]]);
+$('#bRe').onclick=()=>modal(`<h2>Restart</h2><p>What would you like to restart?</p>`,[['This test',()=>{const m=sceneName.match(/^Test (\d)/);hub();m&&TESTS[m[1]]();}],['Whole experiment',()=>start(S.mode)],['Cancel']]);
+const boot=d=>{if(d&&d.mode&&d.done){S=d;S.stageKey=null;hub();}else home();};
+window.claude?.hot?.snapshot?.(()=>S||{});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__g={get S(){return S}};
+
+</~script><script>
+let CAND=null,_hidden=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toMenu=()=>parent.postMessage({type:'menu'},'*');
+(function(){
+  const hb=document.createElement('button');hb.className='ic';hb.textContent='⌂';hb.setAttribute('aria-label','Cover page');
+  hb.onclick=()=>modal('<h2>Back to cover page?</h2><p>Your progress in this experiment is kept.</p>',[['Cover page',toMenu],['Stay']]);
+  document.querySelector('header').prepend(hb);
+  const decorate=()=>{};
+  const oh=home;home=function(){oh();decorate();};decorate();
+  const or=report;report=function(){or();const c=[...document.querySelectorAll('.ov .card')].pop();if(!c)return;
+    parent.postMessage({type:'done',grade:c.querySelector('p').textContent.trim()},'*');
+    if(CAND)c.insertAdjacentHTML('afterbegin','<p style="text-align:center;font-size:13px"><b>'+esc(CAND.name)+'</b><br>Centre '+esc(CAND.centre)+' · Index '+esc(CAND.index)+'</p>');};
+  addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const t=e.data.type;
+    if(t==='cand')CAND=e.data.cand;
+    if(t==='hide'&&!_hidden){_hidden=true;paused++;AC&&AC.suspend();}
+    if(t==='show'&&_hidden){_hidden=false;paused=Math.max(0,paused-1);AC&&AC.resume();}});
+})();
+</~script>
+<script>
+(function(){
+const chord=(n,gap,d,v,type)=>n.forEach((f,i)=>tone(f,d,v,type||'sine',null,i*gap));
+Object.assign(sfx,{
+ good(){chord([659,880,1319],.07,.28,.16,'triangle');tone(2637,.25,.04,'sine',null,.2)},
+ bad(){tone(220,.22,.16,'sawtooth',110);tone(165,.3,.14,'square',82,.12)},
+ clink(){chord([1976,2960,4186],.012,.3,.07)},
+ drip(){tone(620,.09,.2,'sine',1650);tone(1400,.05,.05,'sine',2400,.05)},
+ tap(){tone(520,.06,.1,'triangle',760)}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button')){audio();sfx.tap()}},true);
+const r=report;report=function(){const x=r.apply(this,arguments);audio();const m=(document.querySelector('.card')||document.body).textContent.match(/(\d+)\/100/);if(m&&+m[1]<50){chord([392,440,523],.14,.3,.12,'triangle');return x}
+ chord([523,659,784,1047],.13,.35,.17,'triangle');[523,659,784,1047].forEach(f=>tone(f,.9,.07,'sine',null,.55));return x};
+})();
+</~script></body></html>
+</script>
+
+<script>
+const $=s=>document.querySelector(s);
+const APPS=Object.fromEntries([1,2].map(n=>[n,$('#app'+n).textContent.replace(/<\/~script/g,'</scr'+'ipt').replace(/<!~--/g,'<!'+'--')])), DESC={1:$('#d1').textContent,2:$('#d2').textContent};
+let cand=null, frames={}, active=null;
+const show=id=>['entry','cover'].forEach(p=>$('#'+p).hidden=p!==id);
+const tell=(x,m)=>frames[x]&&frames[x].contentWindow.postMessage(m,'*');
+function cells(el,v){el.textContent='';for(let i=0;i<Math.max(4,v.length);i++){const b=document.createElement('b');b.textContent=v[i]||'';el.appendChild(b);}el.setAttribute('aria-label',v);}
+function next(){
+  const name=$('#iName').value.trim().toUpperCase(),centre=$('#iCentre').value.trim().toUpperCase(),index=$('#iIndex').value.trim();
+  const bad=!name?['Enter your name.','#iName']:!/^[A-Z0-9]{4,6}$/.test(centre)?['Centre number: 4 to 6 letters or digits.','#iCentre']:!/^\d{4}$/.test(index)?['Index number: 4 digits.','#iIndex']:null;
+  if(bad){$('#err').textContent=bad[0];$(bad[1]).focus();return;}
+  $('#err').textContent='';cand={name,centre,index};
+  $('#cName').textContent=name;cells($('#cCentre'),centre);cells($('#cIndex'),index);
+  for(const x in frames)tell(x,{type:'cand',cand});
+  show('cover');$('#cover').scrollTop=0;}
+$('#next').onclick=next;
+$('#skip').onclick=()=>{$('#iName').value='Candidate X';$('#iCentre').value='0000';$('#iIndex').value='0000';next();};
+$('#form').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next();}};
+const restore=d=>{if(d&&d.name){$('#iName').value=d.name;$('#iCentre').value=d.centre;$('#iIndex').value=d.index;next();}};
+window.claude?.hot?.snapshot?.(()=>cand||{});
+window.claude?.hot?.ready?window.claude.hot.ready(restore):restore(window.claude?.hot?.data);
+function open(x){active=x;
+  if(!frames[x]){const f=document.createElement('iframe');f.title='Experiment '+x;f.allow='autoplay';
+    f.onload=()=>{tell(x,{type:'cand',cand});if(active!==x)tell(x,{type:'hide'});};
+    f.srcdoc=APPS[x];frames[x]=f;document.body.appendChild(f);}
+  else{frames[x].hidden=false;tell(x,{type:'show'});}}
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>open(b.dataset.x));
+addEventListener('message',e=>{const x=Object.keys(frames).find(k=>frames[k].contentWindow===e.source);if(!x||!e.data)return;
+  if(e.data.type==='menu'){tell(x,{type:'hide'});frames[x].hidden=true;active=null;show('cover');}
+  if(e.data.type==='done')$('#d'+x).textContent='✓ Completed · grade '+e.data.grade;});
+$('#edit').onclick=()=>show('entry');
+let armed=0;
+$('#fresh').onclick=e=>{const b=e.target;
+  if(!armed){b.textContent='Tap again to clear all';armed=setTimeout(()=>{armed=0;b.textContent='New candidate';},3000);return;}
+  clearTimeout(armed);armed=0;b.textContent='New candidate';
+  Object.values(frames).forEach(f=>f.remove());frames={};cand=null;$('#form').reset();$('#d1').textContent=DESC[1];$('#d2').textContent=DESC[2];show('entry');};
+</script><script>
+(function(){
+let ac;document.addEventListener('pointerdown',e=>{const t=e.target.closest('button');if(!t)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+(t.classList.contains('exp')?[523,784,1047]:[660]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+i*.07;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,n);g.gain.exponentialRampToValueAtTime(.001,n+.18);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.2)})}catch(e){}},true);
+})();
+</script></body></html>
