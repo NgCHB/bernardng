@@ -42,7 +42,7 @@
     }
     a { color: inherit; text-decoration: none; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
     .hero { padding: 56px 0 32px; }
     h1 {
       margin: 0 0 12px;
@@ -64,29 +64,41 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
     .card {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding: 20px;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      padding: 22px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       transition: border-color .15s;
     }
     .card:hover { border-color: var(--accent); }
-    .card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 1.35; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .card-foot { margin-top: auto; font-size: 13px; color: var(--muted); }
-    .card:hover .card-foot { color: var(--accent); }
-    .coming-soon { margin: 0; color: var(--muted); font-size: 14px; }
+    .card h2 { margin: 0 0 8px; font-size: clamp(32px, 8vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .coming-soon {
+      display: flex;
+      align-items: center;
+      aspect-ratio: 1 / 1;
+      margin: 0;
+      padding: 22px;
+      color: var(--muted);
+      font-size: 15px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
     footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     @media (max-width: 520px) {
       .wrap { padding: 0 18px; }
       .hero { padding: 40px 0 24px; }
+      .grid { gap: 10px; }
+      .card, .coming-soon { padding: 16px; }
+      .card p { font-size: 13px; }
     }
   </style>
 </head>
@@ -132,28 +144,27 @@ schedule();})();
               <h2>2026</h2>
               <p>Titration and qualitative analysis</p>
             </div>
-            <span class="card-foot">Practical</span>
           </a>
           <a class="card" href="chemprac/2025.html">
             <div>
               <h2>2025</h2>
               <p>Thermometric titration, thermo-gravimetry and qualitative analysis</p>
             </div>
-            <span class="card-foot">Practical</span>
           </a>
           <a class="card" href="chemprac/2024.html">
             <div>
               <h2>2024</h2>
               <p>Titration, gas collection and qualitative analysis</p>
             </div>
-            <span class="card-foot">Practical</span>
           </a>
         </div>
       </section>
 
       <section class="group">
         <h2 class="group-title">O Level Science (Chemistry)</h2>
-        <p class="coming-soon">Coming soon</p>
+        <div class="grid">
+          <p class="coming-soon">Coming soon</p>
+        </div>
       </section>
     </div>
   </main>
