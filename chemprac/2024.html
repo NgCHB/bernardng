@@ -49,8 +49,29 @@ h1 .big{margin-bottom:8px}
 #cover button.exp[data-x="1"]{margin-top:28px}#cover .links{margin-top:28px}#cover .links button{margin-top:0}
 </style></head><body>
 <!-- Home link -->
-<a href="../chemprac.html" style="position:fixed;bottom:12px;left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(15,23,42,.85);color:#ffffff;border:1px solid rgba(255,255,255,.2);border-radius:999px;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(8px)">&#171; Practical Challenge</a>
-<a href="https://ngchb.github.io/bernardng/" style="position:fixed;bottom:12px;right:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(15,23,42,.85);color:#ffffff;border:1px solid rgba(255,255,255,.2);border-radius:999px;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(8px)">&#171; Home</a>
+<style id="cp-autofade-style">
+.cp-pill{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;display:inline-flex;align-items:center;padding:5px 10px;background:rgba(15,23,42,.72);color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:999px;font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:1;transition:opacity .45s ease}
+.cp-pill-left{left:10px}
+.cp-pill-right{right:10px}
+.cp-pill.cp-faded{opacity:.18}
+.cp-pill:hover,.cp-pill:focus-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.cp-pill{transition:none}}
+</style>
+<a id="cp-pill-hub" class="cp-pill cp-pill-left" href="../chemprac.html">&#171; Practical Challenge</a>
+<a id="cp-pill-home" class="cp-pill cp-pill-right" href="https://ngchb.github.io/bernardng/">&#171; Home</a>
+<script id="cp-autofade-script">
+(()=>{const pills=[...document.querySelectorAll('.cp-pill')];if(!pills.length)return;let timer=null,faded=false,suppress=false;
+const fade=()=>{faded=true;pills.forEach(p=>p.classList.add('cp-faded'))};
+const schedule=()=>{clearTimeout(timer);timer=setTimeout(fade,3000)};
+const wake=()=>{faded=false;pills.forEach(p=>p.classList.remove('cp-faded'));schedule()};
+document.addEventListener('pointerdown',e=>{if(faded&&e.target.closest&&e.target.closest('.cp-pill'))suppress=true;wake()},true);
+document.addEventListener('click',e=>{if(suppress&&e.target.closest&&e.target.closest('.cp-pill')){e.preventDefault();e.stopPropagation();suppress=false}},true);
+['keydown','wheel','touchstart'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
+document.addEventListener('scroll',wake,{passive:true,capture:true});
+pills.forEach(p=>{p.addEventListener('mouseenter',()=>{faded=false;pills.forEach(x=>x.classList.remove('cp-faded'));clearTimeout(timer)});
+p.addEventListener('mouseleave',schedule);p.addEventListener('focus',()=>{faded=false;pills.forEach(x=>x.classList.remove('cp-faded'));clearTimeout(timer)});p.addEventListener('blur',schedule)});
+schedule();})();
+</script>
 
 <main class="page" id="entry"><div class="sheet"><div class="body">
 <h1><span class="big">Chemistry</span> O-Level Practical Challenge <span class="pill">2024</span></h1><hr>
