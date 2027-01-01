@@ -1411,7 +1411,15 @@ function test4(){
     task('Hold the boiling tube with a test-tube holder.','Drag the wooden holder onto the upper part of the tube.');
     drag('ho',70,200,(x,y)=>{if(!near(x,y,X+90,mouth+32,60))return false;el('ho').remove();put('hd',`<g transform="translate(0 ${-TUBES.boil.h+30})">${holderSvg()}</g>`);held=true;sfx.clink();aim();return true;});
     demo('110 200',`${X+90} ${mouth+32}`);
-    function aim(){choose('Before you heat','Where should the mouth of the boiling tube point?',[['Away from myself and others',true,'',heatIt],['Towards me, so I can see inside',false,'Hot alkali can spurt out. Never point the mouth at anyone.'],['Towards my partner',false,'Hot alkali can spurt out. Never point the mouth at anyone.']]);}
+    function aim(){let on=false,pick=-1;const opts=['Away from myself and others','Towards me, so I can see inside','Towards my partner'];
+      const o=modal(`<h2 style="font-size:17px">Before you heat</h2><div style="display:flex;flex-direction:column;gap:7px"><button class="b alt" id="gog" aria-pressed="false">🥽 Put on safety goggles</button><p style="margin:4px 0">Where should the mouth of the boiling tube point?</p>${opts.map((x,i)=>`<button class="b alt" data-o="${i}" aria-pressed="false">${x}</button>`).join('')}<p id="msg" role="status" style="color:#a35b06;font-size:13px;margin:0"></p><button class="b cy" id="go">Proceed →</button></div>`,[]);
+      const set=(b,v)=>{b.className='b '+(v?'cy':'alt');b.setAttribute('aria-pressed',v);},g=o.querySelector('#gog'),all=o.querySelectorAll('[data-o]');
+      g.onclick=()=>{on=true;set(g,true);g.textContent='✓ Safety goggles on';sfx.tap();};
+      all.forEach(b=>b.onclick=()=>{pick=+b.dataset.o;all.forEach(x=>set(x,x===b));sfx.tap();});
+      o.querySelector('#go').onclick=()=>{const m=o.querySelector('#msg');
+        if(!on||pick<0){m.textContent=!on?'Protect your eyes first.':'Choose where the mouth should point.';return;}
+        if(pick)return mistake('calc','Think again','Hot alkali can spurt out. Never point the mouth at anyone.','Choosing safely is part of the practical skill.',[['Choose again']]);
+        o.remove();paused--;heatIt();};}
     function heatIt(){heat=0;gas=0;
       draw(rest()+`<g id="hm"></g><g id="bt">${tube(0)}</g><g id="sp"></g>`);
       let pos=start.slice(),level=-1;
