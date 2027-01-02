@@ -48,30 +48,20 @@ h1 .big{font-family:Inter,sans-serif!important;font-weight:400!important;letter-
 h1 .big{margin-bottom:8px}
 #cover button.exp[data-x="1"]{margin-top:28px}#cover .links{margin-top:28px}#cover .links button{margin-top:0}
 </style></head><body>
-<!-- Home link -->
-<style id="cp-autofade-style">
-.cp-pill{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;display:inline-flex;align-items:center;padding:5px 10px;background:rgba(15,23,42,.72);color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:999px;font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:1;transition:opacity .45s ease}
-.cp-pill-left{left:10px}
-.cp-pill-right{right:10px}
-.cp-pill.cp-faded{opacity:.18}
-.cp-pill:hover,.cp-pill:focus-visible{opacity:1}
-@media(prefers-reduced-motion:reduce){.cp-pill{transition:none}}
+<!-- Footer bar for navigation pills -->
+<style id="cp-footer-style">
+:root{--cp-footer-h:calc(46px + env(safe-area-inset-bottom,0px))}
+/* Reserve footer space: main frame and experiment iframe end above footer */
+.page{bottom:var(--cp-footer-h)}
+iframe{bottom:var(--cp-footer-h);height:calc(100% - var(--cp-footer-h))}
+#cp-footer{position:fixed;left:0;right:0;bottom:0;height:var(--cp-footer-h);z-index:9999;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));background:#5f646b;border-top:1px solid rgba(255,255,255,.18);box-sizing:border-box}
+.cp-pill{display:inline-flex;align-items:center;padding:5px 10px;background:rgba(15,23,42,.72);color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:999px;font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:1}
+.cp-pill:hover,.cp-pill:focus-visible{background:rgba(15,23,42,.9)}
 </style>
-<a id="cp-pill-hub" class="cp-pill cp-pill-left" href="../chemprac.html">&#171; Practical Challenge</a>
-<a id="cp-pill-home" class="cp-pill cp-pill-right" href="https://ngchb.github.io/bernardng/">&#171; Home</a>
-<script id="cp-autofade-script">
-(()=>{const pills=[...document.querySelectorAll('.cp-pill')];if(!pills.length)return;let timer=null,faded=false,suppress=false;
-const fade=()=>{faded=true;pills.forEach(p=>p.classList.add('cp-faded'))};
-const schedule=()=>{clearTimeout(timer);timer=setTimeout(fade,3000)};
-const wake=()=>{faded=false;pills.forEach(p=>p.classList.remove('cp-faded'));schedule()};
-document.addEventListener('pointerdown',e=>{if(faded&&e.target.closest&&e.target.closest('.cp-pill'))suppress=true;wake()},true);
-document.addEventListener('click',e=>{if(suppress&&e.target.closest&&e.target.closest('.cp-pill')){e.preventDefault();e.stopPropagation();suppress=false}},true);
-['keydown','wheel','touchstart'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
-document.addEventListener('scroll',wake,{passive:true,capture:true});
-pills.forEach(p=>{p.addEventListener('mouseenter',()=>{faded=false;pills.forEach(x=>x.classList.remove('cp-faded'));clearTimeout(timer)});
-p.addEventListener('mouseleave',schedule);p.addEventListener('focus',()=>{faded=false;pills.forEach(x=>x.classList.remove('cp-faded'));clearTimeout(timer)});p.addEventListener('blur',schedule)});
-schedule();})();
-</script>
+<footer id="cp-footer">
+<a id="cp-pill-hub" class="cp-pill" href="../chemprac.html">&#171; Practical Challenge</a>
+<a id="cp-pill-home" class="cp-pill" href="https://ngchb.github.io/bernardng/">&#171; Home</a>
+</footer>
 
 <main class="page" id="entry"><div class="sheet"><div class="body">
 <h1><span class="big">Chemistry</span> O-Level Practical Challenge <span class="pill">2023</span></h1><hr>
