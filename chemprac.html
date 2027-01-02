@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>O-Level Practical Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Chemistry Lab Maestro</title>
+  <meta name="description" content="Work virtually on the past year practical exams">
+  <meta property="og:title" content="Chemistry Lab Maestro">
+  <meta property="og:description" content="Work virtually on the past year practical exams">
+  <meta property="og:image" content="lab-maestro.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%230f766e' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fafaf9;
@@ -18,6 +22,10 @@
       --accent: #0f766e;
       --accent-soft: #e6f4f2;
       --radius: 12px;
+      --tile-bg: rgba(255, 255, 255, .88);
+      --panel-bg: rgba(255, 255, 255, .82);
+      --veil: rgba(250, 250, 249, .55);
+      --cp-footer-h: calc(46px + env(safe-area-inset-bottom, 0px));
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -28,6 +36,9 @@
         --line: #2b2927;
         --accent: #5eead4;
         --accent-soft: #16302d;
+        --tile-bg: rgba(27, 26, 25, .86);
+        --panel-bg: rgba(19, 18, 17, .78);
+        --veil: rgba(19, 18, 17, .62);
       }
     }
     * { box-sizing: border-box; }
@@ -41,21 +52,123 @@
       line-height: 1.6;
     }
     a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid #f5b301; outline-offset: 3px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    [hidden] { display: none !important; }
+
+    /* ---------- Landing: image + PLAY GAME only ---------- */
+    #landing {
+      position: fixed;
+      inset: 0;
+      background: #0b3b66;
+      overflow: hidden;
+    }
+    #landing img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0%;
+    }
+    /* Soft shade at the bottom so the button sits clear of the artwork */
+    #landing::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 34%;
+      background: linear-gradient(to bottom, rgba(4, 32, 54, 0), rgba(4, 32, 54, .55));
+      pointer-events: none;
+    }
+    #play-btn {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: calc(7dvh + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      padding: 15px 44px;
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1b8bd8, #0146a3);
+      color: #ffffff;
+      font-size: clamp(17px, 4.7vw, 22px);
+      font-weight: 800;
+      letter-spacing: .08em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #012f6e, 0 14px 28px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .35);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #play-btn:hover { filter: brightness(1.07); }
+    #play-btn:active {
+      transform: translateX(-50%) translateY(4px);
+      box-shadow: 0 2px 0 #012f6e, 0 8px 18px rgba(0, 0, 0, .45), inset 0 2px 0 rgba(255, 255, 255, .35);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #play-btn { animation: play-pulse 1.8s ease-in-out infinite; }
+      @keyframes play-pulse {
+        0%, 100% { scale: 1; }
+        50% { scale: 1.045; }
+      }
+    }
+
+    /* ---------- Year selection: cover image as background ---------- */
+    #select {
+      position: relative;
+      min-height: 100dvh;
+      padding-bottom: var(--cp-footer-h);
+      isolation: isolate;
+    }
+    #select::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("lab-maestro.jpg") 50% 0% / cover no-repeat;
+    }
+    #select::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--veil);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
     .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
-    .hero { padding: 56px 0 32px; }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(30px, 5vw, 44px);
-      line-height: 1.15;
+    .select-head { margin: 20px 0 24px; padding: 20px 22px; background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .back-link {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
+    }
+    .back-link:hover { color: var(--accent); }
+    .select-head h1 {
+      margin: 0;
+      font-size: clamp(30px, 7vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
       letter-spacing: -0.02em;
     }
-    .subtitle { margin: 0; max-width: 52ch; color: var(--muted); font-size: 16px; }
-    .results { padding-bottom: 72px; }
+    .subtitle { margin: 10px 0 0; max-width: 52ch; color: var(--muted); font-size: 16px; }
+    .results { padding-bottom: 40px; }
     .group + .group { margin-top: 32px; }
     .group-title {
+      display: inline-block;
       margin: 0 0 12px;
+      padding: 4px 10px;
+      background: var(--panel-bg);
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       letter-spacing: .04em;
@@ -73,8 +186,10 @@
       justify-content: flex-start;
       aspect-ratio: 1 / 1;
       padding: 22px;
-      background: var(--surface);
+      background: var(--tile-bg);
       border: 1px solid var(--line);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border-radius: var(--radius);
       transition: border-color .15s;
     }
@@ -89,13 +204,42 @@
       padding: 22px;
       color: var(--muted);
       font-size: 15px;
+      background: var(--tile-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px dashed var(--line);
       border-radius: var(--radius);
     }
-    footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .copyright { padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+    .copyright .wrap { display: inline-block; margin-left: max(24px, calc((100% - 680px) / 2 + 24px)); padding: 4px 10px; background: var(--panel-bg); border-radius: 999px; }
+
+    /* Footer bar for navigation pill (selection view only) */
+    #cp-footer {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      height: var(--cp-footer-h);
+      z-index: 9999;
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+      background: var(--panel-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-top: 1px solid var(--line);
+    }
+    .cp-pill {
+      display: inline-flex; align-items: center;
+      padding: 5px 10px;
+      background: rgba(15, 23, 42, .72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 999px;
+      font: 600 12px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+    }
+    .cp-pill:hover, .cp-pill:focus-visible { background: rgba(15, 23, 42, .9); }
+
     @media (max-width: 520px) {
       .wrap { padding: 0 18px; }
-      .hero { padding: 40px 0 24px; }
       .grid { gap: 10px; }
       .card, .coming-soon { padding: 16px; }
       .card p { font-size: 13px; }
@@ -103,70 +247,94 @@
   </style>
 </head>
 <body>
-<!-- Footer bar for navigation pill -->
-<style id="cp-footer-style">
-:root{--cp-footer-h:calc(46px + env(safe-area-inset-bottom,0px))}
-/* Reserve footer space so tiles and copyright end above footer */
-body{padding-bottom:var(--cp-footer-h)}
-#cp-footer{position:fixed;left:0;right:0;bottom:0;height:var(--cp-footer-h);z-index:9999;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);box-sizing:border-box}
-.cp-pill{display:inline-flex;align-items:center;padding:5px 10px;background:rgba(15,23,42,.72);color:#ffffff;border:1px solid rgba(255,255,255,.22);border-radius:999px;font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.22);opacity:1}
-.cp-pill:hover,.cp-pill:focus-visible{background:rgba(15,23,42,.9)}
-</style>
-<div id="cp-footer">
-<a id="cp-pill-home" class="cp-pill" href="https://ngchb.github.io/bernardng/">&#171; Home</a>
-</div>
-  <header>
-    <div class="wrap">
-      <div class="hero">
-        <h1>O-Level Practical Challenge</h1>
-        <p class="subtitle">Work virtually on the past year practical exams</p>
+
+  <!-- Landing view: image + PLAY GAME only -->
+  <section id="landing" aria-label="Chemistry Lab Maestro">
+    <h1 class="sr-only">Chemistry Lab Maestro</h1>
+    <img src="lab-maestro.jpg" width="800" height="1421" alt="Chemistry Lab Maestro — students in a chemistry lab holding O-Level Chemistry A1 papers" fetchpriority="high">
+    <button id="play-btn" type="button" aria-controls="select">▶ PLAY GAME</button>
+  </section>
+
+  <!-- Year selection view, revealed by PLAY GAME -->
+  <div id="select" hidden>
+    <header>
+      <div class="wrap">
+        <div class="select-head">
+          <button class="back-link" id="back-btn" type="button">« Back</button>
+          <h1>Chemistry Lab Maestro</h1>
+          <p class="subtitle">Work virtually on the past year practical exams</p>
+        </div>
       </div>
+    </header>
+
+    <main class="wrap">
+      <div class="results">
+        <section class="group">
+          <h2 class="group-title">O Level Chemistry</h2>
+          <div class="grid">
+            <a class="card" href="chemprac/2026.html">
+              <div>
+                <h2>2026</h2>
+                <p>Titration and qualitative analysis</p>
+              </div>
+            </a>
+            <a class="card" href="chemprac/2025.html">
+              <div>
+                <h2>2025</h2>
+                <p>Thermometric titration, thermo-gravimetry and qualitative analysis</p>
+              </div>
+            </a>
+            <a class="card" href="chemprac/2024.html">
+              <div>
+                <h2>2024</h2>
+                <p>Titration, gas collection and qualitative analysis</p>
+              </div>
+            </a>
+            <a class="card" href="chemprac/2023.html">
+              <div>
+                <h2>2023</h2>
+                <p>Clock experiment, qualitative analysis and loss in mass</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2 class="group-title">O Level Science (Chemistry)</h2>
+          <div class="grid">
+            <p class="coming-soon">Coming soon</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="copyright">
+      <div class="wrap">© 2027 BernardNg</div>
+    </footer>
+
+    <div id="cp-footer">
+      <a id="cp-pill-home" class="cp-pill" href="https://ngchb.github.io/bernardng/">&#171; Home</a>
     </div>
-  </header>
+  </div>
 
-  <main class="wrap">
-    <div class="results">
-      <section class="group">
-        <h2 class="group-title">O Level Chemistry</h2>
-        <div class="grid">
-          <a class="card" href="chemprac/2026.html">
-            <div>
-              <h2>2026</h2>
-              <p>Titration and qualitative analysis</p>
-            </div>
-          </a>
-          <a class="card" href="chemprac/2025.html">
-            <div>
-              <h2>2025</h2>
-              <p>Thermometric titration, thermo-gravimetry and qualitative analysis</p>
-            </div>
-          </a>
-          <a class="card" href="chemprac/2024.html">
-            <div>
-              <h2>2024</h2>
-              <p>Titration, gas collection and qualitative analysis</p>
-            </div>
-          </a>
-          <a class="card" href="chemprac/2023.html">
-            <div>
-              <h2>2023</h2>
-              <p>Clock experiment, qualitative analysis and loss in mass</p>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <section class="group">
-        <h2 class="group-title">O Level Science (Chemistry)</h2>
-        <div class="grid">
-          <p class="coming-soon">Coming soon</p>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap">© 2027 BernardNg</div>
-  </footer>
+  <script>
+    (function () {
+      var landing = document.getElementById('landing');
+      var select = document.getElementById('select');
+      var playBtn = document.getElementById('play-btn');
+      var backBtn = document.getElementById('back-btn');
+      playBtn.addEventListener('click', function () {
+        landing.hidden = true;
+        select.hidden = false;
+        window.scrollTo(0, 0);
+        backBtn.focus({ preventScroll: true });
+      });
+      backBtn.addEventListener('click', function () {
+        select.hidden = true;
+        landing.hidden = false;
+        playBtn.focus({ preventScroll: true });
+      });
+    })();
+  </script>
 </body>
 </html>
