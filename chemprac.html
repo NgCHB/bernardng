@@ -23,7 +23,6 @@
       --accent-soft: #e6f4f2;
       --radius: 12px;
       --tile-bg: rgba(255, 255, 255, .60);
-      --panel-bg: rgba(255, 255, 255, .88);
       --veil: rgba(6, 24, 40, .60);
     }
     @media (prefers-color-scheme: dark) {
@@ -36,7 +35,6 @@
         --accent: #5eead4;
         --accent-soft: #16302d;
         --tile-bg: rgba(8, 8, 8, .60);
-        --panel-bg: rgba(19, 18, 17, .86);
         --veil: rgba(0, 0, 0, .72);
       }
     }
@@ -119,8 +117,10 @@
     #select {
       position: relative;
       min-height: 100dvh;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
       isolation: isolate;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, .55);
     }
     #select::before {
       content: "";
@@ -139,19 +139,19 @@
       -webkit-backdrop-filter: blur(2px) brightness(.85);
     }
     .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
-    .select-head { margin: 20px 0 24px; padding: 20px 22px; background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .select-head { margin: 20px 0 24px; padding: 20px 0 0; }
     .back-link {
       display: inline-block;
       margin: 0 0 14px;
       padding: 4px 0;
       border: 0;
       background: none;
-      color: var(--muted);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    .back-link:hover { color: var(--accent); }
+    .back-link:hover { color: #ffffff; text-decoration: underline; }
     .select-head h1 {
       margin: 0;
       font-size: clamp(30px, 7vw, 42px);
@@ -159,20 +159,16 @@
       line-height: 1.15;
       letter-spacing: -0.02em;
     }
-    .subtitle { margin: 10px 0 0; max-width: 52ch; color: var(--muted); font-size: 16px; }
+    .subtitle { margin: 10px 0 0; max-width: 52ch; color: #ffffff; font-size: 16px; }
     .results { padding-bottom: 40px; }
     .group + .group { margin-top: 32px; }
     .group-title {
-      display: inline-block;
       margin: 0 0 12px;
-      padding: 4px 10px;
-      background: var(--panel-bg);
-      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
       letter-spacing: .04em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #ffffff;
     }
     .grid {
       display: grid;
@@ -186,7 +182,8 @@
       aspect-ratio: 1 / 1;
       padding: 22px;
       background: var(--tile-bg);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, .35);
+      color: #ffffff;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border-radius: var(--radius);
@@ -194,23 +191,31 @@
     }
     .card:hover { border-color: var(--accent); }
     .card h2 { margin: 0 0 8px; font-size: clamp(32px, 8vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .card p { margin: 0; color: #ffffff; font-size: 14px; line-height: 1.5; }
     .coming-soon {
       display: flex;
       align-items: flex-start;
       aspect-ratio: 1 / 1;
       margin: 0;
       padding: 22px;
-      color: var(--muted);
+      color: #ffffff;
       font-size: 15px;
       background: var(--tile-bg);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px dashed var(--line);
+      border: 1px dashed rgba(255, 255, 255, .35);
       border-radius: var(--radius);
     }
-    .copyright { padding: 24px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
-    .copyright .wrap { display: inline-block; margin: 0 auto; padding: 4px 10px; background: var(--panel-bg); border-radius: 999px; }
+    .copyright {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 10;
+      padding: 12px 24px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: rgba(8, 8, 8, .92);
+      color: #ffffff;
+      font-size: 13px;
+      text-align: center;
+    }
 
 
     @media (max-width: 520px) {
@@ -284,7 +289,7 @@
     </main>
 
     <footer class="copyright">
-      <div class="wrap">@bernardng | 2027</div>
+      @bernardng | 2027
     </footer>
 
   </div>
